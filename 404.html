@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>书循环</title>
+<script>
+  var path = location.pathname.replace(/^\/6\//, '').replace(/\/$/, '');
+  if (path && path !== 'index.html') {
+    location.replace('/6/#/' + path);
+  } else {
+    location.replace('/6/');
+  }
+</script>
+</head><body></body></html>
