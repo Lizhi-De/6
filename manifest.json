@@ -1,0 +1,14 @@
+{
+  "name": "书循环 · 校园教材循环平台",
+  "short_name": "书循环",
+  "description": "课表智能配书、消毒溯源、宿舍楼回收、碳积分激励",
+  "start_url": "/6/",
+  "display": "standalone",
+  "background_color": "#f8f5ee",
+  "theme_color": "#0f5132",
+  "icons": [{
+    "src": "https://urongda.com/images/webp/%E5%85%B0%E5%B7%9E%E7%9F%B3%E5%8C%96%E8%81%8C%E4%B8%9A%E6%8A%80%E6%9C%AF%E5%A4%A7%E5%AD%A6-240.webp",
+    "sizes": "240x240",
+    "type": "image/webp"
+  }]
+}
