@@ -159,7 +159,7 @@ header{
 .cover.hasimg{padding:0;overflow:hidden;background-color:#fff;background-repeat:no-repeat;background-position:center;background-size:contain}
 .cover.hasimg::before,.cover.hasimg::after{display:none}
 .cover.hasimg .cp{background:rgba(255,255,255,.94);border-color:#d5cfbd;color:#233027;box-shadow:0 1px 5px rgba(0,0,0,.12)}
-.cover.cv1{background-image:url('https://hepshow-image-formal.oss-cn-beijing.aliyuncs.com/bookCover/2026-09-2w/6aa33db1e4b09843fa2ac468.jpg')}
+.cover.cv1{background-image:url('https://hepshow-image-formal.oss-cn-beijing.aliyuncs.com/bookCover/2026-12-3w/6b25678ae4b0e4de1f841fd2.jpg')}
 .cover.cv2{background-image:url('assets/b02.jpg')}
 .cover.cv3{background-image:url('https://hepshow-image-formal.oss-cn-beijing.aliyuncs.com/bookCover/2026-10-4w/6adb1589e4b0208995b3664d.jpg')}
 .cover.cv4{background-image:url('https://hepshow-image-formal.oss-cn-beijing.aliyuncs.com/bookCover/2026-11-1w/6ae61ef9e4b0f6ed10264aaf.jpg')}
@@ -587,52 +587,52 @@ const PALETTE = {
 
 /* ---------- 教材库（示例数据：书名/版次为真实常见教材，价格与库存为演示值） ---------- */
 const BOOKS = [
-{id:1,t:'电路分析基础',e:'第5版',a:'李瀚荪',p:'高等教育出版社',price:42,used:15,cond:'九成新',note:'少量铅笔标注，无缺页',stock:6,col:'电子电气工程学院',course:'电路分析基础',hot:1},
-{id:2,t:'C语言程序设计',e:'第4版',a:'谭浩强',p:'清华大学出版社',price:45,used:16,cond:'八成新',note:'前十页有划线，附课后题答案手抄本',stock:9,col:'电子电气工程学院',course:'C语言程序设计',hot:1},
-{id:3,t:'高等数学·上册',e:'第7版',a:'同济大学数学系',p:'高等教育出版社',price:45,used:14,cond:'九成新',note:'重点章节有荧光笔标记',stock:12,col:'公共基础课',course:'高等数学（上）',hot:1},
-{id:4,t:'高等数学·下册',e:'第7版',a:'同济大学数学系',p:'高等教育出版社',price:42,used:12,cond:'八成新',note:'含期末复习提纲一份',stock:8,col:'公共基础课',course:'高等数学（下）'},
-{id:5,t:'新视野大学英语·读写教程1',e:'第3版',a:'郑树棠',p:'外语教学与研究出版社',price:39,used:11,cond:'九成新',note:'听力二维码可正常使用',stock:7,col:'公共基础课',course:'大学英语（一）'},
-{id:6,t:'思想道德与法治',e:'2023年版',a:'本书编写组',p:'高等教育出版社',price:32,used:8,cond:'九成新',note:'无笔记，边角轻微磨损',stock:14,col:'公共基础课',course:'思想道德与法治'},
-{id:7,t:'物理学·上册（大学物理）',e:'第5版',a:'马文蔚 改编',p:'高等教育出版社',price:39,used:12,cond:'八成新',note:'公式推导部分有批注',stock:5,col:'公共基础课',course:'大学物理'},
-{id:8,t:'模拟电子技术基础',e:'第5版',a:'童诗白 / 华成英',p:'高等教育出版社',price:52,used:18,cond:'九成新',note:'课后习题有铅笔演算，可擦除',stock:6,col:'电子电气工程学院',course:'模拟电子技术',hot:1},
-{id:9,t:'数字电子技术基础',e:'第6版',a:'阎石',p:'高等教育出版社',price:49,used:17,cond:'九成新',note:'含课程笔记摘要 12 页',stock:5,col:'电子电气工程学院',course:'数字电子技术',hot:1},
-{id:10,t:'单片机原理及应用（C51编程）',e:'第3版',a:'张毅刚',p:'高等教育出版社',price:46,used:16,cond:'八成新',note:'含实验报告模板（电子版）',stock:4,col:'电子电气工程学院',course:'单片机原理与应用',hot:1},
-{id:11,t:'传感器与检测技术',e:'第3版',a:'胡向东',p:'机械工业出版社',price:45,used:15,cond:'九成新',note:'书角轻微卷边，内页干净',stock:5,col:'电子电气工程学院',course:'传感器与检测技术'},
-{id:12,t:'Altium Designer 原理图与PCB设计',e:'第3版',a:'周润景 等',p:'电子工业出版社',price:55,used:19,cond:'八成新',note:'含实训板图笔记',stock:3,col:'电子电气工程学院',course:'电子CAD'},
-{id:13,t:'电子产品工艺与实训',e:'第2版',a:'王成安 / 狄金海',p:'机械工业出版社',price:28,used:9,cond:'九成新',note:'焊接实训手册完整',stock:6,col:'电子电气工程学院',course:'电子工艺实训'},
-{id:14,t:'嵌入式系统原理与应用',e:'第2版',a:'潘永红 主编',p:'清华大学出版社',price:48,used:16,cond:'八成新',note:'STM32 例程笔记随书附赠',stock:4,col:'电子电气工程学院',course:'嵌入式系统设计'},
-{id:15,t:'通信原理',e:'第7版',a:'樊昌信',p:'国防工业出版社',price:58,used:19,cond:'九成新',note:'含公式速记卡',stock:3,col:'电子电气工程学院',course:'通信原理'},
-{id:16,t:'S7-1200 PLC应用教程',e:'第2版',a:'廖常初',p:'机械工业出版社',price:42,used:14,cond:'八成新',note:'梯形图笔记较多，不影响阅读',stock:7,col:'电子电气工程学院',course:'PLC应用技术'},
-{id:17,t:'电子产品制作与调试',e:'第1版',a:'人社部教材办公室 组织编写',p:'中国劳动社会保障出版社',price:36,used:11,cond:'七成新',note:'封面有折痕，内页完整',stock:5,col:'电子电气工程学院',course:'电子产品制作实训'},
-{id:18,t:'工程制图',e:'第3版',a:'刘志武 等',p:'机械工业出版社',price:39,used:12,cond:'九成新',note:'含手工绘图练习册（未写）',stock:6,col:'机械工程学院',course:'工程制图'},
-{id:19,t:'电机与拖动基础',e:'第4版',a:'李发海 / 王岩',p:'清华大学出版社',price:45,used:14,cond:'八成新',note:'有课程笔记',stock:4,col:'电子电气工程学院',course:'电机与拖动'},
-{id:20,t:'电力电子技术',e:'第5版',a:'王兆安',p:'机械工业出版社',price:48,used:16,cond:'九成新',note:'内页干净，无笔记',stock:5,col:'电子电气工程学院',course:'电力电子技术'},
-{id:21,t:'自动控制原理',e:'第3版',a:'王建辉 / 顾树生',p:'清华大学出版社',price:46,used:15,cond:'八成新',note:'根轨迹章节有演算',stock:3,col:'电子电气工程学院',course:'自动控制原理'},
-{id:22,t:'工业机器人编程与操作',e:'第1版',a:'郑宇明 等',p:'机械工业出版社',price:44,used:14,cond:'八成新',note:'含实训工单',stock:4,col:'电子电气工程学院',course:'工业机器人编程与操作'},
-{id:23,t:'机械制图',e:'第6版',a:'孙簃 / 王幼龙',p:'高等教育出版社',price:39,used:12,cond:'九成新',note:'配套习题集单独计 5 元',stock:8,col:'机械工程学院',course:'机械制图'},
-{id:24,t:'无机化学',e:'第4版',a:'高职高专化学教材编写组',p:'高等教育出版社',price:43,used:14,cond:'八成新',note:'元素周期表卡片随书',stock:5,col:'石油化学工程学院',course:'无机化学'},
-{id:25,t:'化工制图',e:'第6版',a:'胡建生',p:'化学工业出版社',price:35,used:11,cond:'九成新',note:'图纸齐全',stock:5,col:'石油化学工程学院',course:'化工制图'},
-{id:26,t:'有机化学',e:'第5版',a:'高职高专教材编委会',p:'高等教育出版社',price:48,used:15,cond:'八成新',note:'反应式笔记较多',stock:4,col:'石油化学工程学院',course:'有机化学'},
-{id:27,t:'化工原理·上册',e:'第4版',a:'陈敏恒',p:'化学工业出版社',price:52,used:17,cond:'九成新',note:'含计算题手写解析',stock:3,col:'石油化学工程学院',course:'化工原理'},
-{id:28,t:'化工仪表及自动化',e:'第5版',a:'厉玉鸣',p:'化学工业出版社',price:38,used:12,cond:'八成新',note:'仪表选型章节有标注',stock:4,col:'石油化学工程学院',course:'化工仪表及自动化'},
-{id:29,t:'工程力学',e:'第2版',a:'张秉荣',p:'机械工业出版社',price:42,used:13,cond:'八成新',note:'受力分析图完整',stock:5,col:'机械工程学院',course:'工程力学'},
-{id:30,t:'机械设计基础',e:'第4版',a:'陈立德',p:'高等教育出版社',price:46,used:15,cond:'九成新',note:'设计作业图纸附赠',stock:5,col:'机械工程学院',course:'机械设计基础'},
-{id:31,t:'金属切削原理',e:'第2版',a:'陈日曜',p:'机械工业出版社',price:39,used:12,cond:'七成新',note:'书脊有磨损，内页完整',stock:3,col:'机械工程学院',course:'金属切削原理与刀具'},
-{id:32,t:'液压与气压传动',e:'第4版',a:'姜继海',p:'高等教育出版社',price:42,used:13,cond:'八成新',note:'回路图笔记较多',stock:4,col:'机械工程学院',course:'液压与气压传动'},
-{id:33,t:'计算机导论',e:'第4版',a:'刘进 等',p:'清华大学出版社',price:36,used:11,cond:'九成新',note:'无笔记',stock:6,col:'信息工程学院',course:'计算机导论'},
-{id:34,t:'数据结构（C语言版）',e:'第2版',a:'严蔚敏',p:'清华大学出版社',price:42,used:14,cond:'八成新',note:'算法题手写推导较多',stock:4,col:'信息工程学院',course:'数据结构'},
-{id:35,t:'数据库系统概论',e:'第5版',a:'王珊 / 萨师煊',p:'高等教育出版社',price:45,used:15,cond:'九成新',note:'含 SQL 练习答案',stock:5,col:'信息工程学院',course:'数据库系统概论'},
-{id:36,t:'计算机网络',e:'第7版',a:'谢希仁',p:'电子工业出版社',price:49,used:16,cond:'八成新',note:'协议图笔记完整',stock:4,col:'信息工程学院',course:'计算机网络'},
-{id:37,t:'基础会计',e:'第7版',a:'陈国辉 / 迟旭升',p:'东北财经大学出版社',price:43,used:12,cond:'九成新',note:'含凭证填制练习册',stock:6,col:'国际商务学院',course:'基础会计'},
-{id:38,t:'经济学基础',e:'第5版',a:'吴汉洪',p:'中国人民大学出版社',price:39,used:12,cond:'八成新',note:'图表批注较多',stock:4,col:'国际商务学院',course:'经济学基础'},
-{id:39,t:'财经法规与会计职业道德',e:'第4版',a:'程淮中 主编',p:'高等教育出版社',price:35,used:10,cond:'九成新',note:'考点标记清晰',stock:5,col:'国际商务学院',course:'财经法规与会计职业道德'},
-{id:40,t:'中级财务会计',e:'第6版',a:'刘永泽 / 陈立军',p:'东北财经大学出版社',price:46,used:14,cond:'八成新',note:'分录练习有书写',stock:4,col:'国际商务学院',course:'财务会计'},
-{id:41,t:'成本会计',e:'第5版',a:'万寿义 / 任月君',p:'东北财经大学出版社',price:42,used:13,cond:'八成新',note:'成本核算表附赠',stock:4,col:'国际商务学院',course:'成本会计'},
-{id:42,t:'税法学',e:'第9版',a:'王曙光 / 张小锋 / 李兰',p:'东北财经大学出版社',price:45,used:13,cond:'九成新',note:'税率表已手抄补充至最新',stock:5,col:'国际商务学院',course:'税法'},
-{id:43,t:'汽车机械基础',e:'第2版',a:'王洪波',p:'机械工业出版社',price:38,used:12,cond:'八成新',note:'结构图有标注',stock:5,col:'汽车工程学院',course:'汽车机械基础'},
-{id:44,t:'汽车电工电子技术',e:'第2版',a:'侯立春 / 颜俊',p:'机械工业出版社',price:42,used:14,cond:'九成新',note:'电路图笔记完整',stock:4,col:'汽车工程学院',course:'汽车电工电子技术'},
-{id:45,t:'汽车发动机构造与维修',e:'第3版',a:'胡胜',p:'机械工业出版社',price:52,used:17,cond:'八成新',note:'拆装工单附赠',stock:3,col:'汽车工程学院',course:'汽车发动机构造与维修'},
-{id:46,t:'汽车底盘构造与维修',e:'第2版',a:'胡胜 等',p:'机械工业出版社',price:48,used:15,cond:'八成新',note:'含实训记录',stock:3,col:'汽车工程学院',course:'汽车底盘构造与维修'}
+{id:1,t:'电路分析基础',e:'第5版',a:'李瀚荪',p:'高等教育出版社',price:42,used:15,cond:'九成新',note:'少量铅笔标注，无缺页',stock:6,col:'电子电气工程学院',course:'电路分析基础',g:1,hot:1},
+{id:2,t:'C语言程序设计',e:'第5版',a:'谭浩强',p:'清华大学出版社',price:45,used:16,cond:'八成新',note:'前十页有划线，附课后题答案手抄本',stock:9,col:'电子电气工程学院',course:'C语言程序设计',g:1,hot:1},
+{id:3,t:'高等数学·上册',e:'第7版',a:'同济大学数学系',p:'高等教育出版社',price:45,used:14,cond:'九成新',note:'重点章节有荧光笔标记',stock:12,col:'公共基础课',course:'高等数学（上）',g:1,hot:1},
+{id:4,t:'高等数学·下册',e:'第7版',a:'同济大学数学系',p:'高等教育出版社',price:42,used:12,cond:'八成新',note:'含期末复习提纲一份',stock:8,col:'公共基础课',course:'高等数学（下）',g:1},
+{id:5,t:'新视野大学英语·读写教程1',e:'第3版',a:'郑树棠',p:'外语教学与研究出版社',price:39,used:11,cond:'九成新',note:'听力二维码可正常使用',stock:7,col:'公共基础课',course:'大学英语（一）',g:1},
+{id:6,t:'思想道德与法治',e:'2023年版',a:'本书编写组',p:'高等教育出版社',price:32,used:8,cond:'九成新',note:'无笔记，边角轻微磨损',stock:14,col:'公共基础课',course:'思想道德与法治',g:1},
+{id:7,t:'物理学·上册（大学物理）',e:'第5版',a:'马文蔚 改编',p:'高等教育出版社',price:39,used:12,cond:'八成新',note:'公式推导部分有批注',stock:5,col:'公共基础课',course:'大学物理',g:1},
+{id:8,t:'模拟电子技术基础',e:'第5版',a:'童诗白 / 华成英',p:'高等教育出版社',price:52,used:18,cond:'九成新',note:'课后习题有铅笔演算，可擦除',stock:6,col:'电子电气工程学院',course:'模拟电子技术',g:2,hot:1},
+{id:9,t:'数字电子技术基础',e:'第6版',a:'阎石',p:'高等教育出版社',price:49,used:17,cond:'九成新',note:'含课程笔记摘要 12 页',stock:5,col:'电子电气工程学院',course:'数字电子技术',g:2,hot:1},
+{id:10,t:'单片机原理及应用（C51编程）',e:'第4版',a:'张毅刚',p:'高等教育出版社',price:46,used:16,cond:'八成新',note:'含实验报告模板（电子版）',stock:4,col:'电子电气工程学院',course:'单片机原理与应用',g:3,hot:1},
+{id:11,t:'传感器与检测技术',e:'第3版',a:'胡向东',p:'机械工业出版社',price:45,used:15,cond:'九成新',note:'书角轻微卷边，内页干净',stock:5,col:'电子电气工程学院',course:'传感器与检测技术',g:3},
+{id:12,t:'Altium Designer 原理图与PCB设计',e:'第3版',a:'周润景 等',p:'电子工业出版社',price:55,used:19,cond:'八成新',note:'含实训板图笔记',stock:3,col:'电子电气工程学院',course:'电子CAD',g:3},
+{id:13,t:'电子产品工艺与实训',e:'第2版',a:'王成安 / 狄金海',p:'机械工业出版社',price:28,used:9,cond:'九成新',note:'焊接实训手册完整',stock:6,col:'电子电气工程学院',course:'电子工艺实训',g:3},
+{id:14,t:'嵌入式系统原理与应用',e:'第2版',a:'潘永红 主编',p:'清华大学出版社',price:48,used:16,cond:'八成新',note:'STM32 例程笔记随书附赠',stock:4,col:'电子电气工程学院',course:'嵌入式系统设计',g:4},
+{id:15,t:'通信原理',e:'第7版',a:'樊昌信',p:'国防工业出版社',price:58,used:19,cond:'九成新',note:'含公式速记卡',stock:3,col:'电子电气工程学院',course:'通信原理',g:4},
+{id:16,t:'S7-1200 PLC应用教程',e:'第2版',a:'廖常初',p:'机械工业出版社',price:42,used:14,cond:'八成新',note:'梯形图笔记较多，不影响阅读',stock:7,col:'电子电气工程学院',course:'PLC应用技术',g:3},
+{id:17,t:'电子产品制作与调试',e:'第1版',a:'人社部教材办公室 组织编写',p:'中国劳动社会保障出版社',price:36,used:11,cond:'七成新',note:'封面有折痕，内页完整',stock:5,col:'电子电气工程学院',course:'电子产品制作实训',g:3},
+{id:18,t:'工程制图',e:'第3版',a:'刘志武 等',p:'机械工业出版社',price:39,used:12,cond:'九成新',note:'含手工绘图练习册（未写）',stock:6,col:'机械工程学院',course:'工程制图',g:2},
+{id:19,t:'电机与拖动基础',e:'第4版',a:'李发海 / 王岩',p:'清华大学出版社',price:45,used:14,cond:'八成新',note:'有课程笔记',stock:4,col:'电子电气工程学院',course:'电机与拖动',g:3},
+{id:20,t:'电力电子技术',e:'第5版',a:'王兆安',p:'机械工业出版社',price:48,used:16,cond:'九成新',note:'内页干净，无笔记',stock:5,col:'电子电气工程学院',course:'电力电子技术',g:3},
+{id:21,t:'自动控制原理',e:'第7版',a:'胡寿松',p:'科学出版社',price:89,used:25,cond:'九成新',note:'频域分析章节有标记，含考研真题集',stock:3,col:'电子电气工程学院',course:'自动控制原理',g:3},
+{id:22,t:'工业机器人编程与操作',e:'第1版',a:'郑宇明 等',p:'机械工业出版社',price:44,used:14,cond:'八成新',note:'含实训工单',stock:4,col:'电子电气工程学院',course:'工业机器人编程与操作',g:4},
+{id:23,t:'机械制图',e:'第6版',a:'孙簃 / 王幼龙',p:'高等教育出版社',price:39,used:12,cond:'九成新',note:'配套习题集单独计 5 元',stock:8,col:'机械工程学院',course:'机械制图',g:2},
+{id:24,t:'无机化学',e:'第4版',a:'高职高专化学教材编写组',p:'高等教育出版社',price:43,used:14,cond:'八成新',note:'元素周期表卡片随书',stock:5,col:'石油化学工程学院',course:'无机化学',g:2},
+{id:25,t:'化工制图',e:'第6版',a:'胡建生',p:'化学工业出版社',price:35,used:11,cond:'九成新',note:'图纸齐全',stock:5,col:'石油化学工程学院',course:'化工制图',g:2},
+{id:26,t:'有机化学',e:'第5版',a:'高职高专教材编委会',p:'高等教育出版社',price:48,used:15,cond:'八成新',note:'反应式笔记较多',stock:4,col:'石油化学工程学院',course:'有机化学',g:3},
+{id:27,t:'化工原理·上册',e:'第4版',a:'陈敏恒',p:'化学工业出版社',price:52,used:17,cond:'九成新',note:'含计算题手写解析',stock:3,col:'石油化学工程学院',course:'化工原理',g:3},
+{id:28,t:'化工仪表及自动化',e:'第5版',a:'厉玉鸣',p:'化学工业出版社',price:38,used:12,cond:'八成新',note:'仪表选型章节有标注',stock:4,col:'石油化学工程学院',course:'化工仪表及自动化',g:4},
+{id:29,t:'工程力学',e:'第2版',a:'张秉荣',p:'机械工业出版社',price:42,used:13,cond:'八成新',note:'受力分析图完整',stock:5,col:'机械工程学院',course:'工程力学',g:2},
+{id:30,t:'机械设计基础',e:'第4版',a:'陈立德',p:'高等教育出版社',price:46,used:15,cond:'九成新',note:'设计作业图纸附赠',stock:5,col:'机械工程学院',course:'机械设计基础',g:3},
+{id:31,t:'金属切削原理',e:'第2版',a:'陈日曜',p:'机械工业出版社',price:39,used:12,cond:'七成新',note:'书脊有磨损，内页完整',stock:3,col:'机械工程学院',course:'金属切削原理与刀具',g:3},
+{id:32,t:'液压与气压传动',e:'第4版',a:'姜继海',p:'高等教育出版社',price:42,used:13,cond:'八成新',note:'回路图笔记较多',stock:4,col:'机械工程学院',course:'液压与气压传动',g:3},
+{id:33,t:'计算机导论',e:'第4版',a:'刘进 等',p:'清华大学出版社',price:36,used:11,cond:'九成新',note:'无笔记',stock:6,col:'信息工程学院',course:'计算机导论',g:1},
+{id:34,t:'数据结构（C语言版）',e:'第2版',a:'严蔚敏',p:'清华大学出版社',price:42,used:14,cond:'八成新',note:'算法题手写推导较多',stock:4,col:'信息工程学院',course:'数据结构',g:3},
+{id:35,t:'数据库系统概论',e:'第5版',a:'王珊 / 萨师煊',p:'高等教育出版社',price:45,used:15,cond:'九成新',note:'含 SQL 练习答案',stock:5,col:'信息工程学院',course:'数据库系统概论',g:3},
+{id:36,t:'计算机网络',e:'第7版',a:'谢希仁',p:'电子工业出版社',price:49,used:16,cond:'八成新',note:'协议图笔记完整',stock:4,col:'信息工程学院',course:'计算机网络',g:4},
+{id:37,t:'基础会计',e:'第7版',a:'陈国辉 / 迟旭升',p:'东北财经大学出版社',price:43,used:12,cond:'九成新',note:'含凭证填制练习册',stock:6,col:'国际商务学院',course:'基础会计',g:2},
+{id:38,t:'经济学基础',e:'第5版',a:'吴汉洪',p:'中国人民大学出版社',price:39,used:12,cond:'八成新',note:'图表批注较多',stock:4,col:'国际商务学院',course:'经济学基础',g:2},
+{id:39,t:'财经法规与会计职业道德',e:'第4版',a:'程淮中 主编',p:'高等教育出版社',price:35,used:10,cond:'九成新',note:'考点标记清晰',stock:5,col:'国际商务学院',course:'财经法规与会计职业道德',g:3},
+{id:40,t:'中级财务会计',e:'第6版',a:'刘永泽 / 陈立军',p:'东北财经大学出版社',price:46,used:14,cond:'八成新',note:'分录练习有书写',stock:4,col:'国际商务学院',course:'财务会计',g:3},
+{id:41,t:'成本会计',e:'第5版',a:'万寿义 / 任月君',p:'东北财经大学出版社',price:42,used:13,cond:'八成新',note:'成本核算表附赠',stock:4,col:'国际商务学院',course:'成本会计',g:3},
+{id:42,t:'税法学',e:'第9版',a:'王曙光 / 张小锋 / 李兰',p:'东北财经大学出版社',price:45,used:13,cond:'九成新',note:'税率表已手抄补充至最新',stock:5,col:'国际商务学院',course:'税法',g:4},
+{id:43,t:'汽车机械基础',e:'第2版',a:'王洪波',p:'机械工业出版社',price:38,used:12,cond:'八成新',note:'结构图有标注',stock:5,col:'汽车工程学院',course:'汽车机械基础',g:2},
+{id:44,t:'汽车电工电子技术',e:'第2版',a:'侯立春 / 颜俊',p:'机械工业出版社',price:42,used:14,cond:'九成新',note:'电路图笔记完整',stock:4,col:'汽车工程学院',course:'汽车电工电子技术',g:3},
+{id:45,t:'汽车发动机构造与维修',e:'第3版',a:'胡胜',p:'机械工业出版社',price:52,used:17,cond:'八成新',note:'拆装工单附赠',stock:3,col:'汽车工程学院',course:'汽车发动机构造与维修',g:3},
+{id:46,t:'汽车底盘构造与维修',e:'第2版',a:'胡胜 等',p:'机械工业出版社',price:48,used:15,cond:'八成新',note:'含实训记录',stock:3,col:'汽车工程学院',course:'汽车底盘构造与维修',g:4}
 ];
 
 /* ---------- 真实封面类名映射（图片路径写在 CSS url() 中，此处只放类名） ---------- */
@@ -1324,7 +1324,8 @@ function viewShop(){
   const F = S.filter;
   const cols = ['全部', ...Object.keys(CURRICULUM)];
   const conds = ['全部','九成新','八成新','七成新'];
-  let list = BOOKS.filter(b => (F.col==='全部'||b.col===F.col) && (F.cond==='全部'||b.cond===F.cond));
+  const grades = ['全部','大一','大二','大三','大四'];
+  let list = BOOKS.filter(b => (F.col==='全部'||b.col===F.col) && (F.cond==='全部'||b.cond===F.cond) && (F.grade==='全部'||F.grade===grades[b.g]));
   if(F.q.trim()){ const q = F.q.trim(); list = list.filter(b => (b.t+b.course+b.a).includes(q)); }
   if(F.sort==='price') list = list.slice().sort((a,b)=>a.used-b.used);
   if(F.sort==='save') list = list.slice().sort((a,b)=>(b.price-b.used)-(a.price-a.used));
@@ -1340,6 +1341,9 @@ function viewShop(){
   <section class="wrap" style="padding:26px 24px 80px">
     <div class="filterbar">
       <div class="fgroup">${cols.map(c=>`<button class="fchip ${F.col===c?'on':''}" onclick="setFilter('col','${c}')">${c==='全部'?'全部学院':c.replace('学院','')}</button>`).join('')}</div>
+    </div>
+    <div class="filterbar" style="border-bottom:0;padding:6px 0 10px">
+      <div class="fgroup">${grades.map(g=>`<button class="fchip ${(F.grade||'全部')===g?'on':''}" onclick="setFilter('grade','${g}')">${g==='全部'?'全部年级':g}</button>`).join('')}</div>
     </div>
     <div class="filterbar" style="border-bottom:0;padding-bottom:10px;margin-bottom:14px">
       <div class="fgroup">${conds.map(c=>`<button class="fchip ${F.cond===c?'on':''}" onclick="setFilter('cond','${c}')">${c}</button>`).join('')}</div>
