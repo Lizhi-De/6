@@ -327,6 +327,41 @@ header{
 .phover img{max-width:92vw;max-height:86vh;border-radius:10px;box-shadow:0 18px 46px rgba(0,0,0,.4)}
 .rc-thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .rc-thumbs img{width:44px;height:58px;object-fit:cover;border-radius:6px;border:1px solid var(--line)}
+/* 回收页 · ISBN 扫码识别 */
+.isbn-row{display:flex;gap:8px;flex-wrap:wrap}
+.isbn-in{flex:1 1 220px;min-width:0}
+.isbn-in input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);outline:none;transition:.2s;letter-spacing:.03em}
+.isbn-in input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(26,122,77,.1)}
+.isbn-row .btn{flex:none;white-space:nowrap}
+.isbn-demo{font-size:11.5px;color:var(--ink3);margin-top:9px;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.isbn-demo button{font-size:11.5px;padding:3px 10px;border-radius:999px;border:1px dashed var(--line);background:#fbfdfb;color:var(--green);cursor:pointer;transition:.18s}
+.isbn-demo button:hover{border-color:var(--green2);background:var(--mint)}
+.isbn-hint{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.7}
+.isbn-hint.err{color:#b8452c}
+.isbn-hint.ok{color:var(--green)}
+.isbn-list{margin-top:10px;display:flex;flex-direction:column;gap:8px}
+.isbn-item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fbfdfb}
+.isbn-item.unk{background:#fffaf0;border-color:#f0e2c4}
+.isbn-item .info{flex:1;min-width:0}
+.isbn-item .ti{font-family:'Noto Serif SC',serif;font-weight:700;font-size:14px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.isbn-item .mt{font-size:11px;color:var(--ink3);margin-top:2px;line-height:1.6}
+.isbn-item .pr{text-align:right;flex:none}
+.isbn-item .pr b{font-family:'Noto Serif SC',serif;color:#b8452c;font-size:16px}
+.isbn-item .pr span{display:block;font-size:10.5px;color:var(--ink3);margin-top:2px}
+.isbn-item .rm{border:0;background:transparent;color:var(--ink3);font-size:13px;cursor:pointer;padding:5px 7px;border-radius:7px;flex:none}
+.isbn-item .rm:hover{background:#fdeeea;color:#b8452c}
+.isbn-sum{font-size:11.5px;color:var(--ink2);padding:2px 2px 0;line-height:1.7}
+.recycle-est{margin-top:16px;padding:12px 16px;border-radius:12px;background:var(--mint2);border:1px solid var(--line);font-size:12.5px;color:var(--ink2);display:flex;gap:12px;flex-wrap:wrap;align-items:baseline}
+.recycle-est b{font-family:'Noto Serif SC',serif;font-size:20px;color:#b8452c;margin-left:2px}
+.recycle-est b.pt{color:#6d4406}
+.recycle-est .est-note{flex-basis:100%;font-size:11px;color:var(--ink3)}
+.rc-scanlist{font-size:12px;color:var(--ink2);line-height:1.9;padding:8px 0 4px;border-bottom:1px dashed var(--line2)}
+.scanbox{position:fixed;inset:0;background:rgba(8,14,10,.92);z-index:130;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px}
+.scanbox .tip{color:#fff;font-size:13.5px;letter-spacing:.05em;text-align:center}
+.scanbox .frame{position:relative;width:min(92vw,460px)}
+.scanbox video{display:block;width:100%;border-radius:16px;background:#000;box-shadow:0 18px 46px rgba(0,0,0,.45)}
+.scanbox .frame:after{content:'';position:absolute;left:7%;right:7%;top:36%;height:26%;border:2px solid rgba(255,255,255,.88);border-radius:10px;pointer-events:none;box-shadow:0 0 0 9999px rgba(0,0,0,.25)}
+.scanbox .scan-cancel{background:#fff;color:var(--ink);border:0}
 .fchip{font-size:12.5px;padding:6px 13px;border-radius:999px;border:1px solid var(--line);background:var(--white);color:var(--ink2);transition:.18s}
 .fchip:hover{border-color:var(--green2);color:var(--green)}
 .fchip.on{background:var(--green);border-color:var(--green);color:#fff}
@@ -497,6 +532,33 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
   .carbon-in h2{font-size:25px}
   .rule-table{grid-template-columns:1fr}
 }
+/* 移动端底部导航：≤920px 时把顶栏菜单固定为底部标签栏，核心入口始终可见可点 */
+@media (max-width:920px){
+  /* 顶栏的 backdrop-filter 会成为 fixed 后代的包含块，移动端关掉，让底栏相对视口定位 */
+  header{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(248,245,238,.97)}
+  .nav{gap:12px}
+  .navright{margin-left:auto}
+  .menu{
+    position:fixed;left:0;right:0;bottom:0;top:auto;z-index:60;flex:none;
+    display:flex;gap:2px;overflow:visible;
+    background:rgba(248,245,238,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+    border-top:1px solid var(--line);
+    padding:6px 6px calc(6px + env(safe-area-inset-bottom));
+    box-shadow:0 -6px 20px rgba(19,32,25,.08);
+  }
+  .menu a{
+    flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;
+    font-size:11.5px;padding:12px 0;border-radius:10px;letter-spacing:0;
+  }
+  .menu a:hover{background:transparent;color:var(--ink2)}
+  .menu a.on{background:var(--green);color:#fff}
+  body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .cartbar{bottom:calc(68px + env(safe-area-inset-bottom))}
+  #toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+  .isbn-in{flex:1 1 100%}
+  .isbn-row .btn{flex:1 1 0}
+}
+@media (max-width:360px){ .menu a{font-size:10.5px} }
 
 /* ---------- 微信登录（演示） ---------- */
 .chip-user{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--ink2);text-decoration:none;transition:.2s}
@@ -1852,6 +1914,191 @@ function viewBook(id){
 /* ---------- 上门回收 ---------- */
 const COND_RATE = {'九成新':0.28,'八成新':0.22,'七成新':0.15};
 
+/* ---------- 回收页 · ISBN 扫码识别 ----------
+   本地教材库：ISBN → 书名 / 版次 / 出版社 / 参考定价
+   元数据来自豆瓣读书公开书目页（2026-12 核对）；定价以版权页为准，估价仅供预审 */
+const ISBN_DB = {
+  '9787040396638': {t:'高等数学·上册', e:'第7版', p:'高等教育出版社', price:39.8},
+  '9787302481447': {t:'C程序设计', e:'', p:'清华大学出版社', price:39},
+  '9787560025063': {t:'新视野大学英语读写教程1', e:'', p:'外语教学与研究出版社', price:27.9},
+  '9787040599022': {t:'思想道德与法治', e:'2023年版', p:'高等教育出版社', price:18},
+  '9787040425055': {t:'模拟电子技术基础', e:'第5版', p:'高等教育出版社', price:56},
+  '9787040444933': {t:'数字电子技术基础', e:'第6版', p:'高等教育出版社', price:49.3},
+  '9787040130362': {t:'单片机原理及应用', e:'', p:'高等教育出版社', price:34.1},
+  '9787118087680': {t:'通信原理', e:'第7版', p:'国防工业出版社', price:58},
+  '9787111268062': {t:'电力电子技术', e:'', p:'机械工业出版社', price:29},
+  '9787302310754': {t:'自动控制原理', e:'', p:'清华大学出版社', price:44.5},
+  '9787040492750': {t:'无机化学', e:'', p:'高等教育出版社', price:100},
+  '9787040184709': {t:'电路分析基础（上册）', e:'', p:'高等教育出版社', price:20.9},
+  '9787502582517': {t:'化工原理（下册）', e:'', p:'化学工业出版社', price:32},
+  '9787040192094': {t:'机械设计基础', e:'', p:'高等教育出版社', price:22.5},
+  '9787302189572': {t:'计算机导论', e:'', p:'清华大学出版社', price:49.8},
+  '9787302330646': {t:'数据结构（C++语言版）', e:'第3版', p:'清华大学出版社', price:39},
+  '9787040406641': {t:'数据库系统概论', e:'第5版', p:'高等教育出版社', price:39.6},
+  '9787121302954': {t:'计算机网络', e:'第7版', p:'电子工业出版社', price:45},
+  '9787121411748': {t:'计算机网络', e:'第8版', p:'电子工业出版社', price:59.8},
+  '9787810849982': {t:'中级财务会计', e:'', p:'东北财经大学出版社', price:32},
+  '9787810849630': {t:'成本会计', e:'', p:'东北财经大学出版社', price:28},
+  '9787502169862': {t:'石油炼制工程', e:'', p:'石油工业出版社', price:60},
+  '9787030059277': {t:'精细化工工艺学', e:'', p:'科学出版社', price:58},
+  '9787112047840': {t:'土木工程材料', e:'', p:'中国建筑工业出版社', price:33.4},
+  '9787040471700': {t:'Python语言程序设计基础', e:'第2版', p:'高等教育出版社', price:39}
+};
+let RC_ITEMS = [];   /* 已扫码 / 已识别的教材清单（仅内存） */
+
+function fmtYuan(v){ const n = Math.round(Number(v)*100)/100; return n.toFixed(2).replace(/\.00$/,'').replace(/(\.\d)0$/,'$1'); }
+function normIsbn(v){
+  let s = String(v||'').toUpperCase().replace(/[^0-9X]/g,'');
+  if(s.length === 10){            /* ISBN-10 转 ISBN-13 */
+    const core = '978' + s.slice(0,9);
+    let sum = 0; for(let i=0;i<12;i++) sum += (+core[i]) * (i%2 ? 3 : 1);
+    s = core + ((10 - sum%10) % 10);
+  }
+  return s;
+}
+function isbnValid(s){
+  if(!/^97[89]\d{10}$/.test(s)) return false;
+  let sum = 0; for(let i=0;i<12;i++) sum += (+s[i]) * (i%2 ? 3 : 1);
+  return ((10 - sum%10) % 10) === +s[12];
+}
+function curCond(){ const el = document.querySelector('#rCond .pill.on'); return el ? el.dataset.c : '八成新'; }
+function curCount(){ const el = document.querySelector('#rCount .pill.on'); return el ? +el.dataset.n : 5; }
+/* 估价：已识别教材按各自定价 × 品相系数；未扫码的其余册数按均价 45 元原价估算 */
+function recycleEstimate(){
+  const nPill = curCount();
+  const cond = curCond();
+  const rate = COND_RATE[cond] || 0.22;
+  const items = RC_ITEMS.slice();
+  let amount = 0;
+  items.forEach(it => { amount += Math.round(it.price * rate * 10) / 10; });
+  const rest = Math.max(0, nPill - items.length);
+  amount += rest * 45 * rate;
+  const n = Math.max(nPill, items.length);
+  return { n, cond, rate, scanned: items.length, rest, amount: Math.round(amount*10)/10, pts: n*30, co2: (n*0.6).toFixed(1), items };
+}
+function setIsbnHint(msg, cls){
+  const h = document.getElementById('rIsbnMsg');
+  if(!h) return;
+  h.textContent = msg;
+  h.className = 'isbn-hint' + (cls ? ' ' + cls : '');
+}
+function renderIsbnList(){
+  const box = document.getElementById('rItems'); if(!box) return;
+  const rate = COND_RATE[curCond()] || 0.22;
+  box.innerHTML = RC_ITEMS.map((it, i) => {
+    const est = Math.round(it.price * rate * 10) / 10;
+    const meta = [it.e, it.p].filter(Boolean).join(' · ');
+    return `<div class="isbn-item${it.known ? '' : ' unk'}">
+      <div class="info">
+        <div class="ti">${it.t}</div>
+        <div class="mt">ISBN ${it.isbn}${meta ? ' · ' + meta : ''}</div>
+      </div>
+      <div class="pr"><b>${C}${fmtYuan(est)}</b><span>${it.known ? '参考定价 ' + C + fmtYuan(it.price) + ' × ' + (rate*100).toFixed(0) + '%' : '未收录 · 按均价估算'}</span></div>
+      <button type="button" class="rm" title="移除这本" onclick="removeIsbn(${i})">✕</button>
+    </div>`;
+  }).join('');
+  if(RC_ITEMS.length){
+    const total = RC_ITEMS.reduce((a,x)=>a+x.price, 0);
+    const estSum = RC_ITEMS.reduce((a,x)=>a + Math.round(x.price*rate*10)/10, 0);
+    box.insertAdjacentHTML('beforeend', `<div class="isbn-sum">已识别 ${RC_ITEMS.length} 册 · 参考定价合计 ${C}${fmtYuan(total)} · 按当前品相预估 ${C}${fmtYuan(estSum)}</div>`);
+  }
+}
+function renderRecycleEst(){
+  const el = document.getElementById('rEst'); if(!el) return;
+  const e = recycleEstimate();
+  el.innerHTML = `<span>预估回收金 <b>${C}${fmtYuan(e.amount)}</b></span><span>碳积分 <b class="pt">+${e.pts}</b></span><span>预计减碳 ${e.co2} kgCO₂e</span>
+    <span class="est-note">${e.scanned ? `按 ${e.scanned} 册扫码定价${e.rest ? ' + ' + e.rest + ' 册均价' : ''}估算` : '未扫码：按原价 ' + C + '45/册 均价估算'} · 最终以现场验书为准</span>`;
+}
+function addIsbnFromInput(){
+  const inp = document.getElementById('rIsbn');
+  const raw = inp ? inp.value.trim() : '';
+  if(!raw){ setIsbnHint('请输入或扫描书背的 ISBN（13 位数字）', 'err'); if(inp) inp.focus(); return; }
+  const isbn = normIsbn(raw);
+  if(!isbnValid(isbn)){ setIsbnHint('ISBN 校验不通过：应为 13 位数字（或 10 位旧版 ISBN），请核对条码下方数字', 'err'); return; }
+  if(RC_ITEMS.some(x => x.isbn === isbn)){ setIsbnHint('这本已经在清单里了：ISBN ' + isbn, 'err'); toast('这本已经扫过了'); return; }
+  const db = ISBN_DB[isbn];
+  if(db){
+    RC_ITEMS.push({ isbn, t: db.t, e: db.e || '', p: db.p || '', price: db.price, known: true });
+    setIsbnHint('识别成功：《' + db.t + '》' + (db.e ? ' · ' + db.e : '') + ' · 参考定价 ' + C + fmtYuan(db.price), 'ok');
+    toast('已识别：' + db.t);
+  } else {
+    RC_ITEMS.push({ isbn, t: '未收录教材', e: '', p: '', price: 45, known: false });
+    setIsbnHint('ISBN ' + isbn + ' 校验通过，但本地教材库暂未收录：已按均价 ' + C + '45 暂估入清单，现场验书确认', 'ok');
+    toast('暂未收录该 ISBN，已按均价暂估');
+  }
+  if(inp) inp.value = '';
+  renderIsbnList();
+  renderRecycleEst();
+}
+function quickIsbn(v){
+  const inp = document.getElementById('rIsbn');
+  if(inp) inp.value = v;
+  addIsbnFromInput();
+}
+function removeIsbn(i){
+  RC_ITEMS.splice(i, 1);
+  renderIsbnList();
+  renderRecycleEst();
+  setIsbnHint('已移除。可继续扫码，或手动选择册数估价', '');
+}
+
+/* 摄像头扫条码：优先用浏览器原生 BarcodeDetector（EAN-13）；不支持时退回手动输入 */
+let RC_SCAN = { stream: null, timer: null };
+function stopScan(){
+  if(RC_SCAN.timer){ clearInterval(RC_SCAN.timer); RC_SCAN.timer = null; }
+  if(RC_SCAN.stream){ try{ RC_SCAN.stream.getTracks().forEach(t => t.stop()); }catch(e){} RC_SCAN.stream = null; }
+  const box = document.getElementById('scanBox'); if(box) box.remove();
+}
+async function startScan(){
+  if(!('BarcodeDetector' in window)){
+    setIsbnHint('这个浏览器不支持摄像头识码：请在书背条码下方找到 13 位数字手动输入（后 5 位通常在右下角小字）', '');
+    toast('当前浏览器不支持摄像头识码，请手动输入 ISBN');
+    const inp = document.getElementById('rIsbn'); if(inp) inp.focus();
+    return;
+  }
+  if(!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia){ toast('当前环境无法调用摄像头'); return; }
+  let detector;
+  try{
+    const fmts = await BarcodeDetector.getSupportedFormats().catch(() => ['ean_13']);
+    if(fmts && fmts.length && fmts.indexOf('ean_13') < 0){ toast('此设备不支持识别 EAN-13 商品条码，请手动输入 ISBN'); return; }
+    detector = new BarcodeDetector({ formats: ['ean_13'] });
+  }catch(e){ toast('当前浏览器不支持条码识别，请手动输入 ISBN'); return; }
+  try{
+    const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: 'environment' } } });
+    stopScan();
+    RC_SCAN.stream = stream;
+    const box = document.createElement('div');
+    box.className = 'scanbox'; box.id = 'scanBox';
+    box.innerHTML = '<div class="tip">把教材背面的条形码对准框内</div><div class="frame"><video id="scanVideo" autoplay playsinline muted></video></div><button type="button" class="btn btn-sm scan-cancel" id="scanClose">取消扫码</button>';
+    document.body.appendChild(box);
+    const video = box.querySelector('video');
+    video.srcObject = stream;
+    try{ await video.play(); }catch(e){}
+    box.querySelector('#scanClose').onclick = () => { stopScan(); };
+    box.onclick = (ev) => { if(ev.target === box) stopScan(); };
+    let busy = false;
+    RC_SCAN.timer = setInterval(async () => {
+      if(busy || !RC_SCAN.stream) return;
+      busy = true;
+      try{
+        const codes = await detector.detect(video);
+        if(codes && codes.length){
+          const raw = String(codes[0].rawValue || '');
+          stopScan();
+          const inp2 = document.getElementById('rIsbn');
+          if(inp2) inp2.value = raw;
+          addIsbnFromInput();
+        }
+      }catch(e){}
+      busy = false;
+    }, 280);
+  }catch(err){
+    stopScan();
+    setIsbnHint('摄像头打不开：可能是没有授权、设备被占用或浏览器不支持。请允许摄像头权限，或直接手动输入 13 位 ISBN', 'err');
+    toast('摄像头不可用，请改为手动输入 ISBN');
+  }
+}
+
 /* 回收照片：只放内存，不写 localStorage（base64 会超限） */
 let RC_PHOTOS = [];
 const RC_MAX = 6;
@@ -1940,6 +2187,16 @@ function viewRecycle(){
               <option>今天 18:30–20:00</option><option>明天 12:30–14:00</option>
               <option>明天 18:30–20:00</option><option>周末 10:00–12:00</option>
             </select></div>
+          <div class="field full"><label>扫码识别教材（选填 · 扫 ISBN 自动带出书名与参考定价）</label>
+            <div class="isbn-row">
+              <div class="isbn-in"><input id="rIsbn" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="书背条码下方 13 位数字，如 9787040396638" onkeydown="if(event.key==='Enter'){event.preventDefault();addIsbnFromInput();}"></div>
+              <button type="button" class="btn btn-primary btn-sm" onclick="addIsbnFromInput()">识别</button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="startScan()"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" style="vertical-align:-2px;margin-right:4px"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M4 12h16" stroke="#1a7a4d" stroke-width="1.6" stroke-linecap="round"/></svg>扫码</button>
+            </div>
+            <div class="isbn-demo">试扫示例：<button type="button" onclick="quickIsbn('9787040396638')">高等数学</button><button type="button" onclick="quickIsbn('9787040599022')">思想道德与法治</button><button type="button" onclick="quickIsbn('9787040425055')">模拟电子技术</button><button type="button" onclick="quickIsbn('9787121302954')">计算机网络</button></div>
+            <div class="isbn-hint" id="rIsbnMsg">支持 13 位 ISBN 与 10 位旧版 ISBN；识别后自动带出书名、版次、出版社与参考定价。未收录的 ISBN 会按均价暂估，现场验书确认。</div>
+            <div class="isbn-list" id="rItems"></div>
+          </div>
           <div class="field full"><label>预计册数</label>
             <div class="pillrow" id="rCount">
               ${[3,5,8,12,20].map((n,i)=>`<button class="pill ${i===1?'on':''}" data-n="${n}" onclick="pickCount(this)">${n} 册</button>`).join('')}
@@ -1963,11 +2220,12 @@ function viewRecycle(){
             <div class="uphcnt" id="rPhotoCount">未选照片 · 也可以现场验书时再拍</div>
           </div>
         </div>
+        <div class="recycle-est" id="rEst"></div>
         <div style="display:flex;gap:10px;margin-top:22px;flex-wrap:wrap">
           <button class="btn btn-primary" onclick="submitRecycle()">提交预约，生成回收单</button>
           <button class="btn btn-ghost" onclick="go('#/shop')">我想买书</button>
         </div>
-        <div style="font-size:11px;color:var(--ink3);margin-top:14px;line-height:1.8">※ 估价按“原价 × 品相系数”计算，以现场验书结果为准；缺页、泡水、盗版不予回收。单次满 8 册可约上门。<br>※ 上传照片后，回收员会在上门前完成版本与品相预审，现场按预审结论结算，减少当面议价；照片随本次预约归档，不对外公开。</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:14px;line-height:1.8">※ 估价按“原价 × 品相系数”计算：扫码识别后按各册参考定价精算，未扫码的册数按均价 ￥45 估算，最终以现场验书结果为准；缺页、泡水、盗版不予回收。单次满 8 册可约上门。<br>※ 上传照片后，回收员会在上门前完成版本与品相预审，现场按预审结论结算，减少当面议价；照片随本次预约归档，不对外公开。</div>
       </div>
       <div id="recycleResult"><div class="card result-card empty">
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="16" rx="1.5" stroke="#71857a" stroke-width="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5" stroke="#71857a" stroke-width="1.5"/><path d="M13 18c-2 .4-3 1.6-3 3" stroke="#71857a" stroke-width="1.5"/></svg>
@@ -1976,24 +2234,22 @@ function viewRecycle(){
     </div>
   </section>`;
 }
-function pickCount(el){ document.querySelectorAll('#rCount .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); }
-function pickCond(el){ document.querySelectorAll('#rCond .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); }
+function pickCount(el){ document.querySelectorAll('#rCount .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); renderIsbnList(); renderRecycleEst(); }
+function pickCond(el){ document.querySelectorAll('#rCond .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); renderIsbnList(); renderRecycleEst(); }
 function submitRecycle(){
-  const n = +$('#rCount .pill.on').dataset.n;
-  const cond = $('#rCond .pill.on').dataset.c;
+  const est = recycleEstimate();
+  const n = est.n, cond = est.cond, rate = est.rate, amount = est.amount, pts = est.pts, co2 = est.co2;
   const photos = RC_PHOTOS.slice();
-  const rate = COND_RATE[cond];
   const unit = Math.round(45 * rate * 10) / 10;
-  const amount = Math.round(unit * n);
-  const pts = n * 30;
-  const co2 = (n * 0.6).toFixed(1);
   const dorm = $('#rDorm').value, tm = $('#rTime').value, note = $('#rNote').value.trim();
   const no = 'HS-' + today().replace(/-/g,'').slice(4) + '-' + String(Math.floor(Math.random()*9000)+1000);
   S.points += pts;
   S.ledger.unshift({t:`回收教材 ${n} 册（${cond}）`, d:today(), n:pts});
   if(!S.orders) S.orders = [];
-  S.orders.unshift({no, n, amount, date:today(), type:'回收', photos:photos.length});
+  S.orders.unshift({no, n, amount, date:today(), type:'回收', photos:photos.length, isbn:est.items.map(x=>x.isbn)});
   save(); updateCartBar();
+  const pct = (rate*100).toFixed(0);
+  const scanTotal = est.items.reduce((a,x)=>a+x.price, 0);
   $('#recycleResult').innerHTML = `
     <div class="card result-card">
       <div class="rc-head"><svg width="20" height="20" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="9" stroke="#0f5132" stroke-width="1.6"/><path d="M8 12.5l2.5 2.5L16 9" stroke="#1a7a4d" stroke-width="1.8"/></svg>预约成功，等待验书</div>
@@ -2001,11 +2257,13 @@ function submitRecycle(){
       <div class="rc-row"><span>收书点</span><b>${dorm}</b></div>
       <div class="rc-row"><span>预约时间</span><b>${tm}</b></div>
       <div class="rc-row"><span>册数 / 品相</span><b>${n} 册 · ${cond}</b></div>
-      <div class="rc-row"><span>预估单价</span><b>${C}${unit} / 册（原价 ${C}45 × ${(rate*100).toFixed(0)}%）</b></div>
+      ${est.scanned?`<div class="rc-row"><span>已识别教材</span><b>${est.scanned} 册 · 参考定价合计 ${C}${fmtYuan(scanTotal)}</b></div>
+      <div class="rc-scanlist">${est.items.map(x=>`<div>· 《${x.t}》${x.known?'定价 '+C+fmtYuan(x.price):'未收录 · 按均价暂估'}</div>`).join('')}</div>`:''}
+      <div class="rc-row"><span>${est.scanned?'计价方式':'预估单价'}</span><b>${est.scanned?`扫码册按各自定价 × ${pct}%${est.rest?`，其余 ${est.rest} 册按均价 ${C}45 × ${pct}%`:''}`:`${C}${fmtYuan(unit)} / 册（原价 ${C}45 × ${pct}%）`}</b></div>
       ${note?`<div class="rc-row"><span>备注</span><b>${note}</b></div>`:''}
       <div class="rc-row"><span>照片预审</span><b>${photos.length?`已上传 ${photos.length} 张 · 上门前预审版本与品相`:'未上传照片 · 现场验书时再拍'}</b></div>
       ${photos.length?`<div class="rc-thumbs">${photos.map(p=>`<img src="${p.data}" alt="教材照片">`).join('')}</div>`:''}
-      <div class="rc-big">预估回收金<b>${C}${amount}</b><span style="font-size:11px;color:var(--ink3)">现场验书后结算</span></div>
+      <div class="rc-big">预估回收金<b>${C}${fmtYuan(amount)}</b><span style="font-size:11px;color:var(--ink3)">现场验书后结算</span></div>
       <div class="rc-points"><span>碳积分 <b>+${pts}</b></span><span>·</span><span>预计减碳 ${co2} kgCO₂e</span></div>
       <div style="font-size:11.5px;color:var(--ink3);line-height:1.9">带上教材到 ${dorm} 找“书循环”回收台，扫溯源码入库后当场结算。若品相不符，按实际品相重新定价。</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
@@ -2014,7 +2272,12 @@ function submitRecycle(){
       </div>
     </div>`;
   RC_PHOTOS = [];
+  RC_ITEMS = [];
   renderPhotoThumbs();
+  const isbnInp = document.getElementById('rIsbn'); if(isbnInp) isbnInp.value = '';
+  setIsbnHint('支持 13 位 ISBN 与 10 位旧版 ISBN；识别后自动带出书名、版次、出版社与参考定价。未收录的 ISBN 会按均价暂估，现场验书确认。', '');
+  renderIsbnList();
+  renderRecycleEst();
   toast(`预约成功，回收单 ${no}`);
 }
 
@@ -2325,9 +2588,11 @@ function render(){
   try{ refreshWxNav(); }catch(e){}
   if(path === 'match'){ try{ doMatch(); }catch(e){} }
   try{ renderPhotoThumbs(); }catch(e){}
+  try{ renderIsbnList(); renderRecycleEst(); }catch(e){}
 }
 
 window.addEventListener('hashchange', ()=>{
+  stopScan();
   render();
   window.scrollTo(0,0);
 });
