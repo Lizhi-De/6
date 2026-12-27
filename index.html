@@ -2017,6 +2017,10 @@ async function readImpImage(inp){
       .filter(l=>{
         if(!l || !/[\u4e00-\u9fa5]/.test(l)) return false;
         if(/^(星期|周一|周二|周三|周四|周五|周六|周日|上午|下午|晚上|节次|时间|地点|教师|任课|课程表|课表|序号|备注)/.test(l)) return false;
+        if(/^(我的|个人|学生)?课表/.test(l)) return false;
+        if(/第[一二三四五六七八九十0-9]{1,3}周/.test(l) && l.length < 14) return false;
+        if(/学期/.test(l) && l.length < 13) return false;
+        if(/^(学号|姓名|班级|专业|学院|周次)/.test(l)) return false;
         if(/^[\u4e00-\u9fa5]{1,2}$/.test(l)) return false;
         return true;
       })
