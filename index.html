@@ -542,6 +542,11 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
   .grid.split{grid-template-columns:1fr}
   .foot-in{grid-template-columns:1fr 1fr;gap:26px}
 }
+/* 平板/小笔记本：顶栏放不下英文副标与积分胶囊时先收起，保证 7 个导航入口全部可见不出现隐藏滚动 */
+@media (max-width:1120px){
+  .brand .btag{display:none}
+  .navright .chip-points{display:none}
+}
 @media (max-width:620px){
   .wrap{padding:0 16px}
   .sec{padding:52px 0}
@@ -570,7 +575,18 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
   .pagehead h1{font-size:28px}
   .dinfo h1{font-size:26px}
   .menu a{padding:6px 7px;font-size:12.5px}
+  /* 手机端顶栏：品牌+用户胶囊单行放下；碳积分入口收进底部标签栏，避免撑宽布局视口 */
+  .nav{gap:8px;min-width:0}
+  .brand{flex:0 1 auto;min-width:0}
+  .brand .bname{font-size:19px;white-space:nowrap}
+  .brand .btag{display:none}
+  .navright{gap:6px;min-width:0}
   .navright .btn-primary{display:none}
+  .navright .chip-points{display:none}
+  .chip-user{padding:6px 10px;gap:6px;min-width:0;flex:0 1 auto}
+  .chip-user b{font-size:12.5px;max-width:6em}
+  .chip-user .wxav{flex:0 0 22px}
+  .wrap.lockwrap{padding:0 16px 60px;gap:14px}
   .foot-in{grid-template-columns:1fr}
   .cartbar{right:12px;left:12px;bottom:12px;justify-content:space-between}
   .carbon-in{padding:44px 0}
@@ -608,13 +624,14 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 /* ---------- 微信登录（演示） ---------- */
 .chip-user{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--ink2);text-decoration:none;transition:.2s}
 .chip-user:hover{border-color:#b9e05f;color:var(--ink)}
-.chip-user b{font-weight:600;color:var(--ink);font-size:13px}
+.chip-user b{font-weight:600;color:var(--ink);font-size:13px;display:inline-block;max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
 .wxdot{width:15px;height:15px;border-radius:50%;background:#07c160;display:inline-block}
 .wxav{width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
 .wxmask{position:fixed;inset:0;background:rgba(16,28,22,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 .wxmask.on{display:flex}
 .wxcard{width:min(430px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:26px 24px 18px;position:relative;box-shadow:0 24px 60px rgba(15,40,30,.28);border:1px solid var(--line)}
-.wxclose{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:22px;color:var(--ink3);cursor:pointer;line-height:1}
+.wxclose{position:absolute;right:8px;top:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;font-size:24px;color:var(--ink3);cursor:pointer;line-height:1;border-radius:50%}
+.wxclose:active{background:var(--line2)}
 .wxh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .wxh .wico{width:26px;height:26px;border-radius:8px;background:#07c160;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700}
 .wxt{font-family:'Noto Serif SC',serif;font-size:20px;color:var(--ink)}
@@ -622,9 +639,10 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 .qrwrap{margin:16px auto 6px;width:180px;position:relative}
 .qrwrap svg{width:180px;height:180px;display:block;border:1px solid var(--line);border-radius:12px;padding:9px;background:#fff;box-sizing:border-box}
 .qrwrap .qrb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:7px;background:#07c160;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
-.wxform{display:grid;gap:10px;margin-top:14px}
-.wxrow{display:flex;gap:8px}
-.wxin{flex:1;min-width:0;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fbfdf9;color:var(--ink)}
+.wxform{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
+.wxform>*{min-width:0}
+.wxrow{display:flex;gap:8px;min-width:0}
+.wxin{flex:1 1 0%;min-width:0;width:0;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fbfdf9;color:var(--ink)}
 .wxin:focus{outline:none;border-color:#b9e05f;background:#fff}
 .wxbtn{border:0;border-radius:10px;padding:11px 16px;background:#07c160;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
 .wxbtn:disabled{opacity:.55;cursor:not-allowed}
@@ -637,9 +655,10 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 .wxkv dd{color:var(--ink);font-weight:500;margin:0}
 
 /* ---------- 登录门禁 ---------- */
-.lockwrap{display:grid;gap:18px;grid-template-columns:1.05fr .95fr;padding:0 24px 80px}
-@media (max-width:900px){ .lockwrap{grid-template-columns:1fr} }
-.lockcard{padding:26px 24px}
+.lockwrap{display:grid;gap:18px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding:0 24px 80px}
+.lockwrap>*{min-width:0}
+@media (max-width:900px){ .lockwrap{grid-template-columns:minmax(0,1fr)} }
+.lockcard{padding:26px 24px;min-width:0}
 .lockcard h3{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--ink);margin-bottom:8px}
 .locktip{font-size:12.5px;color:var(--ink3);line-height:1.75}
 .flist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
