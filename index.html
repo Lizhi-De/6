@@ -445,6 +445,32 @@ header{
 .tabbar button.on{color:var(--green);border-color:var(--green);font-weight:500}
 .ledger{background:var(--white)}
 .led-row{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line2);font-size:13px;gap:12px}
+/* 订单卡片 */
+.ord-list{display:flex;flex-direction:column;gap:16px}
+.ord-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+.ord-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
+.ord-head .ol{display:flex;flex-direction:column;gap:3px;font-size:13px}
+.ord-head .ol b{font-size:13.5px;color:var(--ink)}
+.ord-head .ol span{font-size:11.5px;color:var(--ink3)}
+.ord-status{font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
+.ord-status.ready{background:var(--amber-soft);color:#8a5a12}
+.ord-status.taken{background:var(--mint);color:var(--green)}
+.ord-body{padding:14px 22px;display:flex;flex-direction:column;gap:10px}
+.ord-item{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--ink2)}
+.ord-item .oi-l{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ord-item .oi-l b{color:var(--ink);font-weight:500;font-size:13px}
+.ord-item .oi-l span{font-size:11px;color:var(--ink3)}
+.ord-item .oi-p{font-family:'Noto Serif SC',serif;color:var(--ink);white-space:nowrap}
+.ord-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px dashed var(--line);flex-wrap:wrap}
+.ord-foot .of-total{font-size:13px;color:var(--ink2)}
+.ord-foot .of-total b{font-family:'Noto Serif SC',serif;font-size:18px;color:var(--green)}
+.ord-empty{padding:70px 24px;text-align:center;color:var(--ink3)}
+.ord-empty .oe-ic{font-size:34px;opacity:.6;margin-bottom:12px}
+.ord-empty p{font-size:13px;margin-top:6px}
+.ord-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
+.ord-stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
+.ord-stat b{font-family:'Noto Serif SC',serif;font-size:28px;color:var(--green);display:block;line-height:1.2}
+.ord-stat span{font-size:12px;color:var(--ink3)}
 .led-row .l{display:flex;flex-direction:column;gap:3px}
 .led-row .l span{font-size:11px;color:var(--ink3)}
 .led-row .n{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700}
@@ -1380,7 +1406,7 @@ const CURRICULUM = {
 /* ---------- 状态 ---------- */
 const KEY = 'shuxunhuan_demo_v1';
 const DEFAULT_STATE = {
-  cart:[], points:1280, ptTab:'ledger', orders:[],
+  cart:[], points:1280, ptTab:'ledger', orders:[], meTab:'purchased',
   filter:{col:'全部',cond:'全部',sort:'recommend',q:''},
   ledger:[
     {t:'邀请同班同学注册',d:'2026-12-18',n:60},
@@ -1444,9 +1470,11 @@ function refreshWxNav(){
   if(WXU){
     el.className = 'chip-user';
     el.innerHTML = `<span class="wxav" style="background:${WXU.color}">${WXU.nick.slice(-1)}</span><b>${WXU.nick}</b>`;
+    el.href = '#/me'; el.onclick = ()=>{};
   }else{
     el.className = 'chip-user';
     el.innerHTML = '<span class="wxdot"></span><b>微信登录</b>';
+    el.href = 'javascript:void(0)'; el.onclick = ()=>openWxModal();
   }
 }
 function openWxModal(){ const m = document.getElementById('wxMask'); if(!m) return; m.classList.add('on'); drawWxBody(); }
@@ -1483,6 +1511,7 @@ function drawWxBody(){
         <dt>绑定时间</dt><dd>${WXU.at}</dd>
         <dt>当前身份</dt><dd>${WXU.role}</dd>
       </dl>
+      <div class="wxform"><button class="wxbtn" onclick="closeWx();go('#/me')">我的订单 · 购买查询</button></div>
       <div class="wxform"><button class="wxbtn ghost" onclick="wxUnbind()">解除绑定</button></div>`;
     return;
   }
@@ -2975,15 +3004,94 @@ function checkout(){
   if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
   if(!S.cart.length){ toast('书架还是空的，先去配一份书单'); return; }
   const total = S.cart.reduce((a,id)=>a+(findBook(id)||{}).used,0);
-  const n = S.cart.length;
+  const items = S.cart.map(id=>{ const b=findBook(id); return b?{id:b.id,t:b.t,e:b.e,used:b.used,cond:b.cond}:null; }).filter(Boolean);
+  const n = items.length;
   const pts = n * 10;
   const no = 'DD-' + today().replace(/-/g,'').slice(2) + '-' + String(Math.floor(Math.random()*9000)+1000);
   S.points += pts;
   S.ledger.unshift({t:`预订教材 ${n} 册`, d:today(), n:pts});
-  S.orders.unshift({no, n, amount:total, date:today(), type:'购书'});
+  S.orders.unshift({no, n, amount:total, date:today(), type:'购书', status:'ready', items, point:6});
   S.cart = [];
   save(); render();
   toast(`预订成功：${n} 册 · 合计 ${C}${total} · +${pts} 积分，开学季到自提点取书`);
+}
+
+/* ---------- 我的 · 订单查询 ---------- */
+function myOrders(){
+  if(!S.orders) S.orders = [];
+  return S.orders.filter(o=>o.type==='购书');
+}
+function confirmPickup(no){
+  const o = S.orders.find(x=>x.no===no);
+  if(!o || o.status!=='ready') return;
+  o.status = 'taken';
+  o.takenAt = today();
+  save(); render();
+  toast('已确认取书，感谢使用书循环');
+}
+function viewMe(){
+  const orders = myOrders();
+  const ready = orders.filter(o=>o.status==='ready');
+  const taken = orders.filter(o=>o.status==='taken');
+  const tab = S.meTab || 'purchased';
+  const stat = [
+    {b:orders.length, s:'全部已购'},
+    {b:ready.length, s:'待取书'},
+    {b:taken.length, s:'已取书'}
+  ];
+  const card = (o)=>{
+    const st = o.status==='taken'
+      ? `<span class="ord-status taken">✓ 已取书</span>`
+      : `<span class="ord-status ready">待取书</span>`;
+    const rows = (o.items||[]).map(it=>`
+      <div class="ord-item">
+        <div class="oi-l"><b>${it.t}</b><span>${it.e||''}${it.cond?' · '+it.cond:''}</span></div>
+        <div class="oi-p">${C}${it.used}</div>
+      </div>`).join('');
+    return `
+    <div class="ord-card">
+      <div class="ord-head">
+        <div class="ol"><b>订单号 ${o.no}</b><span>下单时间：${o.date}${o.takenAt?' · 取书时间：'+o.takenAt:''}</span></div>
+        ${st}
+      </div>
+      <div class="ord-body">${rows || `<div class="ord-item"><span>教材明细（演示）</span></div>`}</div>
+      <div class="ord-foot">
+        <div class="of-total">共 ${o.n} 册 · 合计 <b>${C}${o.amount}</b></div>
+        ${o.status==='ready'
+          ? `<button class="btn btn-primary btn-sm" onclick="confirmPickup('${o.no}')">我已到自提点 · 确认取书</button>`
+          : `<button class="btn btn-ghost btn-sm" onclick="go('#/shop')">再买一单</button>`}
+      </div>
+    </div>`;
+  };
+  let list;
+  if(tab==='ready'){
+    list = ready.length ? `<div class="ord-list">${ready.map(card).join('')}</div>` : emptyOrder('暂无待取书的订单');
+  }else if(tab==='taken'){
+    list = taken.length ? `<div class="ord-list">${taken.map(card).join('')}</div>` : emptyOrder('暂无已取书的订单');
+  }else{
+    list = orders.length ? `<div class="ord-list">${orders.map(card).join('')}</div>` : emptyOrder('还没有购买记录，去书城挑一本吧');
+  }
+  return `
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#/home">首页</a> / 我的订单</div>
+      <span class="eyebrow">My orders</span>
+      <h1>我的订单</h1>
+      <p>查询已购买的教材，按「待取书 / 已取书」查看进度；到自提点当面验书后可确认取书。</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding:0 24px 80px">
+    <div class="ord-grid">${stat.map(x=>`<div class="ord-stat"><b>${x.b}</b><span>${x.s}</span></div>`).join('')}</div>
+    <div class="tabbar">
+      <button class="${tab==='purchased'?'on':''}" onclick="S.meTab='purchased';save();render()">全部已购</button>
+      <button class="${tab==='ready'?'on':''}" onclick="S.meTab='ready';save();render()">待取书</button>
+      <button class="${tab==='taken'?'on':''}" onclick="S.meTab='taken';save();render()">已取书</button>
+    </div>
+    ${list}
+  </section>`;
+}
+function emptyOrder(text){
+  return `<div class="ord-empty"><div class="oe-ic">📚</div><p>${text}</p><a class="btn btn-ghost btn-sm" style="margin-top:14px" href="#/shop">去教材书城</a></div>`;
 }
 
 let toastTimer;
@@ -3001,7 +3109,7 @@ function toast(msg){
 let WX_PENDING = null;
 function lockedTarget(){
   const t = WX_PENDING || '#/home';
-  const map = {'#/match':'课表配书','#/shop':'教材书城','#/points':'碳积分','#/data':'运营看板','#/about':'关于我们','#/recycle':'上门回收'};
+  const map = {'#/match':'课表配书','#/shop':'教材书城','#/points':'碳积分','#/data':'运营看板','#/about':'关于我们','#/recycle':'上门回收','#/me':'我的订单'};
   const k = t.split('/').slice(0,2).join('/');
   return map[k] || (k.indexOf('#/book') === 0 ? '教材详情' : '刚才那一页');
 }
@@ -3045,7 +3153,7 @@ function viewLogin(){
     </div>
   </div>`;
 }
-const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin};
+const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin, me:viewMe};
 
 function render(){
   const raw = (location.hash || '#/home').replace(/^#\//,'');
