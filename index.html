@@ -294,6 +294,14 @@ header{
   appearance:none;outline:none;transition:.2s;
 }
 .field select:focus,.field input:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(26,122,77,.1)}
+/* 预约时间：年/月/日/时/分 自选 */
+.dtrow{display:grid;grid-template-columns:1.25fr 1fr 1fr 1fr 1fr;gap:10px;max-width:560px}
+.dtrow select{padding:12px 10px;text-align:center;font-variant-numeric:tabular-nums;cursor:pointer;background-image:linear-gradient(45deg,transparent 50%,#8a9a90 50%),linear-gradient(135deg,#8a9a90 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:26px}
+.dtrow select.tpon{border-color:var(--green2);background:#f2fbf6}
+.dt-hint{font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.7}
+.dt-hint.bad{color:#b3403a}
+.dt-hint.ok{color:var(--green)}
+@media (max-width:560px){.dtrow{grid-template-columns:repeat(3,1fr)}.dtrow select{font-size:13px}}
 .matcher-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .hint{font-size:12px;color:var(--ink3)}
 .list-card{margin-top:24px;overflow:hidden}
@@ -2198,11 +2206,16 @@ function viewRecycle(){
               <option>3 号公寓 · 一楼大厅</option><option>5 号公寓 · 一楼大厅</option>
               <option>图书馆一层 · 循环书架</option>
             </select></div>
-          <div class="field"><label>预约时间</label>
-            <select id="rTime">
-              <option>今天 18:30–20:00</option><option>明天 12:30–14:00</option>
-              <option>明天 18:30–20:00</option><option>周末 10:00–12:00</option>
-            </select></div>
+          <div class="field full"><label>预约时间（年 / 月 / 日 / 时 / 分 自己选）</label>
+            <div class="dtrow">
+              <select id="rY" onchange="tpRebuild()"></select>
+              <select id="rM" onchange="tpRebuild()"></select>
+              <select id="rD" onchange="tpRebuild()"></select>
+              <select id="rH" onchange="tpMsg()"></select>
+              <select id="rMi" onchange="tpMsg()"></select>
+            </div>
+            <div class="dt-hint" id="rTimeMsg">可预约今天起 14 天内的任意时段</div>
+          </div>
           <div class="field full"><label>扫码识别教材（选填 · 扫 ISBN 自动带出书名与参考定价）</label>
             <div class="isbn-row">
               <div class="isbn-in"><input id="rIsbn" inputmode="numeric" maxlength="17" autocomplete="off" placeholder="书背条码下方 13 位数字，如 9787040396638" onkeydown="if(event.key==='Enter'){event.preventDefault();addIsbnFromInput();}"></div>
@@ -2252,13 +2265,107 @@ function viewRecycle(){
 }
 function pickCount(el){ document.querySelectorAll('#rCount .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); renderIsbnList(); renderRecycleEst(); }
 function pickCond(el){ document.querySelectorAll('#rCond .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); renderIsbnList(); renderRecycleEst(); }
+/* ---------- 预约时间：年/月/日/时/分 自选 ---------- */
+const TP_MAXDAY = 14;
+function tpPad(n){ return String(n).padStart(2,'0'); }
+function tpDay0(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function tpRange(){
+  const start = tpDay0(new Date());
+  const end = new Date(start.getTime() + TP_MAXDAY*864e5);
+  return {start, end};
+}
+function tpFill(sel, list, defVal){
+  if(!sel) return;
+  const cur = Number(sel.value);
+  sel.innerHTML = list.map(o=>`<option value="${o.v}">${o.t}</option>`).join('');
+  const pick = list.some(o=>o.v===cur) ? cur : (list.some(o=>o.v===defVal) ? defVal : (list.length?list[0].v:cur));
+  if(list.length) sel.value = String(pick);
+}
+function tpRebuild(){
+  const s=$('#rY'), mm=$('#rM'), dd=$('#rD'), hh=$('#rH'), mi=$('#rMi');
+  if(!s || !mm || !dd) return;
+  const {start,end} = tpRange();
+  const first = !s.innerHTML;
+  if(first){
+    const sd = new Date(start.getTime()+864e5);
+    s.dataset.seedY = sd.getFullYear(); s.dataset.seedM = sd.getMonth()+1; s.dataset.seedD = sd.getDate();
+  }
+  const seedY = Number(s.dataset.seedY) || start.getFullYear();
+  const seedM = Number(s.dataset.seedM) || (start.getMonth()+1);
+  const seedD = Number(s.dataset.seedD) || start.getDate();
+  const years=[];
+  for(let y=start.getFullYear(); y<=end.getFullYear(); y++) years.push({v:y, t:y+' 年'});
+  tpFill(s, years, seedY);
+  const yv = Number(s.value) || start.getFullYear();
+  const months=[];
+  for(let m=1; m<=12; m++){
+    if(new Date(yv,m,0) < start) continue;
+    if(new Date(yv,m-1,1) > end) continue;
+    months.push({v:m, t:m+' 月'});
+  }
+  tpFill(mm, months.length?months:[{v:seedM,t:seedM+' 月'}], seedM);
+  const mv = Number(mm.value) || seedM;
+  const days=[], dim=new Date(yv, mv, 0).getDate();
+  for(let d=1; d<=dim; d++){
+    const cur = new Date(yv, mv-1, d);
+    if(cur < start || cur > end) continue;
+    days.push({v:d, t:d+' 日'});
+  }
+  tpFill(dd, days.length?days:[{v:seedD,t:seedD+' 日'}], seedD);
+  if(!hh.innerHTML){
+    hh.innerHTML = Array.from({length:24},(_,i)=>`<option value="${i}">${tpPad(i)} 时</option>`).join('');
+    mi.innerHTML = Array.from({length:60},(_,i)=>`<option value="${i}">${tpPad(i)} 分</option>`).join('');
+    hh.value = '18'; mi.value = '30';
+  }
+  tpMsg();
+}
+function tpValue(){
+  const s=$('#rY'), mm=$('#rM'), dd=$('#rD'), hh=$('#rH'), mi=$('#rMi');
+  if(!s) return null;
+  const y=Number(s.value), m=Number(mm.value), d=Number(dd.value), h=Number(hh.value), n=Number(mi.value);
+  if(!y || !m || !d) return null;
+  return new Date(y, m-1, d, h, n, 0);
+}
+const TP_WK = ['周日','周一','周二','周三','周四','周五','周六'];
+function tpRead(){
+  const v = tpValue();
+  if(!v) return {ok:false, reason:'请先选择预约日期与时间'};
+  const now = new Date();
+  if(v.getTime() <= now.getTime()) return {ok:false, reason:'所选时间已经过去了，请选晚一点的时间'};
+  const {end} = tpRange();
+  if(v.getTime() > new Date(end.getFullYear(), end.getMonth(), end.getDate(), 23, 59).getTime())
+    return {ok:false, reason:'最多只能预约 14 天内的时间'};
+  const pad = n => String(n).padStart(2,'0');
+  const text = `${v.getFullYear()} 年 ${v.getMonth()+1} 月 ${v.getDate()} 日（${TP_WK[v.getDay()]}）${pad(v.getHours())}:${pad(v.getMinutes())}`;
+  return {ok:true, text, at:v};
+}
+function tpMsg(){
+  const box = document.getElementById('rTimeMsg'), v = tpValue();
+  if(!box || !v) return;
+  const pad = n => String(n).padStart(2,'0');
+  const r = tpRead();
+  const now = new Date();
+  const mins = Math.round((v.getTime() - now.getTime())/60000);
+  if(!r.ok){
+    box.className = 'dt-hint bad'; box.textContent = '⚠ ' + r.reason;
+  } else {
+    const sameDay = v.toDateString() === now.toDateString();
+    box.className = 'dt-hint ok';
+    box.textContent = `已选：${v.getFullYear()}年${v.getMonth()+1}月${v.getDate()}日 ${TP_WK[v.getDay()]} ${pad(v.getHours())}:${pad(v.getMinutes())}` +
+      (sameDay ? '（今天，约 ' + (mins>=60 ? Math.floor(mins/60)+' 小时 ' + (mins%60)+' 分钟后' : mins+' 分钟后') + '）' : '（建议整点或半点，实际到达可能前后 15 分钟）');
+  }
+}
+/* ---------- 预约提交 ---------- */
 function submitRecycle(){
   if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
   const est = recycleEstimate();
   const n = est.n, cond = est.cond, rate = est.rate, amount = est.amount, pts = est.pts, co2 = est.co2;
   const photos = RC_PHOTOS.slice();
   const unit = Math.round(45 * rate * 10) / 10;
-  const dorm = $('#rDorm').value, tm = $('#rTime').value, note = $('#rNote').value.trim();
+  const dorm = $('#rDorm').value, note = $('#rNote').value.trim();
+  const tp = tpRead();
+  if(!tp.ok){ toast(tp.reason); const box = document.getElementById('rTimeMsg'); if(box && box.scrollIntoView) box.scrollIntoView({block:'center'}); return; }
+  const tm = tp.text;
   const no = 'HS-' + today().replace(/-/g,'').slice(4) + '-' + String(Math.floor(Math.random()*9000)+1000);
   S.points += pts;
   S.ledger.unshift({t:`回收教材 ${n} 册（${cond}）`, d:today(), n:pts});
@@ -2285,7 +2392,7 @@ function submitRecycle(){
       <div style="font-size:11.5px;color:var(--ink3);line-height:1.9">带上教材到 ${dorm} 找“书循环”回收台，扫溯源码入库后当场结算。若品相不符，按实际品相重新定价。</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
         <button class="btn btn-primary btn-sm" onclick="go('#/points')">查看碳积分</button>
-        <button class="btn btn-ghost btn-sm" onclick="submitRecycle()">再约一单</button>
+        <button class="btn btn-ghost btn-sm" onclick="render()">再约一单</button>
       </div>
     </div>`;
   RC_PHOTOS = [];
@@ -2661,6 +2768,7 @@ function render(){
   if(path === 'match'){ try{ doMatch(); }catch(e){} }
   try{ renderPhotoThumbs(); }catch(e){}
   try{ renderIsbnList(); renderRecycleEst(); }catch(e){}
+  try{ if(path === 'recycle') tpRebuild(); }catch(e){}
 }
 
 window.addEventListener('hashchange', ()=>{
