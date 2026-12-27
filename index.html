@@ -310,6 +310,9 @@ header{
 .imp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line2);background:var(--paper2)}
 .imp-head h4{font-size:16px;margin-top:6px}
 .imp-note{font-size:11.5px;color:var(--ink3);line-height:1.9;padding:12px 18px;border-top:1px solid var(--line2);background:var(--paper2)}
+.imp-imgwrap{display:flex;gap:14px;align-items:center;margin-top:14px;padding:10px;border:1px dashed var(--line);border-radius:10px;background:var(--paper2)}
+.imp-imgwrap img{width:118px;height:118px;object-fit:cover;border-radius:8px;border:1px solid var(--line);background:#fff}
+.imp-imgwrap .hint{line-height:1.8}
 .matcher-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .hint{font-size:12px;color:var(--ink3)}
 .list-card{margin-top:24px;overflow:hidden}
@@ -1755,13 +1758,19 @@ function viewMatch(){
       <div class="imp-acts">
         <button class="btn btn-primary btn-sm" onclick="runImport()">开始识别配书</button>
         <button class="btn btn-ghost btn-sm" onclick="loadImpDemo()">填充示例课表</button>
+        <button class="btn btn-ghost btn-sm" onclick="pickImpImg()">上传课表图片</button>
         <button class="btn btn-ghost btn-sm" onclick="pickImpFile()">上传 .csv / .txt</button>
+        <input id="impImg" type="file" accept="image/*" style="display:none" onchange="readImpImage(this)">
         <input id="impFile" type="file" accept=".csv,.txt,text/plain" style="display:none" onchange="readImpFile(this)">
         <button class="btn btn-ghost btn-sm" onclick="clearImport()">清空</button>
         <span class="hint" id="impTip">课程名以外的时间、教师、教室会被自动忽略</span>
       </div>
+      <div id="impImgWrap" class="imp-imgwrap" style="display:none">
+        <img id="impImgPrev" alt="课表图片预览">
+        <span class="hint" id="impOcrMsg"></span>
+      </div>
       <div id="importResult"></div>
-      <p class="hint" style="margin-top:12px">※ 图片截图暂时不能直接识别（浏览器本地没法做文字识别），可以先在课表 App 里长按复制文字，或用 Excel 复制粘贴。</p>
+      <p class="hint" style="margin-top:12px">※ 传图片会自动做文字识别（浏览器本地跑，首次需联网下载约 2 MB 中文模型）；识别出的文字会填进上面的文本框，可以自己改一遍再点“开始识别配书”。教务系统网页截图、课表 App 截图都能用，图片越清晰越准。</p>
     </div>
     <div class="card matcher">
       <div class="mrow">
@@ -1853,6 +1862,7 @@ function impNorm(s){
     .replace(/[\s\u3000]/g,'')
     .replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,'');
   return t
+    .replace(/([\u4e00-\u9fa5])(III|II|I|V|X)(?![A-Za-z0-9\u4e00-\u9fa5])/g, (m,a,r)=>a + ({'I':'一','II':'二','III':'三','V':'五','X':'十'}[r]))
     .replace(/([\u4e00-\u9fa5])([1-9])(?![0-9])/g, (m,a,b)=>a + '一二三四五六七八九'[+b-1])
     .replace(/([\u4e00-\u9fa5])[A-Za-z](?=[\u4e00-\u9fa5]|$)/g, m=>m[0])
     .toUpperCase();
@@ -1908,6 +1918,8 @@ function impMatchRow(line){
   const raw = String(line).replace(/\u3000/g,' ').trim();
   if(!raw) return null;
   const cells = raw.split(/\t|,|，|;|；|\|/).map(s=>s.trim()).filter(Boolean);
+  const cut = raw.split(/(?:周[一二三四五六日天]|星期[一二三四五六日天]|第\s*[0-9]+|节次|上午|下午|晚上|节\b)/)[0].trim();
+  if(cut && cut !== raw && !cells.includes(cut)) cells.push(cut);
   let best = null;
   cells.forEach(c=>{
     const r = impMatchCell(c);
@@ -1934,8 +1946,95 @@ function readImpFile(inp){
   fr.onerror = () => toast('文件读取失败，请换 .csv / .txt');
   fr.readAsText(f, 'UTF-8');
 }
-function loadImpDemo(){
-  const t = document.getElementById('impText'); t.value = IMP_DEMO;
+/* 课表图片 → 文字（浏览器本地 OCR，首次联网下载引擎与中文模型） */
+let IMP_OCR_BUSY = false;
+const IMP_OCR_CDN = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js';
+const IMP_OCR_LANG = 'https://cdn.jsdelivr.net/gh/naptha/tessdata@gh-pages/4.0.0_fast';
+function impOcrMsg(t, good){
+  const m = document.getElementById('impOcrMsg');
+  if(!m) return;
+  m.textContent = t;
+  m.style.color = good ? 'var(--green)' : '';
+}
+function impLoadScript(src){
+  return new Promise((res,rej)=>{
+    if(window.Tesseract) return res();
+    const s = document.createElement('script');
+    s.src = src; s.async = true;
+    s.onload = ()=> res();
+    s.onerror = ()=> rej(new Error('识别引擎下载失败，可能网络限制'));
+    document.head.appendChild(s);
+  });
+}
+function impToCanvas(file){
+  return new Promise((res,rej)=>{
+    const fr = new FileReader();
+    fr.onload = ()=>{
+      const img = new Image();
+      img.onload = ()=>{
+        const maxW = 1500;
+        const sc = Math.min(1, maxW/img.width);
+        const c = document.createElement('canvas');
+        c.width = Math.round(img.width*sc); c.height = Math.round(img.height*sc);
+        const x = c.getContext('2d');
+        x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height);
+        x.drawImage(img,0,0,c.width,c.height);
+        res(c);
+      };
+      img.onerror = ()=> rej(new Error('图片打不开，换个 JPG/PNG 试试'));
+      img.src = fr.result;
+    };
+    fr.onerror = ()=> rej(new Error('图片读取失败'));
+    fr.readAsDataURL(file);
+  });
+}
+function pickImpImg(){ document.getElementById('impImg').click(); }
+async function readImpImage(inp){
+  const f = inp.files && inp.files[0];
+  if(!f) return;
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
+  if(IMP_OCR_BUSY){ toast('正在识别上一张，稍等'); return; }
+  IMP_OCR_BUSY = true;
+  const wrap = document.getElementById('impImgWrap'), prev = document.getElementById('impImgPrev');
+  if(wrap) wrap.style.display = 'flex';
+  if(prev) prev.src = URL.createObjectURL(f);
+  const t0 = Date.now();
+  try{
+    impOcrMsg('① 加载识别引擎（首次约 2 MB，需要联网）…');
+    await impLoadScript(IMP_OCR_CDN);
+    impOcrMsg('② 处理图片…');
+    const canvas = await impToCanvas(f);
+    impOcrMsg('③ 识别文字… 0%（首次还要下中文模型，稍慢）');
+    const worker = await window.Tesseract.createWorker('chi_sim', 1, {
+      langPath: IMP_OCR_LANG,
+      logger: m => { if(m && m.status === 'recognizing text') impOcrMsg('③ 识别文字… ' + Math.round((m.progress||0)*100) + '%'); }
+    });
+    const r = await worker.recognize(canvas);
+    if(worker.terminate) await worker.terminate();
+    let text = String((r.data && r.data.text) || '');
+    text = text.split(/\r?\n/)
+      .map(l=>l.replace(/[\s\u3000]+/g,' ').replace(/[｜|]/g,' ').trim())
+      .filter(l=>{
+        if(!l || !/[\u4e00-\u9fa5]/.test(l)) return false;
+        if(/^(星期|周一|周二|周三|周四|周五|周六|周日|上午|下午|晚上|节次|时间|地点|教师|任课|课程表|课表|序号|备注)/.test(l)) return false;
+        if(/^[\u4e00-\u9fa5]{1,2}$/.test(l)) return false;
+        return true;
+      })
+      .join('\n');
+    const secs = Math.round((Date.now()-t0)/1000);
+    if(!text){ impOcrMsg('这张图没读出课程文字（可能太模糊或被压缩过），换张清晰的截图，或直接粘贴文字', true); return; }
+    const ta = document.getElementById('impText');
+    ta.value = text;
+    impOcrMsg(`识别完成：${text.split('\n').length} 行 · 用时 ${secs} 秒。文字已填到上面文本框，可直接点“开始识别配书”，有错字可先手改`, true);
+    runImport();
+  }catch(e){
+    impOcrMsg('识别失败：' + ((e && e.message) || '未知错误') + '。可以直接把课程文字粘贴进去，或上传 .csv/.txt。', true);
+  }finally{
+    IMP_OCR_BUSY = false;
+    inp.value = '';
+  }
+}
+function loadImpDemo(){  const t = document.getElementById('impText'); t.value = IMP_DEMO;
   const tip = document.getElementById('impTip'); if(tip) tip.textContent = '已填充示例课表，可直接点“开始识别配书”';
   runImport();
 }
