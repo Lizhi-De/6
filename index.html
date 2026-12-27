@@ -590,6 +590,18 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 .wxkv{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;font-size:13px;margin-top:16px}
 .wxkv dt{color:var(--ink3)}
 .wxkv dd{color:var(--ink);font-weight:500;margin:0}
+
+/* ---------- 登录门禁 ---------- */
+.lockwrap{display:grid;gap:18px;grid-template-columns:1.05fr .95fr;padding:0 24px 80px}
+@media (max-width:900px){ .lockwrap{grid-template-columns:1fr} }
+.lockcard{padding:26px 24px}
+.lockcard h3{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--ink);margin-bottom:8px}
+.locktip{font-size:12.5px;color:var(--ink3);line-height:1.75}
+.flist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
+.flist .fi{display:flex;gap:10px;font-size:13px;color:var(--ink2);line-height:1.7;padding-bottom:12px;border-bottom:1px dashed var(--line)}
+.flist .fi:last-child{border-bottom:0;padding-bottom:0}
+.flist .fi b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.flist .fck{width:20px;height:20px;flex:none;border-radius:50%;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
 </style>
 </head>
 <body>
@@ -1408,6 +1420,8 @@ let WXU = (function(){ try{ return JSON.parse(localStorage.getItem(WX_KEY)||'nul
 function wxPersist(){ try{ localStorage.setItem(WX_KEY, JSON.stringify(WXU)); }catch(e){} }
 function refreshWxNav(){
   const el = document.getElementById('navUser'); if(!el) return;
+  const np = document.getElementById('navPoints');
+  if(np && !WXU) np.textContent = '—';
   if(WXU){
     el.className = 'chip-user';
     el.innerHTML = `<span class="wxav" style="background:${WXU.color}">${WXU.nick.slice(-1)}</span><b>${WXU.nick}</b>`;
@@ -1471,14 +1485,16 @@ function drawWxBody(){
     </div>`;
 }
 function wxDemoLogin(){
-  const pi = document.getElementById('wxPhone');
+  const pi = document.getElementById('wxPhone') || document.getElementById('wxPhone2');
   const phone = (pi && pi.value || '').trim();
   if(phone && !/^1\d{10}$/.test(phone)){ toast('手机号要 11 位、1 开头'); return; }
   const names = ['吃书的猫','旧书新读','图书馆钉子户','三教五楼','二手书猎人','碳积分玩家','夜读的灯','书页收藏家'];
   WXU = { nick: names[Math.floor(Math.random()*names.length)] + Math.floor(10+Math.random()*90), color: WX_COLORS[Math.floor(Math.random()*WX_COLORS.length)], phone: phone, at: today(), role: '读者（只读）' };
   wxPersist(); refreshWxNav(); closeWx();
-  if(!S.wxGift){ S.wxGift = true; S.points += 50; save(); updateCartBar(); toast('微信绑定成功（演示）· 碳积分 +50'); }
-  else { toast('微信绑定成功（演示）'); }
+  if(!S.wxGift){ S.wxGift = true; S.points += 50; save(); updateCartBar(); toast('微信登录成功（演示）· 碳积分 +50'); }
+  else { toast('微信登录成功（演示）'); }
+  const target = WX_PENDING; WX_PENDING = null;
+  if(target && target !== location.hash){ go(target); } else { render(); }
 }
 function wxSendCode(){
   const pi = document.getElementById('wxPhone');
@@ -2237,6 +2253,7 @@ function viewRecycle(){
 function pickCount(el){ document.querySelectorAll('#rCount .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); renderIsbnList(); renderRecycleEst(); }
 function pickCond(el){ document.querySelectorAll('#rCond .pill').forEach(x=>x.classList.remove('on')); el.classList.add('on'); renderIsbnList(); renderRecycleEst(); }
 function submitRecycle(){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
   const est = recycleEstimate();
   const n = est.n, cond = est.cond, rate = est.rate, amount = est.amount, pts = est.pts, co2 = est.co2;
   const photos = RC_PHOTOS.slice();
@@ -2356,6 +2373,7 @@ function viewPoints(){
 }
 
 function redeem(id){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
   const g = GIFTS.find(x=>x.id===id);
   if(!g) return;
   if(S.points < g.p){ toast(`积分不足，还差 ${g.p - S.points} 分`); return; }
@@ -2522,6 +2540,7 @@ function viewAbout(){
 function go(h){ if(location.hash === h){ render(); } else { location.hash = h; } }
 
 function addToCart(id){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
   const b = findBook(id);
   if(!b) return;
   if(S.cart.includes(b.id)){ toast('这本书已经在书架里了'); return; }
@@ -2542,6 +2561,7 @@ function updateCartBar(){
 }
 
 function checkout(){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
   if(!S.cart.length){ toast('书架还是空的，先去配一份书单'); return; }
   const total = S.cart.reduce((a,id)=>a+(findBook(id)||{}).used,0);
   const n = S.cart.length;
@@ -2566,13 +2586,65 @@ function toast(msg){
 }
 
 /* ---------- 路由 ---------- */
-const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout};
+/* ---------- 登录门禁 ---------- */
+let WX_PENDING = null;
+function lockedTarget(){
+  const t = WX_PENDING || '#/home';
+  const map = {'#/match':'课表配书','#/shop':'教材书城','#/points':'碳积分','#/data':'运营看板','#/about':'关于我们','#/recycle':'上门回收'};
+  const k = t.split('/').slice(0,2).join('/');
+  return map[k] || (k.indexOf('#/book') === 0 ? '教材详情' : '刚才那一页');
+}
+function viewLogin(){
+  return `
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#/home">首页</a> / 微信登录</div>
+      <span class="eyebrow">Sign in</span>
+      <h1>先登录，再用全套功能</h1>
+      <p>本站已开启微信身份门禁：未登录只能浏览首页；课表配书、教材书城、上门回收、碳积分、运营看板需先完成微信登录（当前为演示绑定）。登录后自动回到你要去的那一页。</p>
+    </div>
+  </section>
+  <div class="wrap lockwrap">
+    <div class="card lockcard">
+      <h3>微信登录</h3>
+      <p class="locktip">扫码绑定本机微信身份（演示）。绑定后书单、预约与积分记录跟着这个身份走；换设备需要用同一个手机号再绑一次。</p>
+      <div class="qrwrap" style="margin:14px auto 6px">${qrMock()}<span class="qrb">微</span></div>
+      <p class="locktip" style="text-align:center;margin-top:0">演示二维码 · 不可扫描</p>
+      <button class="wxbtn" style="width:100%;margin-top:10px" onclick="wxDemoLogin()">模拟扫码成功 · 微信登录</button>
+      <div class="wxform">
+        <div class="wxrow">
+          <input class="wxin" id="wxPhone2" inputmode="numeric" maxlength="11" placeholder="绑定手机号（选填，11 位）">
+          <button class="wxbtn ghost" onclick="wxDemoLogin()">带手机号登录</button>
+        </div>
+      </div>
+      <p class="locktip" style="margin-top:16px">登录后前往：<b style="color:var(--ink)">${lockedTarget()}</b></p>
+      <a class="btn btn-ghost btn-sm" href="#/home" style="margin-top:10px">先去首页逛逛</a>
+    </div>
+    <div class="card lockcard">
+      <h3>登录后可用的功能</h3>
+      <div class="flist">
+        <div class="fi"><span class="fck">✓</span><div><b>课表配书</b>12 个学院 · 62 个专业 · 按学期一键配齐整套，缺书标「待补」</div></div>
+        <div class="fi"><span class="fck">✓</span><div><b>教材书城</b>64 本真实封面、比价、库存；整套加入书架</div></div>
+        <div class="fi"><span class="fck">✓</span><div><b>上门回收</b>ISBN 扫码识别、逐册估价、预约宿舍楼收书点</div></div>
+        <div class="fi"><span class="fck">✓</span><div><b>碳积分</b>卖书 +30 / 买书 +10，明细可查，兑教材券</div></div>
+        <div class="fi"><span class="fck">✓</span><div><b>运营看板</b>回收量、周转率、减碳量数据</div></div>
+        <div class="fi"><span class="fck">✓</span><div><b>关于与团队</b>运营模式、消毒溯源、进站二维码</div></div>
+      </div>
+      <p class="locktip" style="margin-top:16px;border-top:1px dashed var(--line);padding-top:12px">说明：当前站为三创赛演示，登录是"演示绑定"，不是微信官方授权。真实扫码登录需 AppID + 后端换取 openid + 已备案回调域名。</p>
+    </div>
+  </div>`;
+}
+const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin};
 
 function render(){
   const raw = (location.hash || '#/home').replace(/^#\//,'');
   const parts = raw.split('/');
-  const path = parts[0] || 'home';
+  let path = parts[0] || 'home';
   const param = parts[1];
+  if(!WXU && path !== 'home' && path !== 'login'){
+    WX_PENDING = '#/' + raw;
+    path = 'login';
+  }
   const fn = VIEWS[path] || viewHome;
   const view = document.getElementById('view');
   try{
