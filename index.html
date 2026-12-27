@@ -302,6 +302,14 @@ header{
 .dt-hint.bad{color:#b3403a}
 .dt-hint.ok{color:var(--green)}
 @media (max-width:560px){.dtrow{grid-template-columns:repeat(3,1fr)}.dtrow select{font-size:13px}}
+/* 导入课表 */
+.imp-ta{width:100%;min-height:104px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--white);outline:none;transition:.2s;font-family:inherit;font-size:13.5px;line-height:1.85;resize:vertical}
+.imp-ta:focus{border-color:var(--green2);box-shadow:0 0 0 3px rgba(26,122,77,.1)}
+.imp-acts{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
+.imp-res{margin-top:20px;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--white)}
+.imp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;padding:16px 18px;border-bottom:1px solid var(--line2);background:var(--paper2)}
+.imp-head h4{font-size:16px;margin-top:6px}
+.imp-note{font-size:11.5px;color:var(--ink3);line-height:1.9;padding:12px 18px;border-top:1px solid var(--line2);background:var(--paper2)}
 .matcher-foot{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:18px;flex-wrap:wrap}
 .hint{font-size:12px;color:var(--ink3)}
 .list-card{margin-top:24px;overflow:hidden}
@@ -1740,6 +1748,21 @@ function viewMatch(){
     </div>
   </section>
   <section class="wrap" style="padding-bottom:80px">
+    <div class="card matcher" style="margin-bottom:22px">
+      <h3 class="serif" style="font-size:19px">导入我的课表 · 自动配书</h3>
+      <p class="hint" style="margin:8px 0 12px;line-height:1.9">把你自己这学期的课表导进来，系统按课程名自动匹配教材、版次、出版社和二手价，识别不准的会标出来让你核对。<br>支持三种方式：<b>①</b> 从教务系统 / 课表 App 复制课程名粘贴（每行一门）；<b>②</b> 在 Excel 里框选课程列，Ctrl+C 后直接粘到下面（自动按单元格拆行）；<b>③</b> 上传 .csv / .txt 文件。</p>
+      <textarea id="impText" class="imp-ta" placeholder="每行一门课，例如：&#10;高等数学A（上）&#10;大学英语Ⅰ&#10;电路分析基础&#10;单片机原理与应用"></textarea>
+      <div class="imp-acts">
+        <button class="btn btn-primary btn-sm" onclick="runImport()">开始识别配书</button>
+        <button class="btn btn-ghost btn-sm" onclick="loadImpDemo()">填充示例课表</button>
+        <button class="btn btn-ghost btn-sm" onclick="pickImpFile()">上传 .csv / .txt</button>
+        <input id="impFile" type="file" accept=".csv,.txt,text/plain" style="display:none" onchange="readImpFile(this)">
+        <button class="btn btn-ghost btn-sm" onclick="clearImport()">清空</button>
+        <span class="hint" id="impTip">课程名以外的时间、教师、教室会被自动忽略</span>
+      </div>
+      <div id="importResult"></div>
+      <p class="hint" style="margin-top:12px">※ 图片截图暂时不能直接识别（浏览器本地没法做文字识别），可以先在课表 App 里长按复制文字，或用 Excel 复制粘贴。</p>
+    </div>
     <div class="card matcher">
       <div class="mrow">
         <div class="field"><label>学院</label><select id="fCol" onchange="onMatchChange('col')">${cols.map(c=>`<option>${c}</option>`).join('')}</select></div>
@@ -1811,11 +1834,189 @@ function doMatch(){
     </div>`;
 }
 
-function addBundle(ids, order){
-  let n = 0;
+/* ---------- 导入课表 · 自动配书 ---------- */
+let IMP_INDEX = null, IMP_RESULT = [];
+const IMP_NOBOOK = ['体育','军训','形势与政策','职业生涯规划','大学生心理健康','劳动教育','入学教育','就业指导','毕业设计','顶岗实习','社会实践','志愿服务','公益劳动'];
+const IMP_DEMO = `高等数学A（上）	周一 1-2节	教1-101
+大学英语Ⅰ	周一 3-4节	教2-203
+电路分析基础	周二 1-2节	教3-305
+单片机原理与应用	周三 5-6节	实训楼A-402
+传感器与检测技术	周四 3-4节	教1-208
+C语言程序设计	周四 5-6节	机房B-203
+体育（一）	周五 1-2节	田径场
+形势与政策	周五 7-8节	教1-306`;
+function impNorm(s){
+  const R = {'Ⅰ':'一','Ⅱ':'二','Ⅲ':'三','Ⅳ':'四','Ⅴ':'五','Ⅵ':'六','Ⅶ':'七','Ⅷ':'八'};
+  let t = String(s||'')
+    .replace(/[ⅠⅡⅢⅣⅤⅥⅦⅧ]/g, m=>R[m])
+    .replace(/[０-９]/g, m=>String.fromCharCode(m.charCodeAt(0) - 65248))
+    .replace(/[\s\u3000]/g,'')
+    .replace(/[^\u4e00-\u9fa5A-Za-z0-9]/g,'');
+  return t
+    .replace(/([\u4e00-\u9fa5])([1-9])(?![0-9])/g, (m,a,b)=>a + '一二三四五六七八九'[+b-1])
+    .replace(/([\u4e00-\u9fa5])[A-Za-z](?=[\u4e00-\u9fa5]|$)/g, m=>m[0])
+    .toUpperCase();
+}
+function impIndex(){
+  if(IMP_INDEX) return IMP_INDEX;
+  const map = new Map();
+  Object.keys(CURRICULUM).forEach(col=>{
+    Object.keys(CURRICULUM[col]).forEach(maj=>{
+      Object.keys(CURRICULUM[col][maj]).forEach(term=>{
+        CURRICULUM[col][maj][term].forEach(([course,bid])=>{
+          if(bid > 0){ const k = impNorm(course); if(k && !map.has(k)) map.set(k, {course, bid, col, maj}); }
+        });
+      });
+    });
+  });
+  BOOKS.forEach(b=>{
+    const k = impNorm(b.course || b.t);
+    if(k && !map.has(k)) map.set(k, {course:b.course || b.t, bid:b.id, col:b.col});
+  });
+  IMP_INDEX = map;
+  return map;
+}
+function impBigrams(s){ const r=[]; for(let i=0;i<s.length-1;i++) r.push(s.slice(i,i+2)); return r; }
+function impSim(a,b){
+  if(!a || !b) return 0;
+  if(a === b) return 1;
+  if(a.includes(b) || b.includes(a)) return 0.85;
+  const A = impBigrams(a), B = impBigrams(b);
+  if(!A.length || !B.length) return 0;
+  const m = new Map();
+  A.forEach(x=>m.set(x,(m.get(x)||0)+1));
+  let hit = 0;
+  B.forEach(x=>{ const c = m.get(x)||0; if(c>0){ hit++; m.set(x,c-1); } });
+  return 2*hit/(A.length+B.length);
+}
+function impMatchCell(text){
+  const clean = impNorm(text);
+  if(!clean) return null;
+  const idx = impIndex();
+  if(idx.has(clean)) return {course:idx.get(clean).course, bid:idx.get(clean).bid, col:idx.get(clean).col, score:1, how:'精确'};
+  let cont = null, near = null;
+  for(const [k,v] of idx){
+    if(clean.includes(k)){ if(!cont || k.length > cont.k.length) cont = {k, ...v}; }
+    const sc = impSim(clean,k);
+    if(!near || sc > near.score) near = {k, ...v, score:sc};
+  }
+  if(cont) return {course:cont.course, bid:cont.bid, col:cont.col, score:0.95, how:'包含'};
+  if(near && near.score >= 0.55) return {course:near.course, bid:near.bid, col:near.col, score:near.score, how:'近似'};
+  return {bid:0, score: near ? near.score : 0, how:'未匹配', near: near ? near.course : ''};
+}
+function impMatchRow(line){
+  const raw = String(line).replace(/\u3000/g,' ').trim();
+  if(!raw) return null;
+  const cells = raw.split(/\t|,|，|;|；|\|/).map(s=>s.trim()).filter(Boolean);
+  let best = null;
+  cells.forEach(c=>{
+    const r = impMatchCell(c);
+    if(r && r.bid && (!best || r.score > best.score)) best = r;
+  });
+  if(best){ best.raw = raw; return best; }
+  const longest = cells.length ? cells.slice().sort((a,b)=>b.length-a.length)[0] : raw;
+  const near = impMatchCell(longest);
+  const nk = impNorm(raw);
+  if(IMP_NOBOOK.some(w=>nk.includes(impNorm(w))) && !(near && near.score >= 0.8))
+    return {raw, bid:-1, score:1, how:'无需教材'};
+  return {raw, bid:0, score: near ? near.score : 0, how:'未匹配', near: near && near.score >= 0.4 ? near.near : ''};
+}
+function pickImpFile(){ document.getElementById('impFile').click(); }
+function readImpFile(inp){
+  const f = inp.files && inp.files[0]; if(!f) return;
+  const fr = new FileReader();
+  fr.onload = () => {
+    document.getElementById('impText').value = String(fr.result || '').slice(0, 20000);
+    const tip = document.getElementById('impTip');
+    if(tip) tip.textContent = '已读取 ' + f.name + '（' + Math.round(f.size/1024) + ' KB），点“开始识别配书”';
+    inp.value = '';
+  };
+  fr.onerror = () => toast('文件读取失败，请换 .csv / .txt');
+  fr.readAsText(f, 'UTF-8');
+}
+function loadImpDemo(){
+  const t = document.getElementById('impText'); t.value = IMP_DEMO;
+  const tip = document.getElementById('impTip'); if(tip) tip.textContent = '已填充示例课表，可直接点“开始识别配书”';
+  runImport();
+}
+function clearImport(){
+  const t = document.getElementById('impText'); t.value = '';
+  const r = document.getElementById('importResult'); if(r) r.innerHTML = '';
+  IMP_RESULT = [];
+}
+function runImport(){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
+  const box = document.getElementById('importResult');
+  const raw = document.getElementById('impText').value || '';
+  if(!raw.trim()){ toast('先把课表粘贴或上传进来'); return; }
+  const lines = raw.split(/\r?\n/);
+  const seen = new Set();
+  IMP_RESULT = [];
+  lines.forEach(l=>{
+    const m = impMatchRow(l);
+    if(!m) return;
+    const key = m.bid > 0 ? 'b' + m.bid : 'r' + impNorm(m.raw);
+    if(seen.has(key)) return;
+    seen.add(key);
+    IMP_RESULT.push(m);
+  });
+  const matched = IMP_RESULT.filter(r=>r.bid > 0);
+  const nobook = IMP_RESULT.filter(r=>r.bid === -1);
+  const missed = IMP_RESULT.filter(r=>r.bid === 0);
+  let full = 0, sum = 0;
+  matched.forEach(r=>{ const b = findBook(r.bid); if(b){ full += b.price; sum += b.used; } });
+  const rows = IMP_RESULT.map((r,i)=>{
+    if(r.bid === -1) return `<tr>
+      <td><span class="tt">${String(i+1).padStart(2,'0')} · ${esc(r.raw)}</span><span class="ss">无需教材</span></td>
+      <td colspan="5" style="font-size:12px;color:var(--ink3)">体育、形势与政策、职业规划这类课程一般不发教材或学院统一发放，不用另买</td></tr>`;
+    const b = r.bid ? findBook(r.bid) : null;
+    if(!b) return `<tr>
+      <td><span class="tt">${String(i+1).padStart(2,'0')} · ${esc(r.raw)}</span><span class="ss">未能自动匹配</span></td>
+      <td colspan="4" style="font-size:12px;color:var(--ink3)">${r.near?`最接近：${esc(r.near)}（把握 ${Math.round(r.score*100)}%）· 未上架，可登记求书`:'本校目录里没找到这门课对应的教材，可到书城按关键词搜索'}</td>
+      <td><a class="btn btn-ghost btn-sm" href="#/shop">去书城找</a></td></tr>`;
+    const conf = Math.round(r.score*100);
+    return `<tr>
+      <td><span class="tt">${String(i+1).padStart(2,'0')} · ${esc(r.raw)}</span><span class="ss">识别为：${esc(r.course)} · ${r.how}匹配 ${conf}%</span></td>
+      <td><span class="tt" style="font-size:13.5px">${b.t}</span><span class="ss">${b.e} · ${b.a} · ${b.p}</span></td>
+      <td data-l="原价">${C}${b.price}</td>
+      <td class="money" data-l="二手价">${C}${b.used}</td>
+      <td data-l="品相"><span class="tag g">${b.cond}</span></td>
+      <td><button class="btn btn-ghost btn-sm" onclick="addToCart(${b.id});toast('已加入书架')">加书架</button></td>
+    </tr>`;
+  }).join('');
+  const ids = matched.map(r=>r.bid);
+  const save = full - sum;
+  box.innerHTML = `
+    <div class="imp-res">
+      <div class="imp-head">
+        <div><span class="eyebrow" style="font-size:10px">我的课表 → 书单</span>
+        <h4 class="serif">共识别 ${IMP_RESULT.length} 门课，匹配 ${matched.length} 本${nobook.length?`，${nobook.length} 门无需教材`:''}${missed.length?`，${missed.length} 门需人工核对`:''}</h4></div>
+        <span class="tag a">IMPORT-${Date.now().toString().slice(-6)}</span>
+      </div>
+      <div style="overflow:auto">
+        <table class="tbl">
+          <thead><tr><th>我的课表</th><th>匹配教材</th><th>原价</th><th>二手价</th><th>品相</th><th>操作</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+      </div>
+      ${matched.length?`<div class="sum-bar">
+        <div class="total">已匹配 ${matched.length} 本 · 二手合计 <b>${C}${sum}</b> 原价 <s>${C}${full}</s> 省 ${C}${save}（${full?Math.round(save/full*100):0}%）</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-ghost btn-sm" onclick="addBundle(${JSON.stringify(ids)})">全部加入书架</button>
+          <button class="btn btn-primary btn-sm" onclick="addBundle(${JSON.stringify(ids)},1)">一键预订这套书</button>
+        </div>
+      </div>`:''}
+      <div class="imp-note">※ 匹配是按课程名做的：教务系统里写法不同（如“大学英语（一）”写成“大学英语1”）也能按相似度识别，把握低于 55% 会列到“需人工核对”。配错的书可以先加书架再到书架里删掉。</div>
+    </div>`;
+  const tip = document.getElementById('impTip');
+  if(tip) tip.textContent = `识别完成：${IMP_RESULT.length} 门课，${matched.length} 本已匹配`;
+}
+function esc(s){ return String(s||'').replace(/[<>&"]/g, c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c])); }
+
+function addBundle(ids, order){  let n = 0;
   ids.forEach(id => { if(findBook(id) && !S.cart.includes(+id)){ S.cart.push(+id); n++; } });
   save(); updateCartBar();
-  if(order){ checkout(); } else { render(); toast(`已加入 ${n} 本教材`); }
+  if(order){ checkout(); } else { toast(`已加入 ${n} 本教材`); }
 }
 
 /* ---------- 书城 ---------- */
