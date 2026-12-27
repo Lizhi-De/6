@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>书循环 · 校园教材循环与碳积分平台</title>
 <meta name="description" content="书循环：把上一届的教材，交到下一届手里。课表智能配书、消毒溯源、宿舍楼回收、碳积分激励的校园教材循环平台。">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
@@ -666,6 +667,104 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 .flist .fi:last-child{border-bottom:0;padding-bottom:0}
 .flist .fi b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
 .flist .fck{width:20px;height:20px;flex:none;border-radius:50%;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
+
+/* ---------- 需求验证工作台 ---------- */
+.ev-hero-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px}
+.ev-hero-links a,.ev-link{color:var(--green2);font-weight:600;text-decoration:none;border-bottom:1px dashed rgba(26,122,77,.45)}
+.ev-hero-links a:hover,.ev-link:hover{color:var(--green);border-bottom-style:solid}
+.ev-crosslinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ev-crosslinks a{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font-size:12px;text-decoration:none}
+.ev-crosslinks a:hover{border-color:var(--green2);color:var(--green)}
+.ev-banner{padding:12px 16px;border-radius:12px;font-size:12.5px;line-height:1.75;margin-bottom:16px;background:var(--amber-soft,#fdf1dc);border:1px solid #f0d6a8;color:#7a4a05}
+.ev-banner.warn{background:#fdf1dc;border-color:#f0d6a8;color:#7a4a05}
+.ev-banner.ok{background:var(--mint2,#f1f7f2);border-color:#cfe5d6;color:var(--green)}
+.ev-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.ev-kpi{padding:18px;min-width:0}
+.ev-kpi .lab{font-size:12px;color:var(--ink3);letter-spacing:.04em;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.ev-kpi .val{font-family:'Noto Serif SC','Songti SC',serif;font-size:30px;font-weight:700;color:var(--green);line-height:1.25;margin-top:8px;overflow-wrap:anywhere}
+.ev-kpi .val small{font-size:11.5px;color:var(--ink3);font-weight:400;font-family:'Noto Sans SC','PingFang SC',sans-serif;white-space:normal}
+.ev-kpi .sub{font-size:11px;color:var(--ink3);line-height:1.65;margin-top:6px;overflow-wrap:anywhere}
+.ev-prog{height:6px;border-radius:999px;background:var(--line2);overflow:hidden;margin-top:10px}
+.ev-prog i{display:block;height:100%;background:var(--green2);border-radius:inherit}
+.ev-src{font-size:10px;color:var(--green);background:var(--mint);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.ev-card{padding:22px;margin-top:18px;min-width:0}
+.ev-card h2{font-family:'Noto Serif SC','Songti SC',serif;font-size:19px;line-height:1.35;color:var(--ink);margin-bottom:8px}
+.ev-card h3{font-size:14px;color:var(--ink);margin:14px 0 6px}
+.ev-sub{font-size:12px;color:var(--ink3);line-height:1.75}
+.ev-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.ev-actions .btn{white-space:normal;text-align:center}
+.ev-details{border:1px solid var(--line);border-radius:12px;background:#fbfaf6;margin-top:12px;overflow:hidden}
+.ev-details>summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
+.ev-details>summary::-webkit-details-marker{display:none}
+.ev-details>summary::after{content:'展开 +';font-weight:400;font-size:11.5px;color:var(--ink3);white-space:nowrap}
+.ev-details[open]>summary::after{content:'收起 −'}
+.ev-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 14px 16px}
+.ev-form .full{grid-column:1/-1}
+.ev-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;color:var(--ink3)}
+.ev-field input,.ev-field select,.ev-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;font-family:inherit;color:var(--ink);line-height:1.5}
+.ev-field textarea{min-height:76px;resize:vertical}
+.ev-field input:focus,.ev-field select:focus,.ev-field textarea:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 2px rgba(26,122,77,.08)}
+.ev-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.6;color:var(--ink2)}
+.ev-check input{width:16px;height:16px;flex:none;margin-top:1px}
+.ev-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px;border:1px solid var(--line2);border-radius:12px}
+.ev-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px}
+.ev-table th{text-align:left;font-weight:600;color:var(--ink3);background:#f7f4ec;padding:10px 12px;white-space:nowrap}
+.ev-table td{padding:10px 12px;border-top:1px solid var(--line2);vertical-align:top;line-height:1.65;color:var(--ink2);word-break:break-word}
+.ev-table td.q{min-width:210px;color:var(--ink)}
+.ev-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.8;margin-top:12px;background:#fbfaf6}
+.ev-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.ev-chips span{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--mint2,#f1f7f2);border:1px solid #d8e8db;color:var(--green);line-height:1.5}
+.ev-method{margin-top:10px;padding-left:18px;font-size:12.5px;line-height:1.9;color:var(--ink2)}
+.ev-method li{margin-bottom:4px}
+.ev-mini{font-size:11px;color:var(--ink3);line-height:1.7}
+
+/* ---------- 信任中心 ---------- */
+.tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.tr-grade{padding:18px;min-width:0}
+.tr-grade .tr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.tr-grade .tr-name{font-family:'Noto Serif SC','Songti SC',serif;font-size:19px;color:var(--ink);font-weight:700}
+.tr-grade .tr-rate{font-size:11.5px;color:var(--green);background:var(--mint);border-radius:999px;padding:3px 9px}
+.tr-book{position:relative;width:70px;height:92px;border-radius:4px 9px 9px 4px;margin:6px 0 14px;background:linear-gradient(135deg,#1a7a4d,#0f5132);box-shadow:4px 4px 0 rgba(15,81,50,.12);overflow:hidden}
+.tr-book::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
+.tr-book::after{content:'';position:absolute;left:14px;top:14px;right:14px;height:34px;border-radius:3px;background:rgba(255,255,255,.16)}
+.tr-book i{position:absolute;left:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.55)}
+.tr-book .tr-fold{position:absolute;right:0;top:0;width:16px;height:16px;background:linear-gradient(225deg,var(--paper,#f8f5ee) 50%,rgba(0,0,0,.18) 51%);border-radius:0 8px 0 0}
+.tr-grade.g8 .tr-book{background:linear-gradient(135deg,#2a8a5c,#176340)}
+.tr-grade.g7 .tr-book{background:linear-gradient(135deg,#6f9253,#426b37)}
+.tr-list{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.85;color:var(--ink2)}
+.tr-list li{margin-bottom:2px}
+.tr-ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3);line-height:1.7}
+.tr-ex b{color:#b8452c}
+.tr-calc{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfaf6;margin-top:12px}
+.tr-calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.tr-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.tr-out-item{border:1px solid var(--line2);background:#fff;border-radius:12px;padding:12px 14px;min-width:0}
+.tr-out-item span{display:block;font-size:11.5px;color:var(--ink3);margin-bottom:3px}
+.tr-out-item b{font-family:'Noto Serif SC','Songti SC',serif;font-size:23px;color:#b8452c;line-height:1.3;overflow-wrap:anywhere}
+.tr-formula{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--mint2,#f1f7f2);border:1px dashed #c7dfcf;font-size:12px;line-height:1.8;color:var(--green);overflow-wrap:anywhere}
+.tr-reject{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+.tr-reject span{font-size:11.5px;padding:6px 10px;border-radius:8px;background:#fbeee9;border:1px solid #f0d2c6;color:#8f3c22;line-height:1.5}
+
+@media (max-width:900px){
+  .ev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .tr-grid{grid-template-columns:minmax(0,1fr)}
+  .tr-grade{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start}
+  .tr-grade .tr-book{grid-row:1/5;margin:2px 0 0}
+  .tr-grade .tr-top,.tr-grade .tr-list,.tr-grade .tr-ex{grid-column:2}
+}
+@media (max-width:620px){
+  .ev-card{padding:18px 16px}
+  .ev-form{grid-template-columns:minmax(0,1fr)}
+  .ev-kpi{padding:15px 14px}
+  .ev-kpi .val{font-size:26px}
+  .tr-calc-grid,.tr-out{grid-template-columns:minmax(0,1fr)}
+  .tr-grade{column-gap:12px;padding:16px}
+  .tr-grade .tr-book{width:58px;height:78px}
+  .ev-crosslinks a{font-size:11.5px;padding:6px 10px}
+}
+@media (max-width:360px){
+  .ev-kpi .val{font-size:23px}
+}
 </style>
 </head>
 <body>
@@ -747,6 +846,8 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
       <a href="#/about">运营模式</a>
       <a href="#/about">消毒与溯源</a>
       <a href="#/data">运营数据</a>
+      <a href="#/evidence">需求验证</a>
+      <a href="#/trust">品相与定价标准</a>
       <a href="#/about">正版说明</a>
     </div>
     <div class="fcol">
@@ -1608,6 +1709,7 @@ function viewHome(){
           <div class="hstat"><b>291.6</b><span>累计减碳（kgCO₂e）</span></div>
         </div>
         <div class="hero-note">演示环境：以上为示例统计口径，正式运营后由后台订单与库存数据自动生成。</div>
+        <div class="ev-hero-links"><a href="#/evidence">需求验证进展 →</a><a href="#/trust">品相分级与定价标准 →</a></div>
       </div>
       <div class="hero-visual">
         <div class="bookstack">
@@ -2237,7 +2339,7 @@ function viewBook(id){
         <div class="trace" style="margin-top:18px">
           <div class="th">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l6 2.5v5c0 3.2-2.6 5.6-6 6.5-3.4-.9-6-3.3-6-6.5v-5L8 1z" stroke="#0f5132" stroke-width="1.3"/><path d="M5.6 8.2l1.7 1.7 3.1-3.4" stroke="#1a7a4d" stroke-width="1.5"/></svg>
-            消毒与溯源
+            消毒与溯源 <span class="ev-src" style="margin-left:4px">演示记录</span>
           </div>
           <div class="trace-grid">
             <div><span>消毒批次</span>${batch}</div>
@@ -2247,7 +2349,7 @@ function viewBook(id){
             <div><span>来源</span>校内回收 · 匿名捐赠</div>
             <div><span>复检</span>第 2 次翻检无涂写</div>
           </div>
-          <div style="margin-top:12px;font-size:11px;color:var(--ink3)">每册贴唯一溯源码，扫码可见上述记录与品相照片；出现品相不符可当场退。</div>
+          <div style="margin-top:12px;font-size:11px;color:var(--ink3)">演示环境中的批次号、日期与验收人为示例字段，用于展示记录结构；正式运营后每册贴唯一溯源码，扫码可见实际记录与品相照片，出现品相不符可当场退。<a class="ev-link" href="#/trust" style="font-size:11px">查看溯源口径 →</a></div>
         </div>
         <div class="card" style="padding:18px 22px;margin-top:16px">
           <div class="serif" style="font-size:15px;margin-bottom:10px">这本书的流通记录</div>
@@ -2582,7 +2684,7 @@ function viewRecycle(){
             <div class="pillrow" id="rCount">
               ${[3,5,8,12,20].map((n,i)=>`<button class="pill ${i===1?'on':''}" data-n="${n}" onclick="pickCount(this)">${n} 册</button>`).join('')}
             </div></div>
-          <div class="field full"><label>整体品相</label>
+          <div class="field full"><label>整体品相 <a class="ev-link" href="#/trust" style="font-size:11px;margin-left:6px">查看分级标准 →</a></label>
             <div class="pillrow" id="rCond">
               ${Object.keys(COND_RATE).map((c,i)=>`<button class="pill ${c==='八成新'?'on':''}" data-c="${c}" onclick="pickCond(this)">${c}</button>`).join('')}
             </div></div>
@@ -2606,7 +2708,7 @@ function viewRecycle(){
           <button class="btn btn-primary" onclick="submitRecycle()">提交预约，生成回收单</button>
           <button class="btn btn-ghost" onclick="go('#/shop')">我想买书</button>
         </div>
-        <div style="font-size:11px;color:var(--ink3);margin-top:14px;line-height:1.8">※ 估价按“原价 × 品相系数”计算：扫码识别后按各册参考定价精算，未扫码的册数按均价 ￥45 估算，最终以现场验书结果为准；缺页、泡水、盗版不予回收。单次满 8 册可约上门。<br>※ 上传照片后，回收员会在上门前完成版本与品相预审，现场按预审结论结算，减少当面议价；照片随本次预约归档，不对外公开。</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:14px;line-height:1.8">※ 估价按“原价 × 品相系数”计算：扫码识别后按各册参考定价精算，未扫码的册数按均价 ￥45 估算，最终以现场验书结果为准；缺页、泡水、盗版不予回收。单次满 8 册可约上门。<a class="ev-link" href="#/trust" style="font-size:11px">完整《品相分级与定价标准》 →</a><br>※ 上传照片后，回收员会在上门前完成版本与品相预审，现场按预审结论结算，减少当面议价；照片随本次预约归档，不对外公开。</div>
       </div>
       <div id="recycleResult"><div class="card result-card empty">
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="16" rx="1.5" stroke="#71857a" stroke-width="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5" stroke="#71857a" stroke-width="1.5"/><path d="M13 18c-2 .4-3 1.6-3 3" stroke="#71857a" stroke-width="1.5"/></svg>
@@ -2853,6 +2955,7 @@ function viewData(){
     </div>
   </section>
   <section class="wrap" style="padding:32px 24px 80px">
+    <div class="ev-crosslinks"><a href="#/evidence">需求验证看板：看真实问卷与访谈 →</a><a href="#/trust">品相分级 / 定价公式 / 碳口径 →</a></div>
     <div class="dash">
       <div class="kpi card"><div class="lab">累计回收</div><div class="val">486<small>册</small></div><div class="sub">4 个回收批次 · 拒收 12 册</div></div>
       <div class="kpi card"><div class="lab">成交订单</div><div class="val">312<small>单</small></div><div class="sub">客单价 ￥46 · 复购 18%</div></div>
@@ -2879,7 +2982,7 @@ function viewData(){
 
     <div class="grid split" style="margin-top:20px">
       <div class="card" style="overflow:hidden">
-        <div style="padding:18px 22px;border-bottom:1px solid var(--line2);font-family:'Noto Serif SC',serif;font-size:17px">回收定价与售价规则</div>
+        <div style="padding:18px 22px;border-bottom:1px solid var(--line2);font-family:'Noto Serif SC',serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">回收定价与售价规则 <a class="ev-link" href="#/trust" style="font-family:'Noto Sans SC','PingFang SC',sans-serif;font-size:11.5px;font-weight:600">品相标准与公式 →</a></div>
         <table class="tbl">
           <thead><tr><th>品相</th><th>回收价 / 原价</th><th>售价 / 原价</th><th>单册毛利*</th></tr></thead>
           <tbody>
@@ -3172,14 +3275,574 @@ function viewLogin(){
     </div>
   </div>`;
 }
-const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin, me:viewMe};
+/* ============================================================
+   需求验证工作台（Top1）
+   ============================================================ */
+const EV_KEY = 'sxh_evidence_v1';
+function evToday(){
+  const d = new Date(), p = n => String(n).padStart(2,'0');
+  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
+}
+function evEsc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function evMd(s){
+  return String(s == null ? '' : s).replace(/\|/g,'\\|').replace(/\r?\n/g,' ').trim();
+}
+function evCsv(s){
+  s = String(s == null ? '' : s);
+  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
+}
+function evDefault(){
+  return {demo:false, survey:{count:0, willing:0, date:'', source:'', note:''}, waitExtra:0, interviews:[], waitlist:[], meta:{updatedAt:''}};
+}
+function evLoad(){
+  try{
+    const raw = localStorage.getItem(EV_KEY);
+    if(!raw) return evDefault();
+    const d = JSON.parse(raw) || {};
+    const b = evDefault();
+    return {
+      demo: !!d.demo,
+      survey: Object.assign(b.survey, d.survey || {}),
+      waitExtra: Math.max(0, Number(d.waitExtra) || 0),
+      interviews: Array.isArray(d.interviews) ? d.interviews : [],
+      waitlist: Array.isArray(d.waitlist) ? d.waitlist : [],
+      meta: Object.assign(b.meta, d.meta || {})
+    };
+  }catch(e){ return evDefault(); }
+}
+function evPersist(d){
+  d.meta = d.meta || {};
+  d.meta.updatedAt = evToday();
+  try{ localStorage.setItem(EV_KEY, JSON.stringify(d)); }catch(e){ toast('本机存储不可用，数据未能保存'); }
+  return d;
+}
+function evUid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*46656).toString(36); }
+function evMaskName(s){
+  s = String(s || '');
+  if(!s) return '—';
+  return s.length <= 1 ? s + '**' : s.slice(0,1) + '**';
+}
+function evMaskContact(s){
+  s = String(s || '');
+  if(!s) return '—';
+  return s.length <= 4 ? s.slice(0,1) + '***' : s.slice(0,3) + '****' + s.slice(-2);
+}
+function evOpen(id){
+  const el = document.getElementById(id);
+  if(el){
+    el.open = true;
+    try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ el.scrollIntoView(); }
+  }
+}
+function evDownload(name, text){
+  try{
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }catch(e){ toast('下载失败，请换用电脑浏览器重试'); }
+}
+function evLoadDemo(){
+  if(!confirm('将载入“演示示例数据”用于查看版式；会覆盖当前数据，且页面会一直显示演示标记。确定载入？')) return;
+  const d = {
+    demo:true,
+    survey:{count:120, willing:78, date:'2026-12（示例）', source:'示例：线下扫码 + 班级群', note:'演示示例 · 覆盖 3 个学院；非真实采集，请勿引用'},
+    waitExtra:8,
+    interviews:[
+      {id:'demo1', code:'A01', college:'电子电气工程学院', grade:'大二', wtp:'愿意购买', quote:'如果同一门课能按课表直接配齐，我愿意买八成新的；单独一本本找太麻烦。', date:'2026-12-20'},
+      {id:'demo2', code:'A02', college:'石油化学工程学院', grade:'大一', wtp:'可能购买', quote:'新书太贵，但我会担心二手书里有缺页或者上一个人的笔记看不清。', date:'2026-12-21'},
+      {id:'demo3', code:'A03', college:'机械工程学院', grade:'大三', wtp:'愿意回收', quote:'旧书最后都当废纸卖了，如果有人上门收、价格透明，我愿意交出去。', date:'2026-12-21'},
+      {id:'demo4', code:'A04', college:'信息工程学院', grade:'大二', wtp:'愿意购买', quote:'消毒和来源可查会加分，尤其是公共课教材，我愿意为放心多付两三块钱。', date:'2026-12-22'}
+    ],
+    waitlist:[
+      {id:'demow1', name:'示例用户A', college:'电子电气工程学院', grade:'大二', contact:'demo-wechat-A', date:'2026-12-22'},
+      {id:'demow2', name:'示例用户B', college:'石油化学工程学院', grade:'大一', contact:'demo-wechat-B', date:'2026-12-23'},
+      {id:'demow3', name:'示例用户C', college:'机械工程学院', grade:'大三', contact:'demo-phone-C', date:'2026-12-23'}
+    ],
+    meta:{updatedAt:evToday()}
+  };
+  evPersist(d); render(); toast('已载入演示示例数据（非真实采集）');
+}
+function evClearAll(){
+  if(!confirm('确定清空全部调研汇总、访谈记录与候补登记？清空后不可恢复。')) return;
+  try{ localStorage.removeItem(EV_KEY); }catch(e){}
+  render(); toast('已清空，可重新录入真实数据');
+}
+function evSaveSurvey(e){
+  if(e) e.preventDefault();
+  const d = evLoad();
+  if(d.demo){ alert('当前是演示示例数据，请先点击“清空全部数据”，再录入真实调研。'); return; }
+  const count = Math.max(0, parseInt((document.getElementById('evSurveyCount')||{}).value, 10) || 0);
+  const willing = Math.max(0, parseInt((document.getElementById('evSurveyWilling')||{}).value, 10) || 0);
+  const waitExtra = Math.max(0, parseInt((document.getElementById('evWaitExtra')||{}).value, 10) || 0);
+  if(willing > count){ toast('愿意尝试人数不能大于有效问卷份数'); return; }
+  d.survey = {
+    count, willing,
+    date: ((document.getElementById('evSurveyDate')||{}).value || '').trim(),
+    source: ((document.getElementById('evSurveySource')||{}).value || '').trim(),
+    note: ((document.getElementById('evSurveyNote')||{}).value || '').trim()
+  };
+  d.waitExtra = waitExtra;
+  evPersist(d); render(); toast('调研汇总已保存（仅保存在本机）');
+}
+function evAddInterview(e){
+  if(e) e.preventDefault();
+  const d = evLoad();
+  if(d.demo){ alert('当前是演示示例数据，请先点击“清空全部数据”，再录入真实访谈。'); return; }
+  const code = ((document.getElementById('evICode')||{}).value || '').trim() || ('A' + String(d.interviews.length + 1).padStart(2,'0'));
+  const college = ((document.getElementById('evICollege')||{}).value || '').trim();
+  const grade = ((document.getElementById('evIGrade')||{}).value || '').trim();
+  const wtp = ((document.getElementById('evIWtp')||{}).value || '未填写');
+  const quote = ((document.getElementById('evIQuote')||{}).value || '').trim();
+  const date = ((document.getElementById('evIDate')||{}).value || '').trim() || evToday();
+  if(!quote){ toast('请填写访谈原话或要点'); return; }
+  d.interviews.unshift({id:evUid('i'), code, college, grade, wtp, quote, date});
+  evPersist(d); render(); toast('已添加 1 条访谈记录');
+}
+function evDelInterview(id){
+  if(!confirm('删除这条访谈记录？')) return;
+  const d = evLoad(); d.interviews = d.interviews.filter(x => x.id !== id);
+  evPersist(d); render(); toast('已删除');
+}
+function evAddWait(e){
+  if(e) e.preventDefault();
+  const d = evLoad();
+  if(d.demo){ alert('当前是演示示例数据，请先点击“清空全部数据”，再登记真实候补。'); return; }
+  const name = ((document.getElementById('evWName')||{}).value || '').trim();
+  const college = ((document.getElementById('evWCollege')||{}).value || '').trim();
+  const grade = ((document.getElementById('evWGrade')||{}).value || '').trim();
+  const contact = ((document.getElementById('evWContact')||{}).value || '').trim();
+  const consent = (document.getElementById('evWConsent')||{}).checked;
+  if(!name || !contact){ toast('请填写称呼与联系方式'); return; }
+  if(!consent){ toast('请先勾选同意：信息仅用于内测联系'); return; }
+  d.waitlist.unshift({id:evUid('w'), name, college, grade, contact, date:evToday()});
+  evPersist(d); render(); toast('已登记候补（保存在本机）');
+}
+function evDelWait(id){
+  if(!confirm('删除这条候补登记？')) return;
+  const d = evLoad(); d.waitlist = d.waitlist.filter(x => x.id !== id);
+  evPersist(d); render(); toast('已删除');
+}
+function evSurveyDoc(){
+  return `# 书循环 · 校园教材循环调研问卷
+
+> 说明：约 2–3 分钟，匿名填写，仅用于三创赛项目需求验证与产品改进。可直接复制进问卷星/腾讯问卷。
+
+## 基本信息
+1. 你的院系：__________　年级：__________
+2. 你本学期购买了多少本教材？
+   A. 0–1 本　B. 2–3 本　C. 4–5 本　D. 6 本及以上
+3. 你本学期在教材上的花费大约是？
+   A. 100 元以下　B. 100–300 元　C. 300–500 元　D. 500 元以上
+
+## 二手教材使用情况
+4. 你是否买过二手教材？
+   A. 经常买　B. 偶尔买　C. 没买过，但愿意尝试　D. 不打算买
+5. 你不买/不敢买二手教材的最大顾虑是什么？（可多选）
+   □ 品相看不出来　□ 怕缺页/盗版　□ 没有可靠的来源　□ 不知道哪本适合我的课表
+   □ 卫生问题　□ 价格没有便宜多少　□ 其他：__________
+
+## 产品概念与意愿
+6. 如果“书循环”能根据你的课表一键配齐整套教材，八成新约原价的 4 折（原价 45 元的书约 17–20 元），你会购买吗？
+   A. 会买　B. 可能会买　C. 不确定　D. 不会
+7. 如果你有旧教材，平台按原价约 2 折回收（如原价 45 元约 9–12 元），在宿舍楼下设回收点并现场验书，你愿意把书交给平台回收吗？
+   A. 愿意　B. 可能愿意　C. 不确定　D. 不愿意
+8. 如果回收流程加入“每册消毒 + 来源可查 + 碳积分”，你会更愿意把旧书交给平台吗？
+   A. 明显更愿意　B. 会有一点点帮助　C. 没影响　D. 不需要
+9. 你能接受在哪个地点取书/交书？（可多选）
+   □ 宿舍楼下回收台　□ 教学楼固定点　□ 同校约见面　□ 只想用快递
+10. （选填）你希望优先在哪个学院/课程上线？若愿意参加内测，可留下微信号或手机号：__________（仅用于内测联系）
+
+## 结束
+感谢填写！我们会把匿名汇总结果与改进进展发布在“需求验证”页面。
+
+---
+数据口径提示：问卷份数=有效提交数（剔除重复与明显异常）；愿意尝试人数=第 6 题选 A/B 或第 7 题选 A/B 的去重人数；建议目标≥100 份，并如实注明样本来源与局限。
+`;
+}
+function evGuideDoc(){
+  return `# 书循环 · 用户访谈提纲（15–20 分钟）
+
+> 访谈对象：本校在读学生（建议覆盖≥3 个学院、不同年级；买过和没买过二手书各半）。
+> 记录原则：只记匿名代号（A01、A02…），不记录真实姓名；先征得受访者同意再记录/录音。
+
+## 1. 开场（约 2 分钟）
+- 介绍自己与项目：“我们在做校园教材循环项目，想听听你的真实经历，没有标准答案。”
+- 说明匿名与退出机制：随时可跳过问题或停止；结果只用于匿名汇总分析。
+
+## 2. 购书经历（约 4 分钟）
+1. 这学期你买了哪些教材？是在哪里买的（新书/二手/电子版/借）？
+2. 最近一次买教材，最花时间或最麻烦的是哪一步？
+3. 你有没有买过二手教材？当时的品相、价格、来源如何？满意/不满意在哪里？
+
+## 3. 回收经历（约 4 分钟）
+4. 学期结束后，旧教材你一般怎么处理？为什么？
+5. 如果把旧教材交给平台回收，你最担心什么？什么价格/方式会让你愿意？
+6. 你有没有因为“不知道谁来收、怕被压价”而放弃卖旧书？请回忆一次。
+
+## 4. 概念测试（约 5 分钟）
+7. （展示课表配书+回收流程）如果按课表一键配齐、每本消毒并贴溯源码、宿舍楼下回收，你觉得哪一点最有价值？最不放心哪一点？
+8. 原价 45 元的八成新教材，卖 17–20 元；原价 45 元的旧书回收约 9–12 元。你怎么看这个价格？你会买/卖吗？
+9. 如果加碳积分（回收 30 分/册、购书 10 分/册、100 分抵 5 元），会影响你的决定吗？为什么？
+
+## 5. 收尾（约 2 分钟）
+10. 如果项目下学期先在你们学院试点，你愿意参加内测或推荐同学吗？愿意的话留下联系方式（另表登记）。
+11. 还有什么是我们没问到、但你觉得重要的？
+
+## 访谈后 5 分钟记录
+- 匿名代号：A__　院系：______　年级：______　日期：______
+- 最关键原话（尽量逐字）：______________________
+- 付费/回收意愿：□ 愿意购买 □ 可能购买 □ 愿意回收 □ 观望 □ 不会用
+- 最大顾虑：______________________
+- 记录人：
+`;
+}
+function evReportDoc(){
+  const d = evLoad(), sc = Number(d.survey.count) || 0, sw = Number(d.survey.willing) || 0;
+  const ratio = sc > 0 ? Math.round(sw / sc * 100) + '%' : '—';
+  const waitTotal = d.waitlist.length + (Number(d.waitExtra) || 0);
+  const L = [];
+  L.push('# 书循环 · 需求验证报告');
+  L.push('');
+  if(d.demo){ L.push('> ⚠ 本文件为演示示例数据，非真实采集，请勿用于答辩或申报。', ''); }
+  L.push('- 生成日期：' + evToday());
+  L.push('- 最近更新：' + (d.meta.updatedAt || '—'));
+  L.push('- 数据保存方式：本机浏览器 localStorage 中由团队手动录入/登记，未上传服务器');
+  L.push('');
+  L.push('## 一、验证概览');
+  L.push('');
+  L.push('| 指标 | 当前值 | 目标 | 说明 |');
+  L.push('|---|---:|---:|---|');
+  L.push('| 有效问卷 | ' + sc + ' 份 | 100 份 | 来源：' + (evMd(d.survey.source) || '未填写') + '；采集时间：' + (evMd(d.survey.date) || '未填写') + ' |');
+  L.push('| 愿意尝试购买/回收比例 | ' + ratio + ' | — | 愿意 ' + sw + ' 人 ÷ 有效问卷 ' + sc + ' 份（分子分母为同口径去重） |');
+  L.push('| 深度访谈 | ' + d.interviews.length + ' 人 | 15–20 人 | 已完成并记录原话/要点的匿名访谈 |');
+  L.push('| 内测候补 | ' + waitTotal + ' 人 | 持续积累 | 站内登记 ' + d.waitlist.length + ' 人 + 其他渠道 ' + (Number(d.waitExtra) || 0) + ' 人 |');
+  L.push('');
+  L.push('## 二、问卷汇总');
+  L.push('');
+  L.push('- 有效问卷：' + sc + ' 份');
+  L.push('- 愿意尝试购买/回收：' + sw + ' 人（' + ratio + '）');
+  L.push('- 样本说明：' + (evMd(d.survey.note) || '未填写'));
+  L.push('');
+  L.push('## 三、访谈记录（匿名）');
+  L.push('');
+  if(d.interviews.length){
+    L.push('| 代号 | 院系 | 年级 | 付费意愿 | 原话/要点 | 日期 |');
+    L.push('|---|---|---|---|---|---|');
+    d.interviews.forEach(x => L.push('| ' + [x.code, x.college, x.grade, x.wtp, x.quote, x.date].map(v => evMd(v) || '—').join(' | ') + ' |'));
+  }else{ L.push('暂无访谈记录。'); }
+  L.push('');
+  L.push('## 四、内测候补（联系方式脱敏）');
+  L.push('');
+  if(waitTotal){
+    if(d.waitlist.length){
+      L.push('| 称呼 | 院系 | 年级 | 联系方式（脱敏） | 登记日期 |');
+      L.push('|---|---|---|---|---|');
+      d.waitlist.forEach(x => L.push('| ' + [x.name, x.college, x.grade, evMaskContact(x.contact), x.date].map(v => evMd(v) || '—').join(' | ') + ' |'));
+    }
+    L.push('');
+    L.push('- 其他渠道候补：' + (Number(d.waitExtra) || 0) + ' 人（手动汇总）');
+  }else{ L.push('暂无候补登记。'); }
+  L.push('');
+  L.push('## 五、方法与局限');
+  L.push('');
+  L.push('- 问卷：通过问卷星/腾讯问卷或线下扫码收集，剔除重复、明显异常样本后计入有效份数。');
+  L.push('- 访谈：半结构化、15–20 分钟/人，仅记录匿名代号；原话用于理解动机，不代表全体学生。');
+  L.push('- 局限：样本来自有限院系与年级，存在自选偏差；本报告为需求验证，不等同于真实交易或财务数据。');
+  L.push('- 附件：问卷原文/访谈提纲可用页面“下载调研问卷 / 下载访谈提纲”导出。');
+  L.push('');
+  return L.join('\n');
+}
+function evExport(kind){
+  const d = evLoad();
+  if(kind === 'survey'){ evDownload('书循环_校园教材循环调研问卷.md', evSurveyDoc()); toast('已生成问卷文件（可复制进问卷星/腾讯问卷）'); return; }
+  if(kind === 'guide'){ evDownload('书循环_用户访谈提纲.md', evGuideDoc()); toast('已生成访谈提纲'); return; }
+  if(kind === 'report'){ evDownload('书循环_需求验证报告_' + evToday() + '.md', evReportDoc()); toast('已生成需求验证报告'); return; }
+  if(kind === 'ic' || kind === 'wc'){
+    if(kind === 'ic'){
+      if(!d.interviews.length){ toast('还没有访谈记录'); return; }
+      const rows = [['代号','院系','年级','付费意愿','访谈原话/要点','日期']].concat(d.interviews.map(x => [x.code,x.college,x.grade,x.wtp,x.quote,x.date]));
+      evDownload('书循环_访谈记录.csv', '\ufeff' + rows.map(r => r.map(evCsv).join(',')).join('\r\n'));
+      toast('已导出访谈 CSV');
+    }else{
+      if(!d.waitlist.length){ toast('还没有站内候补登记'); return; }
+      const rows = [['称呼','院系','年级','联系方式','登记日期']].concat(d.waitlist.map(x => [x.name,x.college,x.grade,x.contact,x.date]));
+      evDownload('书循环_候补登记_含联系方式.csv', '\ufeff' + rows.map(r => r.map(evCsv).join(',')).join('\r\n'));
+      toast('已导出候补 CSV（含联系方式，请妥善保管）');
+    }
+  }
+}
+function viewEvidence(){
+  const d = evLoad();
+  const sc = Number(d.survey.count) || 0, sw = Number(d.survey.willing) || 0;
+  const itv = d.interviews || [], wl = d.waitlist || [];
+  const ratio = sc > 0 ? Math.round(sw / sc * 100) + '%' : '—';
+  const waitTotal = wl.length + (Number(d.waitExtra) || 0);
+  const pc = (v, t) => Math.max(0, Math.min(100, Math.round(v / t * 100)));
+  const updated = d.meta.updatedAt || '—';
+  const empty = !d.demo && sc === 0 && itv.length === 0 && waitTotal === 0;
+  const demoBanner = d.demo ? '<div class="ev-banner warn"><b>演示示例数据：</b>当前看板为虚构示例（120 份问卷、4 条访谈等），仅用于展示版式，<b>不是真实采集，请勿用于答辩或申报</b>。点“清空全部数据”后可录入真实调研。</div>' : '';
+  const emptyBanner = empty ? '<div class="ev-banner">还没有录入真实调研数据。本页不会自动生成任何数字：先下载问卷 / 访谈提纲开展采集，再用下方表单汇总；所有真实数字由你们自己填写。</div>' : '';
+  const surveySub = sc > 0 ? ('采集时间：' + evEsc(d.survey.date || '未填写') + ' · 来源：' + evEsc(d.survey.source || '未填写')) : '尚未录入 · 先下载问卷开展采集';
+  const itvRows = itv.length ? itv.map(x => `<tr><td>${evEsc(x.code || '—')}</td><td>${evEsc(x.college || '—')}${x.grade ? ' · ' + evEsc(x.grade) : ''}</td><td>${evEsc(x.wtp || '—')}</td><td class="q">“${evEsc(x.quote || '')}”</td><td style="white-space:nowrap">${evEsc(x.date || '')}</td><td><button type="button" class="ev-link" style="background:none;border:0;padding:0;cursor:pointer;font-size:12px" onclick="evDelInterview('${x.id}')">删除</button></td></tr>`).join('') : '';
+  const wlRows = wl.length ? wl.map(x => `<tr><td>${evEsc(evMaskName(x.name))}</td><td>${evEsc(x.college || '—')}${x.grade ? ' · ' + evEsc(x.grade) : ''}</td><td>${evEsc(evMaskContact(x.contact))}</td><td style="white-space:nowrap">${evEsc(x.date || '')}</td><td><button type="button" class="ev-link" style="background:none;border:0;padding:0;cursor:pointer;font-size:12px" onclick="evDelWait('${x.id}')">删除</button></td></tr>`).join('') : '';
+  return `
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#/home">首页</a> / 需求验证</div>
+      <span class="eyebrow">Evidence · 需求验证</span>
+      <h1>需求验证看板</h1>
+      <p>不靠拍脑袋，也不靠漂亮但说不清来源的数字。这里记录我们真正做过的一手调研：问卷、访谈、候补名单；每一项都可追溯到原始记录与采集方法。</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding:32px 24px 80px">
+    <div class="ev-crosslinks"><a href="#/data">← 运营看板（演示数据）</a><a href="#/trust">标准与透明：品相 / 定价 / 碳口径 →</a></div>
+    ${demoBanner}${emptyBanner}
+    <div class="ev-kpis">
+      <div class="ev-kpi card">
+        <div class="lab"><span>有效问卷</span><span class="ev-src">汇总录入</span></div>
+        <div class="val">${sc}<small> / 目标 100 份</small></div>
+        <div class="sub">${surveySub}</div>
+        <div class="ev-prog"><i style="width:${pc(sc,100)}%"></i></div>
+      </div>
+      <div class="ev-kpi card">
+        <div class="lab"><span>深度访谈</span><span class="ev-src">逐条可查</span></div>
+        <div class="val">${itv.length}<small> / 目标 15–20 人</small></div>
+        <div class="sub">已完成并记录原话的匿名访谈 · 最近更新 ${evEsc(updated)}</div>
+        <div class="ev-prog"><i style="width:${pc(itv.length,20)}%"></i></div>
+      </div>
+      <div class="ev-kpi card">
+        <div class="lab"><span>愿意尝试比例</span><span class="ev-src">问卷计算</span></div>
+        <div class="val">${ratio}</div>
+        <div class="sub">${sc > 0 ? ('愿意购买/回收 ' + sw + ' 人 ÷ 有效问卷 ' + sc + ' 份') : '待录入问卷后按公式自动计算'}</div>
+      </div>
+      <div class="ev-kpi card">
+        <div class="lab"><span>内测候补</span><span class="ev-src">意向名单</span></div>
+        <div class="val">${waitTotal}<small> 人</small></div>
+        <div class="sub">站内登记 ${wl.length} + 其他渠道 ${Number(d.waitExtra) || 0} · 仅作内测邀约，不等同于成交</div>
+      </div>
+    </div>
+
+    <div class="card ev-card">
+      <h2>证据采集工具箱</h2>
+      <p class="ev-sub">所有记录只保存在本机浏览器（localStorage），不上传服务器。下载的文件由团队自己保管与汇总；候补联系方式已默认脱敏展示。</p>
+      <div class="ev-actions">
+        <button type="button" class="btn btn-primary btn-sm" onclick="evExport('survey')">下载调研问卷 .md</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="evExport('guide')">下载访谈提纲 .md</button>
+        <button type="button" class="btn btn-primary btn-sm" onclick="evExport('report')">导出验证报告 .md</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="evOpen('evSurveyForm')">录入问卷汇总</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="evOpen('evInterviewForm')">录入访谈</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="evOpen('evWaitForm')">登记候补</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="evLoadDemo()">载入演示示例</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="evClearAll()">清空全部数据</button>
+      </div>
+    </div>
+
+    <div class="card ev-card">
+      <h2>① 问卷汇总</h2>
+      <p class="ev-sub">建议用问卷星 / 腾讯问卷发放下面这份问卷，后台导出后把有效份数与愿意尝试人数汇总到这里；也可以线下扫码后统一录入。</p>
+      <details class="ev-details" id="evSurveyForm">
+        <summary>展开录入 / 更新问卷汇总</summary>
+        <form class="ev-form" onsubmit="evSaveSurvey(event)">
+          <div class="ev-field"><label>有效问卷份数 *</label><input id="evSurveyCount" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(sc)}" required></div>
+          <div class="ev-field"><label>其中愿意尝试购买/回收人数 *</label><input id="evSurveyWilling" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(sw)}" required></div>
+          <div class="ev-field"><label>采集时间（如 2026-12-20 至 12-27）</label><input id="evSurveyDate" maxlength="40" value="${evEsc(d.survey.date || '')}" placeholder="2026-12-20 至 12-27"></div>
+          <div class="ev-field"><label>来源渠道</label><input id="evSurveySource" maxlength="60" value="${evEsc(d.survey.source || '')}" placeholder="线下扫码 + 班级群 + 问卷星"></div>
+          <div class="ev-field full"><label>样本说明（院系/年级构成、剔除规则等）</label><textarea id="evSurveyNote" maxlength="300" placeholder="例：覆盖电子电气工程学院、石油化学工程学院；剔除重复 IP 与答题少于 20 秒的样本">${evEsc(d.survey.note || '')}</textarea></div>
+          <div class="ev-field"><label>其他渠道候补人数（微信群 / 线下登记，非本站）</label><input id="evWaitExtra" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(Number(d.waitExtra) || 0)}"></div>
+          <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">保存问卷汇总</button></div>
+        </form>
+      </details>
+      <p class="ev-mini" style="margin-top:10px">口径：有效问卷 = 剔除重复与明显异常后的提交数；愿意尝试人数 = 问卷第 6 题选“会买/可能会买”或第 7 题选“愿意/可能愿意”的去重人数。</p>
+    </div>
+
+    <div class="card ev-card">
+      <h2>② 深度访谈记录（匿名）</h2>
+      <p class="ev-sub">按访谈提纲做 15–20 分钟半结构化访谈，只记匿名代号与原话。原话比“用户说很好”有说服力得多。</p>
+      <details class="ev-details" id="evInterviewForm">
+        <summary>展开添加一条访谈记录</summary>
+        <form class="ev-form" onsubmit="evAddInterview(event)">
+          <div class="ev-field"><label>匿名代号 *</label><input id="evICode" maxlength="12" value="A${String(itv.length + 1).padStart(2,'0')}" placeholder="A01"></div>
+          <div class="ev-field"><label>访谈日期</label><input id="evIDate" type="date" value="${evToday()}"></div>
+          <div class="ev-field"><label>院系</label><input id="evICollege" maxlength="30" placeholder="电子电气工程学院"></div>
+          <div class="ev-field"><label>年级</label><input id="evIGrade" maxlength="12" placeholder="大二"></div>
+          <div class="ev-field"><label>付费 / 回收意愿</label><select id="evIWtp"><option>愿意购买</option><option>可能购买</option><option>愿意回收</option><option>观望</option><option>不会用</option></select></div>
+          <div class="ev-field full"><label>最关键原话 / 要点 *</label><textarea id="evIQuote" maxlength="300" required placeholder="尽量逐字记录；不要写真实姓名"></textarea></div>
+          <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">添加访谈记录</button></div>
+        </form>
+      </details>
+      ${itv.length ? `<div class="ev-tablewrap"><table class="ev-table"><thead><tr><th>代号</th><th>院系 / 年级</th><th>付费意愿</th><th>原话摘录</th><th>日期</th><th></th></tr></thead><tbody>${itvRows}</tbody></table></div>` : '<div class="ev-empty">还没有访谈记录。建议先完成 3 位同学的小范围试访，再滚到 15–20 人；没有记录就不要在报告里写访谈人数。</div>'}
+      <div class="ev-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="evExport('ic')">导出访谈 CSV</button></div>
+    </div>
+
+    <div class="card ev-card">
+      <h2>③ 内测候补名单</h2>
+      <p class="ev-sub">候补是“愿意留下联系方式、接受内测邀约”的真实意向，不等于成交。本演示版为纯静态页面：站内登记只保存在当前设备，建议在答辩演示机或统一收集设备上登记后导出 CSV。</p>
+      <details class="ev-details" id="evWaitForm">
+        <summary>展开登记一位候补用户</summary>
+        <form class="ev-form" onsubmit="evAddWait(event)">
+          <div class="ev-field"><label>称呼 *</label><input id="evWName" maxlength="20" placeholder="张同学 / 昵称"></div>
+          <div class="ev-field"><label>联系方式（手机号或微信号）*</label><input id="evWContact" maxlength="40" placeholder="仅保存在本机，用于内测联系"></div>
+          <div class="ev-field"><label>院系</label><input id="evWCollege" maxlength="30" placeholder="电子电气工程学院"></div>
+          <div class="ev-field"><label>年级</label><input id="evWGrade" maxlength="12" placeholder="大二"></div>
+          <div class="ev-field full"><label class="ev-check"><input type="checkbox" id="evWConsent"> 我同意以上信息仅用于“书循环”内测邀约与匿名统计，不用于其他用途；可随时要求删除。</label></div>
+          <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">登记候补</button></div>
+        </form>
+      </details>
+      ${wl.length ? `<div class="ev-tablewrap"><table class="ev-table" style="min-width:520px"><thead><tr><th>称呼</th><th>院系 / 年级</th><th>联系方式（脱敏）</th><th>登记日期</th><th></th></tr></thead><tbody>${wlRows}</tbody></table></div>` : '<div class="ev-empty">还没有站内候补登记。</div>'}
+      <div class="ev-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="evExport('wc')">导出候补 CSV（含联系方式）</button></div>
+    </div>
+
+    <div class="card ev-card">
+      <h2>数据口径与隐私</h2>
+      <ul class="ev-method">
+        <li><b>有效问卷</b>：问卷星/腾讯问卷后台的有效提交数，剔除重复、明显异常（如答题 &lt;20 秒、逻辑矛盾）样本。</li>
+        <li><b>愿意尝试比例</b>：愿意购买（第 6 题 A/B）或愿意回收（第 7 题 A/B）的去重人数 ÷ 有效问卷份数。</li>
+        <li><b>深度访谈</b>：按访谈提纲完成、并在本页记录了原话的人员数；只记匿名代号，不录真实姓名。</li>
+        <li><b>内测候补</b>：站内登记（须勾选同意）+ 其他渠道手动汇总；只代表意向，不等同于交易或收入。</li>
+        <li><b>隐私</b>：本页面为静态演示站点，以上数据仅保存在当前浏览器 localStorage；导出文件由团队自行保管。收集真实手机号/微信前须取得对方同意，并避免在公开材料中展示原文。</li>
+        <li><b>诚实标注</b>：如果样本量未达标，如实写明“初步样本、仅作方向参考”；不要用演示示例数据冒充真实调研。点击“载入演示示例”后页面会持续显示黄色警示。</li>
+      </ul>
+    </div>
+  </section>`;
+}
+/* ============================================================
+   信任中心（Top3）
+   ============================================================ */
+function trCalc(){
+  const pEl = document.getElementById('trPrice'), cEl = document.getElementById('trCond');
+  if(!pEl || !cEl) return;
+  const p = parseFloat(pEl.value);
+  const parts = String(cEl.value || '0|0').split('|');
+  const r = parseFloat(parts[0]) || 0, s = parseFloat(parts[1]) || 0;
+  const ok = isFinite(p) && p >= 0;
+  const rEl = document.getElementById('trRecv'), sEl = document.getElementById('trSale');
+  if(rEl) rEl.textContent = ok ? '￥' + (p * r).toFixed(1) : '—';
+  if(sEl) sEl.textContent = ok ? '￥' + (p * s).toFixed(1) : '—';
+}
+function trCarbonCalc(){
+  const nEl = document.getElementById('trCarbonN'), out = document.getElementById('trCarbonOut');
+  if(!nEl || !out) return;
+  const n = parseFloat(nEl.value);
+  const ok = isFinite(n) && n >= 0;
+  out.textContent = ok ? (n * 0.6).toFixed(1) + ' kgCO₂e' : '—';
+}
+function viewTrust(){
+  const grades = [
+    {
+      k:'九成新', cls:'g9', recv:'28%', sale:'45%', exR:'￥12.6', exS:'￥20.3', fold:false, lines:[],
+      criteria:['封面封底完整，无缺页、无撕裂','内页干净，笔记/划线不超过约 5% 页面','无水渍、无霉斑、无明显涂鸦'],
+      tip:'接近新书，适合对品相要求高的同学'
+    },
+    {
+      k:'八成新', cls:'g8', recv:'22%', sale:'38%', exR:'￥9.9', exS:'￥17.1', fold:true, lines:[{top:54,width:'55%'}],
+      criteria:['封面边角轻微磨损或折角','有少量划线 / 笔记，但不遮挡正文','无缺页、无大面积污损'],
+      tip:'性价比主流款，适合公共课与专业基础课'
+    },
+    {
+      k:'七成新', cls:'g7', recv:'15%', sale:'30%', exR:'￥6.8', exS:'￥13.5', fold:true, lines:[{top:46,width:'65%'},{top:54,width:'50%'},{top:62,width:'58%'}],
+      criteria:['封面与书脊有明显使用痕迹、折角','笔记 / 划线较多，但正文完整可读','不缺页、不影响正常阅读与做题'],
+      tip:'价格更低，适合只求能看能用的同学'
+    }
+  ];
+  const cards = grades.map(g => `
+    <div class="card tr-grade ${g.cls}">
+      <div class="tr-book" aria-hidden="true">${g.fold ? '<span class="tr-fold"></span>' : ''}${g.lines.map(l => `<i style="top:${l.top}px;width:${l.width}"></i>`).join('')}</div>
+      <div class="tr-top"><span class="tr-name">${g.k}</span><span class="tr-rate">回收 ${g.recv} · 售价 ${g.sale}</span></div>
+      <ul class="tr-list">${g.criteria.map(c => `<li>${c}</li>`).join('')}</ul>
+      <div class="tr-ex">${g.tip}<br>原价 ￥45 示例：回收约 <b>${g.exR}</b> · 建议售价约 <b>${g.exS}</b></div>
+    </div>`).join('');
+  return `
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#/home">首页</a> / 标准与透明</div>
+      <span class="eyebrow">Trust by Design · 信任基建</span>
+      <h1>标准与透明</h1>
+      <p>二手教材最怕三件事：品相说不清、价格不透明、消毒溯源不放心。我们把标准、公式和口径直接公开，让卖书的人敢交、买书的人敢买、评委能复核。</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding:32px 24px 80px">
+    <div class="ev-crosslinks"><a href="#/data">← 运营看板（演示数据）</a><a href="#/evidence">需求验证：我们问了谁、他们怎么说 →</a></div>
+
+    <div class="card ev-card">
+      <span class="eyebrow">Cond · 品相标准</span>
+      <h2>品相分级标准：什么书算几成新</h2>
+      <p class="ev-sub">按“封面/内页/缺页”三个维度判定，回收员现场逐项检查。下面为分级示意；实际业务中应替换为真实书照，实物以现场验书结论为准。</p>
+      <div class="tr-grid">${cards}</div>
+      <h3>拒收清单（这些情况不回收）</h3>
+      <div class="tr-reject"><span>缺页、撕页、装订散架</span><span>水浸、发霉、明显异味</span><span>大面积涂鸦/污损影响阅读</span><span>盗版、复印本</span><span>非法内容</span><span>过期失效的旧版资料</span></div>
+      <p class="ev-mini" style="margin-top:10px">例外处理：如遇缺页、泡水、盗版等，回收员会当场说明原因并退回；已入库图书若品相与标注不符，支持 3 日内退货。</p>
+    </div>
+
+    <div class="card ev-card">
+      <span class="eyebrow">Pricing · 定价公式</span>
+      <h2>定价公式公开：不靠信息差赚钱</h2>
+      <p class="ev-sub">回收价与建议售价都锚定教材原价和品相系数，现场可复算。原价以版权页定价为准；未扫码教材先按均价 ￥45 估算，最终以现场验书结果为准。</p>
+      <div class="tr-calc">
+        <div class="tr-calc-grid">
+          <div class="ev-field"><label for="trPrice">教材原价（元）</label><input id="trPrice" type="number" min="0" max="9999" step="0.1" inputmode="decimal" value="45" oninput="trCalc()"></div>
+          <div class="ev-field"><label for="trCond">品相档位</label>
+            <select id="trCond" onchange="trCalc()">
+              <option value="0.28|0.45|九成新">九成新（回收 28% / 售价 45%）</option>
+              <option value="0.22|0.38|八成新" selected>八成新（回收 22% / 售价 38%）</option>
+              <option value="0.15|0.30|七成新">七成新（回收 15% / 售价 30%）</option>
+            </select>
+          </div>
+        </div>
+        <div class="tr-out">
+          <div class="tr-out-item"><span>预估回收价（你卖书能拿到）</span><b id="trRecv">￥9.9</b></div>
+          <div class="tr-out-item"><span>建议售价（下一届买书需付）</span><b id="trSale">￥17.1</b></div>
+        </div>
+        <div class="tr-formula">回收预估 = 原价 × 品相系数（九成新 0.28 / 八成新 0.22 / 七成新 0.15）<br>建议售价 = 原价 × 售价系数（0.45 / 0.38 / 0.30）<br>差价用于覆盖消毒耗材约 ￥1.2/册、运输损耗与平台分摊约 ￥1/册；人工由学生志愿班次承担，未计入现金成本。</div>
+        <p class="ev-mini" style="margin-top:10px">* 以上为测算口径，不是收购承诺。回收价会随品相、版本、库存与学期时段浮动，网站在提交预约时会明确显示预估金额；最终以现场验书结果为准。单册毛利与成本结构见 <a class="ev-link" href="#/data">运营看板</a>。</p>
+      </div>
+    </div>
+
+    <div class="card ev-card">
+      <span class="eyebrow">Carbon · 碳减排口径</span>
+      <h2>0.6 kgCO₂e / 册是怎么算出来的</h2>
+      <div class="tr-formula">单册约 0.5 kg 纸张 × 纸张碳排放因子约 1.2 kgCO₂e/kg ≈ 0.6 kgCO₂e</div>
+      <div class="tr-calc-grid" style="margin-top:12px">
+        <div class="ev-field"><label for="trCarbonN">循环册数（册）</label><input id="trCarbonN" type="number" min="0" step="1" inputmode="numeric" value="1" oninput="trCarbonCalc()"></div>
+        <div class="tr-out-item"><span>估算减碳量（按 0.6 kgCO₂e/册）</span><b id="trCarbonOut">0.6 kgCO₂e</b></div>
+      </div>
+      <ul class="tr-list" style="margin-top:12px">
+        <li><b>核算边界</b>：只计纸张与印刷的隐含碳，不含运输、用电与废弃物处理。</li>
+        <li><b>假设说明</b>：单册约 0.5 kg 纸张、纸张碳排放因子约 1.2 kgCO₂e/kg 为本项目测算假设；正式报告/答辩中请注明来源或明确标注“估算”，不能当作第三方核证减排量。</li>
+        <li><b>积分规则</b>：回收教材 30 分/册，购书返 10 分/册；积分按册计、不按交易额计，避免刷单；100 分抵 ￥5 书费。</li>
+      </ul>
+    </div>
+
+    <div class="card ev-card">
+      <span class="eyebrow">Trace · 消毒与溯源</span>
+      <h2>每册书都有一张可查的“身份证”</h2>
+      <div class="ev-chips"><span>① 入库验收</span><span>② 紫外 + 臭氧 30 min</span><span>③ 贴唯一溯源码</span><span>④ 录入品相与来源</span><span>⑤ 上架 / 自提</span></div>
+      <ul class="tr-list" style="margin-top:12px">
+        <li><b>溯源字段</b>：消毒批次、消毒日期、消毒方式、入库验收人、来源、复检结果、品相照片。</li>
+        <li><b>用户可见</b>：商品详情页展示上述记录与品相说明；出现品相不符，支持 3 日内退货。</li>
+        <li><b>演示标注</b>：当前网站里的批次号、日期、验收人为示例字段，用于展示记录结构，不代表已完成真实消毒批次。详见 <a class="ev-link" href="#/about">关于我们 · 消毒流程</a>。</li>
+      </ul>
+    </div>
+
+    <div class="ev-actions" style="margin-top:20px">
+      <a class="btn btn-primary" href="#/recycle">去预约回收 →</a>
+      <a class="btn btn-ghost" href="#/data">看运营看板</a>
+      <a class="btn btn-ghost" href="#/evidence">看需求验证</a>
+    </div>
+  </section>`;
+}
+const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin, me:viewMe, evidence:viewEvidence, trust:viewTrust};
 
 function render(){
   const raw = (location.hash || '#/home').replace(/^#\//,'');
   const parts = raw.split('/');
   let path = parts[0] || 'home';
   const param = parts[1];
-  if(!WXU && path !== 'home' && path !== 'login'){
+  if(!WXU && path !== 'home' && path !== 'login' && path !== 'evidence' && path !== 'trust'){
     WX_PENDING = '#/' + raw;
     path = 'login';
   }
@@ -3197,6 +3860,7 @@ function render(){
   updateCartBar();
   try{ refreshWxNav(); }catch(e){}
   if(path === 'match'){ try{ doMatch(); }catch(e){} }
+  if(path === 'trust'){ try{ trCalc(); trCarbonCalc(); }catch(e){} }
   try{ renderPhotoThumbs(); }catch(e){}
   try{ renderIsbnList(); renderRecycleEst(); }catch(e){}
   try{ if(path === 'recycle') tpRebuild(); }catch(e){}
