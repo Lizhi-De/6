@@ -2081,6 +2081,7 @@ function viewMatch(){
   const cols = Object.keys(CURRICULUM);
   const majors = cols[0] ? Object.keys(CURRICULUM[cols[0]]) : [];
   const terms = majors[0] ? Object.keys(CURRICULUM[cols[0]][majors[0]]) : [];
+  const termOpts = termOptions(cols[0], majors[0]);
   return `
   <section class="pagehead">
     <div class="wrap">
@@ -2116,7 +2117,9 @@ function viewMatch(){
       <div class="mrow">
         <div class="field"><label>学院</label><select id="fCol" onchange="onMatchChange('col')">${cols.map(c=>`<option>${c}</option>`).join('')}</select></div>
         <div class="field"><label>专业 / 班级</label><select id="fMajor" onchange="onMatchChange('major')">${majors.map(m=>`<option>${m}</option>`).join('')}</select></div>
-        <div class="field"><label>学期</label><select id="fTerm">${terms.map(t=>`<option>${t}</option>`).join('')}</select></div>
+        <div class="field"><label>学期</label><select id="fTerm">${termOpts.html}</select>
+          <div class="dt-hint" id="fTermHint" style="margin-top:6px">按所选专业自动带出学期</div>
+        </div>
       </div>
       <div class="matcher-foot">
         <span class="hint">※ 学院与专业参照本校现行设置（12 个学院、62 个专业）：专科专业三年制（大一—大三），职业本科专业四年制（大一—大四）。教材版本以本校当学期征订目录为准；标「待补」的是书库尚未收进来的教材，可在书城登记求书；实践环节无需教材。</span>
@@ -2127,6 +2130,27 @@ function viewMatch(){
   </section>`;
 }
 
+function termOptions(col, major){
+  const terms = Object.keys((CURRICULUM[col] && CURRICULUM[col][major]) || {});
+  const four = terms.length >= 8;
+  let html = terms.map(t=>`<option>${t}</option>`).join('');
+  if(!four){
+    html += `<option disabled>大四 · 第一学期（本科四年制专属，本专业无）</option>`
+         +  `<option disabled>大四 · 第二学期（本科四年制专属，本专业无）</option>`;
+  }
+  return {html, four, count: terms.length};
+}
+function drawTermHint(){
+  const box = document.getElementById('fTermHint');
+  if(!box) return;
+  const col = $('#fCol').value, major = $('#fMajor').value;
+  const terms = Object.keys((CURRICULUM[col] && CURRICULUM[col][major]) || {});
+  const four = terms.length >= 8;
+  box.className = 'dt-hint ' + (four ? 'ok' : '');
+  box.textContent = four
+    ? '本专业为四年制本科：大一—大四共 8 个学期'
+    : '本专业为三年制（大一—大三，6 个学期）：专科没有大四，下拉里的大四已置灰';
+}
 function onMatchChange(kind){
   const col = $('#fCol').value;
   if(kind === 'col'){
@@ -2134,8 +2158,8 @@ function onMatchChange(kind){
     $('#fMajor').innerHTML = majors.map(m=>`<option>${m}</option>`).join('');
   }
   const major = $('#fMajor').value;
-  const terms = Object.keys(CURRICULUM[col][major] || {});
-  $('#fTerm').innerHTML = terms.map(t=>`<option>${t}</option>`).join('');
+  $('#fTerm').innerHTML = termOptions(col, major).html;
+  drawTermHint();
 }
 
 function doMatch(){
@@ -4466,7 +4490,7 @@ function render(){
   closeDrawer();
   updateCartBar();
   try{ refreshWxNav(); }catch(e){}
-  if(path === 'match'){ try{ doMatch(); }catch(e){} }
+  if(path === 'match'){ try{ doMatch(); drawTermHint(); }catch(e){} }
   if(path === 'trust'){ try{ trCalc(); trCarbonCalc(); }catch(e){} }
   try{ renderPhotoThumbs(); }catch(e){}
   try{ renderIsbnList(); renderRecycleEst(); }catch(e){}
