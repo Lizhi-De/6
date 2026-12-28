@@ -156,74 +156,11 @@ header{
 .cover .ct{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700;line-height:1.4;position:relative;z-index:2;text-shadow:0 1px 2px rgba(0,0,0,.2)}
 .cover .ce{font-size:10.5px;opacity:1;color:rgba(255,255,255,.92);margin-top:8px;position:relative;z-index:2;letter-spacing:.08em;line-height:1.6;padding-right:10px}
 .cover .cp{position:absolute;top:12px;right:12px;font-size:10px;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.32);padding:2px 7px;border-radius:4px;z-index:2}
-/* 真实封面：用 CSS background 引用本地图片（发布时随页面一起打包） */
-.cover.hasimg{padding:0;overflow:hidden;background-color:#fff;background-repeat:no-repeat;background-position:center;background-size:contain}
+/* 真实封面：本地 WebP 缩略图 + 原生懒加载（只下载视口附近的封面） */
+.cover.hasimg{padding:0;overflow:hidden;background-color:#fff}
 .cover.hasimg::before,.cover.hasimg::after{display:none}
-.cover.hasimg .cp{background:rgba(255,255,255,.94);border-color:#d5cfbd;color:#233027;box-shadow:0 1px 5px rgba(0,0,0,.12)}
-.cover.cv1{background-image:url('assets/b01.jpg')}
-.cover.cv2{background-image:url('assets/b02.jpg')}
-.cover.cv3{background-image:url('assets/b03.jpg')}
-.cover.cv4{background-image:url('assets/b04.jpg')}
-.cover.cv5{background-image:url('assets/b05.jpg')}
-.cover.cv6{background-image:url('assets/b06.jpg')}
-.cover.cv7{background-image:url('assets/b07.jpg')}
-.cover.cv8{background-image:url('assets/b08.jpg')}
-.cover.cv9{background-image:url('assets/b09.jpg')}
-.cover.cv10{background-image:url('assets/b10.jpg')}
-.cover.cv11{background-image:url('assets/b11.jpg')}
-.cover.cv12{background-image:url('assets/b12.jpg')}
-.cover.cv13{background-image:url('assets/b13.jpg')}
-.cover.cv15{background-image:url('assets/b15.jpg')}
-.cover.cv16{background-image:url('assets/b16.jpg')}
-.cover.cv19{background-image:url('assets/b19.jpg')}
-.cover.cv20{background-image:url('assets/b20.jpg')}
-.cover.cv21{background-image:url('assets/b21.jpg')}
-.cover.cv22{background-image:url('assets/b22.jpg')}
-.cover.cv23{background-image:url('assets/b23.jpg')}
-.cover.cv24{background-image:url('assets/b24.jpg')}
-.cover.cv25{background-image:url('assets/b25.jpg')}
-.cover.cv26{background-image:url('assets/b26.jpg')}
-.cover.cv27{background-image:url('assets/b27.jpg')}
-.cover.cv28{background-image:url('assets/b28.jpg')}
-.cover.cv29{background-image:url('assets/b29.jpg')}
-.cover.cv30{background-image:url('assets/b30.jpg')}
-.cover.cv31{background-image:url('assets/b31.jpg')}
-.cover.cv32{background-image:url('assets/b32.jpg')}
-.cover.cv33{background-image:url('assets/b33.jpg')}
-.cover.cv34{background-image:url('assets/b34.jpg')}
-.cover.cv35{background-image:url('assets/b35.jpg')}
-.cover.cv36{background-image:url('assets/b36.jpg')}
-.cover.cv37{background-image:url('assets/b37.jpg')}
-.cover.cv38{background-image:url('assets/b38.jpg')}
-.cover.cv39{background-image:url('assets/b39.jpg')}
-.cover.cv40{background-image:url('assets/b40.jpg')}
-.cover.cv41{background-image:url('assets/b41.jpg')}
-.cover.cv46{background-image:url('assets/b46.jpg')}
-.cover.cv14{background-image:url('assets/b14.jpg')}
-.cover.cv17{background-image:url('assets/b17.jpg')}
-.cover.cv18{background-image:url('assets/b18.jpg')}
-.cover.cv42{background-image:url('assets/b42.jpg')}
-.cover.cv43{background-image:url('assets/b43.jpg')}
-.cover.cv44{background-image:url('assets/b44.jpg')}
-.cover.cv45{background-image:url('assets/b45.jpg')}
-.cover.cv47{background-image:url('assets/b47.jpg')}
-.cover.cv48{background-image:url('assets/b48.jpg')}
-.cover.cv49{background-image:url('assets/b49.jpg')}
-.cover.cv50{background-image:url('assets/b50.jpg')}
-.cover.cv51{background-image:url('assets/b51.jpg')}
-.cover.cv52{background-image:url('assets/b52.jpg')}
-.cover.cv53{background-image:url('assets/b53.jpg')}
-.cover.cv54{background-image:url('assets/b54.jpg')}
-.cover.cv55{background-image:url('assets/b55.jpg')}
-.cover.cv56{background-image:url('assets/b56.jpg')}
-.cover.cv57{background-image:url('assets/b57.jpg')}
-.cover.cv58{background-image:url('assets/b58.jpg')}
-.cover.cv59{background-image:url('assets/b59.jpg')}
-.cover.cv60{background-image:url('assets/b60.jpg')}
-.cover.cv61{background-image:url('assets/b61.jpg')}
-.cover.cv62{background-image:url('assets/b62.jpg')}
-.cover.cv63{background-image:url('assets/b63.jpg')}
-.cover.cv64{background-image:url('assets/b64.jpg')}
+.cover.hasimg .cp{background:rgba(255,255,255,.94);border-color:#d5cfbd;color:#233027;box-shadow:0 1px 5px rgba(0,0,0,.12);z-index:3}
+.cover-img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;background:#fff;z-index:1;pointer-events:none}
 .binfo{padding:14px 16px 16px;display:flex;flex-direction:column;gap:8px;flex:1}
 .btitle{font-family:'Noto Serif SC',serif;font-size:14.5px;font-weight:600;line-height:1.45;color:var(--ink)}
 .bsub{font-size:11px;color:var(--ink3);margin-top:-4px}
@@ -1729,7 +1666,8 @@ function bookCard(b){
   const [c1,c2] = PALETTE[b.col] || PALETTE['公共基础课'];
   const cv = CVR[b.id];
   return `<article class="bcard" onclick="go('#/book/${b.id}')">
-    <div class="cover${cv?' hasimg '+cv:''}" style="--c1:${c1};--c2:${c2}">
+    <div class="cover${cv?' hasimg':''}" style="--c1:${c1};--c2:${c2}">
+      ${cv?`<img class="cover-img" src="assets/covers/cv${b.id}.webp" alt="${b.t} 封面" loading="lazy" decoding="async">`:''}
       <span class="cp">${b.cond}</span>
       ${cv?'':`<span class="ct">${b.t}</span><span class="ce">${b.e} · ${b.a}</span>`}
     </div>
@@ -2550,7 +2488,8 @@ function viewBook(id){
     <div class="crumb" style="padding-top:22px"><a href="#/home">首页</a> / <a href="#/shop">教材书城</a> / ${b.t}</div>
     <div class="detail">
       <div>
-        <div class="dcover"><div class="cover${cv?' hasimg '+cv:''}" style="--c1:${c1};--c2:${c2};aspect-ratio:auto;height:100%">
+        <div class="dcover"><div class="cover${cv?' hasimg':''}" style="--c1:${c1};--c2:${c2};aspect-ratio:auto;height:100%">
+          ${cv?`<img class="cover-img" src="assets/covers/cv${b.id}.webp" alt="${b.t} 封面" decoding="async" fetchpriority="high">`:''}
           <span class="cp">${b.cond}</span>
           ${cv?'':`<span class="ct" style="font-size:26px">${b.t}</span>
           <span class="ce" style="margin-top:14px">${b.e}<br>${b.a}<br>${b.p}</span>`}
