@@ -1023,7 +1023,7 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
     <div class="fcol">
       <h4>联系我们</h4>
       <span>兰州石化职业技术大学</span>
-      <span>电子电气工程学院</span>
+      <span>自动化与电气工程学院</span>
       <span>项目组 · 书循环团队</span>
       <span>工作日 18:00–22:00</span>
     </div>
@@ -1042,7 +1042,7 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 
 /* ---------- 配色（按学院） ---------- */
 const PALETTE = {
-  '电子电气工程学院':['#1a7a4d','#0a3d28'],
+  '自动化与电气工程学院':['#1a7a4d','#0a3d28'],
   '石油化学工程学院':    ['#6b4a7a','#38203f'],
   '机械工程学院':        ['#2f4b7c','#172842'],
   '信息工程学院':        ['#1f6b7a','#0b3740'],
@@ -1059,28 +1059,28 @@ const PALETTE = {
 
 /* ---------- 教材库（示例数据：书名/版次为真实常见教材，价格与库存为演示值） ---------- */
 const BOOKS = [
-{id:1,t:'电路分析基础',e:'第5版',a:'李瀚荪',p:'高等教育出版社',price:42,used:15,cond:'九成新',note:'少量铅笔标注，无缺页',stock:6,col:'电子电气工程学院',course:'电路分析基础',hot:1},
-{id:2,t:'C语言程序设计',e:'第4版',a:'谭浩强',p:'清华大学出版社',price:45,used:16,cond:'八成新',note:'前十页有划线，附课后题答案手抄本',stock:9,col:'电子电气工程学院',course:'C语言程序设计',hot:1},
+{id:1,t:'电路分析基础',e:'第5版',a:'李瀚荪',p:'高等教育出版社',price:42,used:15,cond:'九成新',note:'少量铅笔标注，无缺页',stock:6,col:'自动化与电气工程学院',course:'电路分析基础',hot:1},
+{id:2,t:'C语言程序设计',e:'第4版',a:'谭浩强',p:'清华大学出版社',price:45,used:16,cond:'八成新',note:'前十页有划线，附课后题答案手抄本',stock:9,col:'自动化与电气工程学院',course:'C语言程序设计',hot:1},
 {id:3,t:'高等数学·上册',e:'第7版',a:'同济大学数学系',p:'高等教育出版社',price:45,used:14,cond:'九成新',note:'重点章节有荧光笔标记',stock:12,col:'公共基础课',course:'高等数学（上）',hot:1},
 {id:4,t:'高等数学·下册',e:'第7版',a:'同济大学数学系',p:'高等教育出版社',price:42,used:12,cond:'八成新',note:'含期末复习提纲一份',stock:8,col:'公共基础课',course:'高等数学（下）'},
 {id:5,t:'新视野大学英语·读写教程1',e:'第3版',a:'郑树棠',p:'外语教学与研究出版社',price:39,used:11,cond:'九成新',note:'听力二维码可正常使用',stock:7,col:'公共基础课',course:'大学英语（一）'},
 {id:6,t:'思想道德与法治',e:'2023年版',a:'本书编写组',p:'高等教育出版社',price:32,used:8,cond:'九成新',note:'无笔记，边角轻微磨损',stock:14,col:'公共基础课',course:'思想道德与法治'},
 {id:7,t:'物理学·上册（大学物理）',e:'第5版',a:'马文蔚 改编',p:'高等教育出版社',price:39,used:12,cond:'八成新',note:'公式推导部分有批注',stock:5,col:'公共基础课',course:'大学物理'},
-{id:8,t:'模拟电子技术基础',e:'第5版',a:'童诗白 / 华成英',p:'高等教育出版社',price:52,used:18,cond:'九成新',note:'课后习题有铅笔演算，可擦除',stock:6,col:'电子电气工程学院',course:'模拟电子技术',hot:1},
-{id:9,t:'数字电子技术基础',e:'第6版',a:'阎石',p:'高等教育出版社',price:49,used:17,cond:'九成新',note:'含课程笔记摘要 12 页',stock:5,col:'电子电气工程学院',course:'数字电子技术',hot:1},
-{id:10,t:'单片机原理及应用（C51编程）',e:'第3版',a:'张毅刚',p:'高等教育出版社',price:46,used:16,cond:'八成新',note:'含实验报告模板（电子版）',stock:4,col:'电子电气工程学院',course:'单片机原理与应用',hot:1},
-{id:11,t:'传感器与检测技术',e:'第3版',a:'胡向东',p:'机械工业出版社',price:45,used:15,cond:'九成新',note:'书角轻微卷边，内页干净',stock:5,col:'电子电气工程学院',course:'传感器与检测技术'},
-{id:12,t:'Altium Designer 原理图与PCB设计',e:'第3版',a:'周润景 等',p:'电子工业出版社',price:55,used:19,cond:'八成新',note:'含实训板图笔记',stock:3,col:'电子电气工程学院',course:'电子CAD'},
-{id:13,t:'电子产品工艺与实训',e:'第2版',a:'王成安 / 狄金海',p:'机械工业出版社',price:28,used:9,cond:'九成新',note:'焊接实训手册完整',stock:6,col:'电子电气工程学院',course:'电子工艺实训'},
-{id:14,t:'嵌入式系统原理与应用',e:'第2版',a:'潘永红 主编',p:'清华大学出版社',price:48,used:16,cond:'八成新',note:'STM32 例程笔记随书附赠',stock:4,col:'电子电气工程学院',course:'嵌入式系统设计'},
-{id:15,t:'通信原理',e:'第7版',a:'樊昌信',p:'国防工业出版社',price:58,used:19,cond:'九成新',note:'含公式速记卡',stock:3,col:'电子电气工程学院',course:'通信原理'},
-{id:16,t:'S7-1200 PLC应用教程',e:'第2版',a:'廖常初',p:'机械工业出版社',price:42,used:14,cond:'八成新',note:'梯形图笔记较多，不影响阅读',stock:7,col:'电子电气工程学院',course:'PLC应用技术'},
-{id:17,t:'电子产品制作与调试',e:'第1版',a:'人社部教材办公室 组织编写',p:'中国劳动社会保障出版社',price:36,used:11,cond:'七成新',note:'封面有折痕，内页完整',stock:5,col:'电子电气工程学院',course:'电子产品制作实训'},
+{id:8,t:'模拟电子技术基础',e:'第5版',a:'童诗白 / 华成英',p:'高等教育出版社',price:52,used:18,cond:'九成新',note:'课后习题有铅笔演算，可擦除',stock:6,col:'自动化与电气工程学院',course:'模拟电子技术',hot:1},
+{id:9,t:'数字电子技术基础',e:'第6版',a:'阎石',p:'高等教育出版社',price:49,used:17,cond:'九成新',note:'含课程笔记摘要 12 页',stock:5,col:'自动化与电气工程学院',course:'数字电子技术',hot:1},
+{id:10,t:'单片机原理及应用（C51编程）',e:'第3版',a:'张毅刚',p:'高等教育出版社',price:46,used:16,cond:'八成新',note:'含实验报告模板（电子版）',stock:4,col:'自动化与电气工程学院',course:'单片机原理与应用',hot:1},
+{id:11,t:'传感器与检测技术',e:'第3版',a:'胡向东',p:'机械工业出版社',price:45,used:15,cond:'九成新',note:'书角轻微卷边，内页干净',stock:5,col:'自动化与电气工程学院',course:'传感器与检测技术'},
+{id:12,t:'Altium Designer 原理图与PCB设计',e:'第3版',a:'周润景 等',p:'电子工业出版社',price:55,used:19,cond:'八成新',note:'含实训板图笔记',stock:3,col:'自动化与电气工程学院',course:'电子CAD'},
+{id:13,t:'电子产品工艺与实训',e:'第2版',a:'王成安 / 狄金海',p:'机械工业出版社',price:28,used:9,cond:'九成新',note:'焊接实训手册完整',stock:6,col:'自动化与电气工程学院',course:'电子工艺实训'},
+{id:14,t:'嵌入式系统原理与应用',e:'第2版',a:'潘永红 主编',p:'清华大学出版社',price:48,used:16,cond:'八成新',note:'STM32 例程笔记随书附赠',stock:4,col:'自动化与电气工程学院',course:'嵌入式系统设计'},
+{id:15,t:'通信原理',e:'第7版',a:'樊昌信',p:'国防工业出版社',price:58,used:19,cond:'九成新',note:'含公式速记卡',stock:3,col:'自动化与电气工程学院',course:'通信原理'},
+{id:16,t:'S7-1200 PLC应用教程',e:'第2版',a:'廖常初',p:'机械工业出版社',price:42,used:14,cond:'八成新',note:'梯形图笔记较多，不影响阅读',stock:7,col:'自动化与电气工程学院',course:'PLC应用技术'},
+{id:17,t:'电子产品制作与调试',e:'第1版',a:'人社部教材办公室 组织编写',p:'中国劳动社会保障出版社',price:36,used:11,cond:'七成新',note:'封面有折痕，内页完整',stock:5,col:'自动化与电气工程学院',course:'电子产品制作实训'},
 {id:18,t:'工程制图',e:'第3版',a:'刘志武 等',p:'机械工业出版社',price:39,used:12,cond:'九成新',note:'含手工绘图练习册（未写）',stock:6,col:'机械工程学院',course:'工程制图'},
-{id:19,t:'电机与拖动基础',e:'第4版',a:'李发海 / 王岩',p:'清华大学出版社',price:45,used:14,cond:'八成新',note:'有课程笔记',stock:4,col:'电子电气工程学院',course:'电机与拖动'},
-{id:20,t:'电力电子技术',e:'第5版',a:'王兆安',p:'机械工业出版社',price:48,used:16,cond:'九成新',note:'内页干净，无笔记',stock:5,col:'电子电气工程学院',course:'电力电子技术'},
-{id:21,t:'自动控制原理',e:'第3版',a:'王建辉 / 顾树生',p:'清华大学出版社',price:46,used:15,cond:'八成新',note:'根轨迹章节有演算',stock:3,col:'电子电气工程学院',course:'自动控制原理'},
-{id:22,t:'工业机器人编程与操作',e:'第1版',a:'郑宇明 等',p:'机械工业出版社',price:44,used:14,cond:'八成新',note:'含实训工单',stock:4,col:'电子电气工程学院',course:'工业机器人编程与操作'},
+{id:19,t:'电机与拖动基础',e:'第4版',a:'李发海 / 王岩',p:'清华大学出版社',price:45,used:14,cond:'八成新',note:'有课程笔记',stock:4,col:'自动化与电气工程学院',course:'电机与拖动'},
+{id:20,t:'电力电子技术',e:'第5版',a:'王兆安',p:'机械工业出版社',price:48,used:16,cond:'九成新',note:'内页干净，无笔记',stock:5,col:'自动化与电气工程学院',course:'电力电子技术'},
+{id:21,t:'自动控制原理',e:'第3版',a:'王建辉 / 顾树生',p:'清华大学出版社',price:46,used:15,cond:'八成新',note:'根轨迹章节有演算',stock:3,col:'自动化与电气工程学院',course:'自动控制原理'},
+{id:22,t:'工业机器人编程与操作',e:'第1版',a:'郑宇明 等',p:'机械工业出版社',price:44,used:14,cond:'八成新',note:'含实训工单',stock:4,col:'自动化与电气工程学院',course:'工业机器人编程与操作'},
 {id:23,t:'机械制图',e:'第6版',a:'孙簃 / 王幼龙',p:'高等教育出版社',price:39,used:12,cond:'九成新',note:'配套习题集单独计 5 元',stock:8,col:'机械工程学院',course:'机械制图'},
 {id:24,t:'无机化学',e:'第4版',a:'高职高专化学教材编写组',p:'高等教育出版社',price:43,used:14,cond:'八成新',note:'元素周期表卡片随书',stock:5,col:'石油化学工程学院',course:'无机化学'},
 {id:25,t:'化工制图',e:'第6版',a:'胡建生',p:'化学工业出版社',price:35,used:11,cond:'九成新',note:'图纸齐全',stock:5,col:'石油化学工程学院',course:'化工制图'},
@@ -1137,7 +1137,7 @@ const CVR = {
 
 /* ---------- 课表 → 教材映射（示例：按学院 / 专业 / 学期） ---------- */
 const CURRICULUM = {
-  '电子电气工程学院':{
+  '自动化与电气工程学院':{
     '工业过程自动化技术':{
       '大一 · 第一学期':[['电路分析基础',1],['高等数学（上）',3],['C语言程序设计',2],['思想道德与法治',6]],
       '大一 · 第二学期':[['高等数学（下）',4],['模拟电子技术',8],['大学物理',7],['大学英语（二）',5]],
@@ -1697,6 +1697,7 @@ const CURRICULUM = {
 const KEY = 'shuxunhuan_demo_v1';
 const DEFAULT_STATE = {
   cart:[], points:1280, ptTab:'ledger', orders:[], meTab:'purchased',
+  credit:0, creditLog:[], wish:{}, subs:[],
   filter:{col:'全部',cond:'全部',sort:'recommend',q:''},
   ledger:[
     {t:'邀请同班同学注册',d:'2026-12-18',n:60},
@@ -2051,7 +2052,7 @@ function viewHome(){
           </div>
         </div>
         <div class="dist">
-          <div class="dist-row"><div class="t"><span>电子电气工程学院</span><span>38%</span></div><div class="track"><div class="fill" style="width:38%"></div></div></div>
+          <div class="dist-row"><div class="t"><span>自动化与电气工程学院</span><span>38%</span></div><div class="track"><div class="fill" style="width:38%"></div></div></div>
           <div class="dist-row"><div class="t"><span>石油化学工程学院</span><span>27%</span></div><div class="track"><div class="fill" style="width:27%"></div></div></div>
           <div class="dist-row"><div class="t"><span>机械工程学院</span><span>16%</span></div><div class="track"><div class="fill" style="width:16%"></div></div></div>
           <div class="dist-row"><div class="t"><span>信息工程学院</span><span>12%</span></div><div class="track"><div class="fill" style="width:12%"></div></div></div>
@@ -2515,6 +2516,11 @@ function viewBook(id){
   const similar = BOOKS.filter(x=>x.col===b.col && x.id!==b.id).slice(0,4);
   const fallback = BOOKS.filter(x=>x.col!==b.col).slice(0,4);
   const rec = similar.length>=3 ? similar : similar.concat(fallback).slice(0,4);
+  const pass = 2 + (b.id % 3);
+  const disinf = pass + 1;
+  const sheets = (pass - 1) * 180;
+  const sub = (S.subs || []).some(x => x.id === b.id);
+  const wishN = ((S.wish || {})['b' + b.id] || {}).n || 0;
   return `
   <section class="wrap" style="padding:0 24px">
     <div class="crumb" style="padding-top:22px"><a href="#/home">首页</a> / <a href="#/shop">教材书城</a> / ${b.t}</div>
@@ -2548,6 +2554,26 @@ function viewBook(id){
           <div class="rc-row" style="border:0"><span>同课程在用</span><b>4 个班 · 约 160 人</b></div>
           <div style="font-size:11px;color:var(--ink3);margin-top:8px">再循环 1 次即可少印 1 册新书，约减碳 0.6 kgCO₂e。</div>
         </div>
+        <div class="card" style="padding:18px 22px;margin-top:16px">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+            <div class="serif" style="font-size:15px">这本书的“流转护照”</div>
+            <span class="tag g">第 ${pass} 任</span>
+            <span class="ev-src">结构演示 · 正式版按册扫码</span>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px">
+            <div><span style="font-size:11px;color:var(--ink3)">历任主人</span><div style="font-weight:600;margin-top:3px">${pass} 任（匿名）</div></div>
+            <div><span style="font-size:11px;color:var(--ink3)">消毒次数</span><div style="font-weight:600;margin-top:3px">${disinf} 次</div></div>
+            <div><span style="font-size:11px;color:var(--ink3)">省下的纸</span><div style="font-weight:600;margin-top:3px">${sheets} 张</div></div>
+          </div>
+          <div style="margin-top:12px">
+            ${Array.from({length:pass}, (_, i) => {
+              const last = i === pass - 1;
+              const y = 2023 + i;
+              return `<div class="rc-row"><span>第 ${i+1} 任 · 匿名 #A${b.id}${i+1}</span><b>${last ? '在读 · 当前在架' : y + ' 级 · 已流转'}</b></div>`;
+            }).join('')}
+          </div>
+          <div style="font-size:11px;color:var(--ink3);margin-top:8px;line-height:1.9">扫码可见每任匿名编号、每次消毒批次与这册书累计减碳；只公示流转信息，不公开个人身份。当前数字为结构演示，正式版每册贴唯一护照码后按实际记录生成。</div>
+        </div>
       </div>
 
       <div class="dinfo">
@@ -2565,6 +2591,13 @@ function viewBook(id){
           <div class="cta-row">
             <button class="btn btn-primary" onclick="addToCart(${b.id});toast('已加入书架，可在右下角提交预订')">加入书架</button>
             <button class="btn btn-ghost" onclick="addToCart(${b.id});checkout()">立即预订</button>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:10px">
+            <button class="btn btn-ghost btn-sm" onclick="wishRegister('b${b.id}','《${b.t}》')">求书登记（缺货 / 换版都能登）</button>
+            <button class="btn btn-ghost btn-sm" onclick="toggleSub(${b.id})">${sub ? '已订阅版本提醒 · 点此取消' : '订阅版本提醒'}</button>
+          </div>
+          <div style="font-size:11.5px;color:var(--ink3);margin-top:8px;line-height:1.9">
+            求书：全校已有 <b>${wishN}</b> 人登记这本${wishN ? '，满 5 人就优先安排回收' : ''}；版本提醒：这门课换版或课表调整，会在「我的」里提醒你。
           </div>
           <div style="font-size:11px;color:var(--ink3)">仅收正版教材，不收复印本、盗版与缺页残本；交易在同校当面完成，支持 3 日内品相不符退货。</div>
         </div>
@@ -2839,6 +2872,27 @@ function viewRecycle(){
     </div>
   </section>
   <section class="wrap" style="padding:0 24px">
+    <div class="card" style="padding:20px 24px;margin-top:26px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <h3 class="serif" style="font-size:18px;margin:0">毕业季 · 一键清书</h3>
+        <span class="tag a">供给端批量入口</span>
+        <span class="hint" style="margin-left:auto">整摞书一次算总价，再带清单去预约上门</span>
+      </div>
+      <p class="hint" style="margin:10px 0 12px;line-height:1.9">把书背的 ISBN 粘进来（每行一个，或用空格 / 逗号分开，最多 50 本），一次算出总估价；也可以拍一张书堆照片、填册数，先按均价估。</p>
+      <textarea id="gIsbnText" class="imp-ta" style="min-height:92px" placeholder="9787040396638&#10;9787040599022&#10;9787040425055"></textarea>
+      <div class="imp-acts">
+        <input id="gPhoto" type="file" accept="image/*" style="display:none" onchange="gradPhoto(this)">
+        <label class="btn btn-ghost btn-sm" for="gPhoto" style="cursor:pointer">拍书堆 / 传照片</label>
+        <span class="hint" id="gPhotoTip">可选：照片只作件数与品相人工预审，不识别书目</span>
+        <input id="gPhotoN" type="number" min="0" max="80" value="0" style="width:76px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;font-family:inherit">
+        <span class="hint">照片里的册数</span>
+        <button class="btn btn-primary btn-sm" onclick="gradEstimate()">一键估价</button>
+        <button class="btn btn-ghost btn-sm" onclick="gradFillDemo()">填 4 个示例 ISBN</button>
+        <button class="btn btn-ghost btn-sm" onclick="gradClear()">清空</button>
+      </div>
+      <div id="gResult" style="margin-top:12px"></div>
+      <div style="font-size:11px;color:var(--ink3);margin-top:10px;line-height:1.9">估价按下面“整体品相”的系数算（九成新 28% / 八成新 22% / 七成新 15%），最终以现场验书为准；照片只存在你这台设备的浏览器里，不外传。</div>
+    </div>
     <div class="recycle-grid">
       <div class="card form-card">
         <h3>预约回收</h3>
@@ -3033,8 +3087,10 @@ function submitRecycle(){
       <div class="rc-big">预估回收金<b>${C}${fmtYuan(amount)}</b><span style="font-size:11px;color:var(--ink3)">现场验书后结算</span></div>
       <div class="rc-points"><span>碳积分 <b>+${pts}</b></span><span>·</span><span>预计减碳 ${co2} kgCO₂e</span></div>
       <div style="font-size:11.5px;color:var(--ink3);line-height:1.9">带上教材到 ${dorm} 找“书循环”回收台，扫溯源码入库后当场结算。若品相不符，按实际品相重新定价。</div>
+      <div class="rc-swap" style="font-size:11.5px;color:var(--ink3);line-height:1.9;margin:2px 0 4px">以旧换新：这一单的 ${C}${fmtYuan(amount)} 可以不走现金，直接转成下学期书费余额，开学预订整套教材时抵掉。</div>
       <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
-        <button class="btn btn-primary btn-sm" onclick="go('#/points')">查看碳积分</button>
+        <button class="btn btn-primary btn-sm" onclick="creditFromRecycle('${no}',${amount})">转成下学期书费余额</button>
+        <button class="btn btn-ghost btn-sm" onclick="go('#/points')">查看碳积分</button>
         <button class="btn btn-ghost btn-sm" onclick="render()">再约一单</button>
       </div>
     </div>`;
@@ -3046,6 +3102,135 @@ function submitRecycle(){
   renderIsbnList();
   renderRecycleEst();
   toast(`预约成功，回收单 ${no}`);
+}
+
+/* ---------- 毕业季 · 批量一键清书 ---------- */
+let GRAD_ITEMS = [], GRAD_TOTAL = 0;
+function gradClear(){
+  const t = document.getElementById('gIsbnText'); if(t) t.value = '';
+  const n = document.getElementById('gPhotoN'); if(n) n.value = 0;
+  const r = document.getElementById('gResult'); if(r) r.innerHTML = '';
+  const tip = document.getElementById('gPhotoTip'); if(tip) tip.textContent = '可选：照片只作件数与品相人工预审，不识别书目';
+  GRAD_ITEMS = []; GRAD_TOTAL = 0;
+}
+function gradFillDemo(){
+  const t = document.getElementById('gIsbnText');
+  if(t) t.value = ['9787040396638','9787040599022','9787040425055','9787111268062'].join('\n');
+  gradEstimate();
+}
+function gradPhoto(inp){
+  const f = inp.files && inp.files[0];
+  if(!f){ return; }
+  const tip = document.getElementById('gPhotoTip');
+  if(tip) tip.textContent = '已选照片：' + f.name + '（只在本机，不识别书目）';
+  toast('照片已选，填一下照片里的册数再点估价');
+}
+function gradParse(){
+  const raw = (document.getElementById('gIsbnText') || {}).value || '';
+  return raw.toUpperCase().split(/[^0-9X]+/).filter(s => s.length >= 9).slice(0, 50);
+}
+function gradPhotoN(){
+  const el = document.getElementById('gPhotoN');
+  const v = el ? +el.value || 0 : 0;
+  return Math.max(0, Math.min(80, v));
+}
+function gradEstimate(){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
+  const rate = COND_RATE[curCond()] || 0.22;
+  const tokens = gradParse();
+  const nPhoto = gradPhotoN();
+  if(!tokens.length && !nPhoto){ toast('先粘 ISBN，或选照片后填册数'); return; }
+  const ok = [], bad = [], dup = [], seen = new Set();
+  tokens.forEach(v => {
+    const isbn = normIsbn(v);
+    if(!isbnValid(isbn)){ bad.push(v); return; }
+    if(seen.has(isbn)){ dup.push(isbn); return; }
+    seen.add(isbn);
+    const db = ISBN_DB[isbn];
+    ok.push({ isbn, t: db ? db.t : '未收录教材', e: db ? (db.e || '') : '', p: db ? (db.p || '') : '', price: db ? db.price : 45, known: !!db });
+  });
+  const sumPrice = ok.reduce((a,x) => a + x.price, 0);
+  const estSum = ok.reduce((a,x) => a + Math.round(x.price * rate * 10) / 10, 0);
+  const photoEst = Math.round(nPhoto * 45 * rate * 10) / 10;
+  const total = Math.round((estSum + photoEst) * 10) / 10;
+  const n = ok.length + nPhoto;
+  GRAD_ITEMS = ok; GRAD_TOTAL = total;
+  const pct = (rate * 100).toFixed(0);
+  const box = document.getElementById('gResult'); if(!box) return;
+  box.innerHTML = `
+    ${ok.length ? `<div style="display:grid;gap:6px">${ok.map(x => `<div class="isbn-item">
+      <div class="info"><div class="ti">${x.t}</div><div class="mt">ISBN ${x.isbn}${x.e ? ' · ' + x.e : ''}${x.p ? ' · ' + x.p : ''}${x.known ? '' : ' · 未收录按均价'}</div></div>
+      <div class="pr"><b>${C}${fmtYuan(Math.round(x.price * rate * 10) / 10)}</b><span>定价 ${C}${fmtYuan(x.price)} × ${pct}%</span></div>
+    </div>`).join('')}</div>` : ''}
+    ${nPhoto ? `<div class="isbn-item"><div class="info"><div class="ti">照片清点 ${nPhoto} 册</div><div class="mt">未识别书目 · 按均价 ${C}45 × ${pct}% 暂估</div></div><div class="pr"><b>${C}${fmtYuan(photoEst)}</b><span>现场按实际定价重算</span></div></div>` : ''}
+    ${bad.length ? `<div class="isbn-sum" style="color:#a5484a">${bad.length} 段不是有效 ISBN，已跳过：${bad.slice(0,6).map(s => s.slice(0,14)).join('、')}${bad.length > 6 ? '…' : ''}</div>` : ''}
+    ${dup.length ? `<div class="isbn-sum">${dup.length} 个重复 ISBN 已自动去重</div>` : ''}
+    <div class="isbn-sum" style="font-size:13px;color:var(--ink);margin-top:10px">共清点 <b>${n}</b> 册 · 参考定价 ${C}${fmtYuan(sumPrice)} · <b>预估回收金 ${C}${fmtYuan(total)}</b> · 碳积分 +${n*30} · 减碳 ${(n*0.6).toFixed(1)} kgCO₂e</div>
+    <div class="imp-acts" style="margin-top:10px">
+      <button class="btn btn-primary btn-sm" onclick="gradToForm()">带着这份清单去预约上门</button>
+      <button class="btn btn-ghost btn-sm" onclick="gradSwitchCredit()">直接转成下学期书费余额</button>
+    </div>
+    <div class="isbn-sum">当前品相 ${curCond()}：改下方“整体品相”会自动重算 · 未收录 / 照片部分按均价，最终以现场验书为准</div>`;
+}
+function gradToForm(){
+  if(!GRAD_ITEMS.length){ toast('清单为空：先估价再带过去'); return; }
+  RC_ITEMS = GRAD_ITEMS.map(x => ({ isbn:x.isbn, t:x.t, e:x.e, p:x.p, price:x.price, known:x.known }));
+  const box = document.getElementById('rCount');
+  if(box){
+    const pills = [...box.querySelectorAll('.pill')];
+    const vals = pills.map(p => +p.dataset.n).sort((a,b) => a-b);
+    const pick = vals.find(v => v >= RC_ITEMS.length) || (vals.length ? vals[vals.length-1] : 0);
+    pills.forEach(p => p.classList.toggle('on', +p.dataset.n === pick));
+  }
+  renderIsbnList(); renderRecycleEst();
+  toast('已带入 ' + RC_ITEMS.length + ' 本，确认品相与时间后提交');
+  const card = document.querySelector('.form-card');
+  if(card && card.scrollIntoView) card.scrollIntoView({ block:'start' });
+}
+function gradSwitchCredit(){
+  if(!GRAD_TOTAL){ toast('先点一键估价'); return; }
+  creditAdd(GRAD_TOTAL, '毕业季一键清书估价转入');
+}
+
+/* ---------- 以旧换新 · 书费余额 ---------- */
+function creditAdd(amount, label){
+  amount = Math.round(Number(amount) * 100) / 100;
+  if(!(amount > 0)){ toast('金额需大于 0'); return; }
+  S.credit = Math.round(((S.credit || 0) + amount) * 100) / 100;
+  S.creditLog = S.creditLog || [];
+  S.creditLog.unshift({ t: label, d: today(), n: amount });
+  if(S.creditLog.length > 12) S.creditLog.length = 12;
+  save();
+  toast('已转入书费余额 ' + C + fmtYuan(amount) + '，下学期预订可直接抵扣');
+  render();
+}
+function creditFromRecycle(no, amount){ creditAdd(amount, '回收单 ' + no + ' 转余额'); }
+function creditDemo(){ creditAdd(30, '演示 · 一批验收合格书转余额'); }
+
+/* ---------- 求书登记 / 版本提醒 ---------- */
+function wishRegister(key, label){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
+  S.wish = S.wish || {};
+  const w = S.wish[key] || { label, n:0, at:today() };
+  w.n = Math.min(99, (w.n || 0) + 1); w.label = label; w.at = today();
+  S.wish[key] = w;
+  save();
+  toast(w.n >= 5 ? '登记成功：已有 ' + w.n + ' 人，够开一整批回收了，到货会通知你' : '登记成功：已有 ' + w.n + ' 人登记，满 5 人就安排回收');
+  render();
+}
+function wishDrop(key){
+  if(!S.wish) return;
+  delete S.wish[key]; save(); render(); toast('已取消求书登记');
+}
+function dropSub(id){ S.subs = (S.subs || []).filter(x => x.id !== +id); save(); render(); toast('已取消版本提醒'); }
+function toggleSub(id){
+  if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
+  const b = findBook(id); if(!b) return;
+  S.subs = S.subs || [];
+  const i = S.subs.findIndex(x => x.id === +id);
+  if(i >= 0){ S.subs.splice(i,1); toast('已取消版本提醒'); }
+  else { S.subs.unshift({ id:+id, t:b.t, e:b.e || '', course:b.course, at:today() }); toast('已订阅：这门课换版 / 课表调整会在「我的」提醒你'); }
+  save(); render();
 }
 
 /* ---------- 碳积分 ---------- */
@@ -3064,6 +3249,10 @@ function viewPoints(){
       <div class="l">${x.t}<span>${x.d}</span></div>
       <div class="n ${x.n>0?'plus':'minus'}">${x.n>0?'+':''}${x.n}</div>
     </div>`).join('');
+  const cLog = S.creditLog || [];
+  const creditRows = cLog.length
+    ? cLog.map(x=>`<div class="rc-row"><span>${x.t}</span><b>${C}${fmtYuan(x.n)} · ${x.d}</b></div>`).join('')
+    : `<div class="rc-row" style="border:0"><span>还没有转入记录</span><b>卖书或一键清书后可转进来</b></div>`;
   return `
   <section class="pagehead">
     <div class="wrap">
@@ -3094,6 +3283,23 @@ function viewPoints(){
         </div>
         <div style="font-size:11.5px;color:var(--ink3);border-top:1px dashed var(--line);padding-top:12px;line-height:1.9">积分不发币、不可提现与转赠，仅用于平台内抵扣或公益捐赠；毕业离校后账户保留 6 个月。</div>
       </div>
+    </div>
+
+    <div class="card" style="padding:22px 24px;margin-top:16px">
+      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+        <div class="serif" style="font-size:17px">书费余额 · 以旧换新</div>
+        <span class="tag g">可抵扣下学期预订</span>
+        <span style="margin-left:auto;font-size:24px;font-weight:600;color:#0f5132">${C}${fmtYuan(S.credit || 0)}</span>
+      </div>
+      <div class="listplain" style="font-size:12.5px;line-height:2;margin-top:10px;color:var(--ink2)">
+        期末把旧书交给平台 → 估价进余额 → 下学期开学预订整套教材时直接抵扣，少一次“先卖书拿现金、再攒钱买书”的来回。
+      </div>
+      <div style="margin-top:10px">${creditRows}</div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn btn-primary btn-sm" onclick="go('#/recycle')">去估价卖书</button>
+        <button class="btn btn-ghost btn-sm" onclick="creditDemo()">演示：+30 元（一批验收合格）</button>
+      </div>
+      <div class="isbn-sum" style="margin-top:10px">余额与明细存在本机浏览器（localStorage），演示版不涉及真实资金；正式版由学校书费账户结算，毕业离校前不清零。</div>
     </div>
 
     <div class="tabbar">
@@ -3161,7 +3367,7 @@ function viewData(){
         </div>
       </div>
       <div class="dist">
-        <div class="dist-row"><div class="t"><span>电子电气工程学院</span><span>38%</span></div><div class="track"><div class="fill" style="width:38%"></div></div></div>
+        <div class="dist-row"><div class="t"><span>自动化与电气工程学院</span><span>38%</span></div><div class="track"><div class="fill" style="width:38%"></div></div></div>
         <div class="dist-row"><div class="t"><span>石油化学工程学院</span><span>27%</span></div><div class="track"><div class="fill" style="width:27%"></div></div></div>
         <div class="dist-row"><div class="t"><span>机械工程学院</span><span>16%</span></div><div class="track"><div class="fill" style="width:16%"></div></div></div>
         <div class="dist-row"><div class="t"><span>信息工程学院</span><span>12%</span></div><div class="track"><div class="fill" style="width:12%"></div></div></div>
@@ -3345,6 +3551,8 @@ function viewMe(){
   const ready = orders.filter(o=>o.status==='ready');
   const taken = orders.filter(o=>o.status==='taken');
   const tab = S.meTab || 'purchased';
+  const subs = S.subs || [];
+  const wishArr = Object.entries(S.wish || {}).map(([k, v]) => ({ k, ...v }));
   const stat = [
     {b:orders.length, s:'全部已购'},
     {b:ready.length, s:'待取书'},
@@ -3399,6 +3607,20 @@ function viewMe(){
       <button class="${tab==='taken'?'on':''}" onclick="S.meTab='taken';save();render()">已取书</button>
     </div>
     ${list}
+    <div class="card" style="padding:22px 24px;margin-top:22px">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <div class="serif" style="font-size:17px">我的订阅与求书</div>
+        <span class="ev-src">存在本机浏览器</span>
+      </div>
+      <div style="margin-top:12px">
+        <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">版本提醒订阅（${subs.length}）</div>
+        ${subs.length ? subs.map(s => `<div class="rc-row"><span>《${s.t}》${s.e ? ' · ' + s.e : ''} · ${s.course}</span><b><a href="#/book/${s.id}" style="color:inherit;text-decoration:underline">看教材</a> · ${s.at} <button class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="dropSub(${s.id})">取消</button></b></div>`).join('') : `<div class="isbn-sum">还没订阅：在教材详情页点“订阅版本提醒”，这门课换版 / 课表调整会在这里提醒。</div>`}
+      </div>
+      <div style="margin-top:14px">
+        <div style="font-size:12px;color:var(--ink3);margin-bottom:6px">求书登记（${wishArr.length}）</div>
+        ${wishArr.length ? wishArr.map(w => `<div class="rc-row"><span>${w.label}</span><b>${w.n} 人登记 · ${w.at} <button class="btn btn-ghost btn-sm" style="margin-left:6px" onclick="wishDrop('${w.k}')">取消</button></b></div>`).join('') : `<div class="isbn-sum">还没登记：缺货或缺版教材在详情页点“求书登记”，凑够 5 人就安排回收。</div>`}
+      </div>
+    </div>
   </section>`;
 }
 function emptyOrder(text){
@@ -3542,13 +3764,13 @@ function evLoadDemo(){
     survey:{count:120, willing:78, date:'2026-12（示例）', source:'示例：线下扫码 + 班级群', note:'演示示例 · 覆盖 3 个学院；非真实采集，请勿引用'},
     waitExtra:8,
     interviews:[
-      {id:'demo1', code:'A01', college:'电子电气工程学院', grade:'大二', wtp:'愿意购买', quote:'如果同一门课能按课表直接配齐，我愿意买八成新的；单独一本本找太麻烦。', date:'2026-12-20'},
+      {id:'demo1', code:'A01', college:'自动化与电气工程学院', grade:'大二', wtp:'愿意购买', quote:'如果同一门课能按课表直接配齐，我愿意买八成新的；单独一本本找太麻烦。', date:'2026-12-20'},
       {id:'demo2', code:'A02', college:'石油化学工程学院', grade:'大一', wtp:'可能购买', quote:'新书太贵，但我会担心二手书里有缺页或者上一个人的笔记看不清。', date:'2026-12-21'},
       {id:'demo3', code:'A03', college:'机械工程学院', grade:'大三', wtp:'愿意回收', quote:'旧书最后都当废纸卖了，如果有人上门收、价格透明，我愿意交出去。', date:'2026-12-21'},
       {id:'demo4', code:'A04', college:'信息工程学院', grade:'大二', wtp:'愿意购买', quote:'消毒和来源可查会加分，尤其是公共课教材，我愿意为放心多付两三块钱。', date:'2026-12-22'}
     ],
     waitlist:[
-      {id:'demow1', name:'示例用户A', college:'电子电气工程学院', grade:'大二', contact:'demo-wechat-A', date:'2026-12-22'},
+      {id:'demow1', name:'示例用户A', college:'自动化与电气工程学院', grade:'大二', contact:'demo-wechat-A', date:'2026-12-22'},
       {id:'demow2', name:'示例用户B', college:'石油化学工程学院', grade:'大一', contact:'demo-wechat-B', date:'2026-12-23'},
       {id:'demow3', name:'示例用户C', college:'机械工程学院', grade:'大三', contact:'demo-phone-C', date:'2026-12-23'}
     ],
@@ -3841,7 +4063,7 @@ function viewEvidence(){
           <div class="ev-field"><label>其中愿意尝试购买/回收人数 *</label><input id="evSurveyWilling" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(sw)}" required></div>
           <div class="ev-field"><label>采集时间（如 2026-12-20 至 12-27）</label><input id="evSurveyDate" maxlength="40" value="${evEsc(d.survey.date || '')}" placeholder="2026-12-20 至 12-27"></div>
           <div class="ev-field"><label>来源渠道</label><input id="evSurveySource" maxlength="60" value="${evEsc(d.survey.source || '')}" placeholder="线下扫码 + 班级群 + 问卷星"></div>
-          <div class="ev-field full"><label>样本说明（院系/年级构成、剔除规则等）</label><textarea id="evSurveyNote" maxlength="300" placeholder="例：覆盖电子电气工程学院、石油化学工程学院；剔除重复 IP 与答题少于 20 秒的样本">${evEsc(d.survey.note || '')}</textarea></div>
+          <div class="ev-field full"><label>样本说明（院系/年级构成、剔除规则等）</label><textarea id="evSurveyNote" maxlength="300" placeholder="例：覆盖自动化与电气工程学院、石油化学工程学院；剔除重复 IP 与答题少于 20 秒的样本">${evEsc(d.survey.note || '')}</textarea></div>
           <div class="ev-field"><label>其他渠道候补人数（微信群 / 线下登记，非本站）</label><input id="evWaitExtra" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(Number(d.waitExtra) || 0)}"></div>
           <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">保存问卷汇总</button></div>
         </form>
@@ -3857,7 +4079,7 @@ function viewEvidence(){
         <form class="ev-form" onsubmit="evAddInterview(event)">
           <div class="ev-field"><label>匿名代号 *</label><input id="evICode" maxlength="12" value="A${String(itv.length + 1).padStart(2,'0')}" placeholder="A01"></div>
           <div class="ev-field"><label>访谈日期</label><input id="evIDate" type="date" value="${evToday()}"></div>
-          <div class="ev-field"><label>院系</label><input id="evICollege" maxlength="30" placeholder="电子电气工程学院"></div>
+          <div class="ev-field"><label>院系</label><input id="evICollege" maxlength="30" placeholder="自动化与电气工程学院"></div>
           <div class="ev-field"><label>年级</label><input id="evIGrade" maxlength="12" placeholder="大二"></div>
           <div class="ev-field"><label>付费 / 回收意愿</label><select id="evIWtp"><option>愿意购买</option><option>可能购买</option><option>愿意回收</option><option>观望</option><option>不会用</option></select></div>
           <div class="ev-field full"><label>最关键原话 / 要点 *</label><textarea id="evIQuote" maxlength="300" required placeholder="尽量逐字记录；不要写真实姓名"></textarea></div>
@@ -3876,7 +4098,7 @@ function viewEvidence(){
         <form class="ev-form" onsubmit="evAddWait(event)">
           <div class="ev-field"><label>称呼 *</label><input id="evWName" maxlength="20" placeholder="张同学 / 昵称"></div>
           <div class="ev-field"><label>联系方式（手机号或微信号）*</label><input id="evWContact" maxlength="40" placeholder="仅保存在本机，用于内测联系"></div>
-          <div class="ev-field"><label>院系</label><input id="evWCollege" maxlength="30" placeholder="电子电气工程学院"></div>
+          <div class="ev-field"><label>院系</label><input id="evWCollege" maxlength="30" placeholder="自动化与电气工程学院"></div>
           <div class="ev-field"><label>年级</label><input id="evWGrade" maxlength="12" placeholder="大二"></div>
           <div class="ev-field full"><label class="ev-check"><input type="checkbox" id="evWConsent"> 我同意以上信息仅用于“书循环”内测邀约与匿名统计，不用于其他用途；可随时要求删除。</label></div>
           <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">登记候补</button></div>
@@ -4084,7 +4306,7 @@ function viewGuide(){
 function viewFaq(){
   const cats = [
     { t:'📚 买书与配书', items:[
-      { q:'课表配书怎么用？真的能按我的班级配齐吗？', a:'在「课表配书」里依次选择学院、学期和班级，系统按内置的课表映射列出本学期课程、教材版本、是否必买与二手参考价，你可以一键把整套加入书架。<b>演示版</b>内置了 24 种教材与若干专业课表作为示例，覆盖范围和库存仅用于展示；正式版会对接教务课表与实时库存，缺货教材标注为「待补」。' },
+      { q:'课表配书怎么用？真的能按我的班级配齐吗？', a:'在「课表配书」里依次选择学院、学期和班级，系统按内置的课表映射列出本学期课程、教材版本、是否必买与二手参考价，你可以一键把整套加入书架。<b>演示版</b>内置了 64 种教材（对应 64 本真实封面）与 62 个专业的课表作为示例，覆盖范围和库存仅用于展示；正式版会对接教务课表与实时库存，缺货教材标注为「待补」。' },
       { q:'二手书价格怎么定？会不会比新书只便宜一点？', a:'二手售价按 <b>原价 × 品相售价系数</b> 计算：九成新 45%、八成新 38%、七成新 30%。例如原价 45 元的八成新教材约 17.1 元。你可以在 <a href="#/trust">标准与透明</a> 的定价计算器里自己试算；最终以现场验书结果为准。' },
       { q:'收到书发现品相不符怎么办？', a:'平台规则是每册书带溯源记录，品相与标注不符可在 3 日内退货。当前网站为演示环境，下单与售后流程只作功能展示，不构成实际交易；正式运营时会按公示规则执行，并保留人工客服入口。' },
       { q:'可以只买一本，不配整套吗？', a:'可以。「教材书城」支持单本浏览、筛选品相并加入书架；「课表配书」只是按课表帮你快速凑齐整套，两者共用同一套书城库存（演示版库存为本地示例数据）。' }
