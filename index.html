@@ -1754,6 +1754,14 @@ const WX_KEY = 'shuxunhuan_wx_v1';
 const WX_COLORS = ['#07c160','#3a7bd5','#c96a2b','#7b5cc4','#0f8f8f','#b8455b'];
 let WXU = (function(){ try{ return JSON.parse(localStorage.getItem(WX_KEY)||'null'); }catch(e){ return null; } })();
 function wxPersist(){ try{ localStorage.setItem(WX_KEY, JSON.stringify(WXU)); }catch(e){} }
+/* 演示版默认免登录：首次打开即自动进入本机体验账号，不再弹扫码/手机号提示 */
+function ensureDemoLogin(){
+  if(WXU) return WXU;
+  WXU = { nick:'书循环体验员', color:'#07c160', phone:'', at: today(), role:'体验账号（演示）', auto:true };
+  wxPersist();
+  return WXU;
+}
+ensureDemoLogin();
 function refreshWxNav(){
   const el = document.getElementById('navUser'); if(!el) return;
   const np = document.getElementById('navPoints');
@@ -1791,11 +1799,11 @@ function drawWxBody(){
   const box = document.getElementById('wxBody'), t = document.getElementById('wxTitle');
   if(!box || !t) return;
   if(WXU){
-    t.textContent = '微信已绑定';
+    t.textContent = '体验账号';
     box.innerHTML = `
       <div class="wxprof">
         <div class="bigav" style="background:${WXU.color}">${WXU.nick.slice(-1)}</div>
-        <div><div class="wxt" style="font-size:17px">${WXU.nick}</div><div class="wxsub" style="margin-top:2px">微信昵称 · 已绑定本机账号</div></div>
+        <div><div class="wxt" style="font-size:17px">${WXU.nick}</div><div class="wxsub" style="margin-top:2px">本机体验账号 · 不是真实微信授权</div></div>
       </div>
       <dl class="wxkv">
         <dt>绑定手机</dt><dd>${WXU.phone ? WXU.phone.replace(/(\d{3})\d{4}(\d{4})/,'$1****$2') : '未绑定'}</dd>
@@ -1803,7 +1811,7 @@ function drawWxBody(){
         <dt>当前身份</dt><dd>${WXU.role}</dd>
       </dl>
       <div class="wxform"><button class="wxbtn" onclick="closeWx();go('#/me')">我的订单 · 购买查询</button></div>
-      <div class="wxform"><button class="wxbtn ghost" onclick="wxUnbind()">解除绑定</button></div>`;
+      <div class="wxform"><button class="wxbtn ghost" onclick="wxResetDemo()">重置体验账号</button></div>`;
     return;
   }
   t.textContent = '微信登录';
@@ -1853,10 +1861,11 @@ function wxBindPhone(){
   if(!WXU){ wxDemoLogin(); return; }
   WXU.phone = phone; wxPersist(); drawWxBody(); toast('手机号已绑定（演示）');
 }
-function wxUnbind(){
+function wxResetDemo(){
   WXU = null;
   try{ localStorage.removeItem(WX_KEY); }catch(e){}
-  refreshWxNav(); drawWxBody(); toast('已解除微信绑定');
+  ensureDemoLogin();
+  refreshWxNav(); drawWxBody(); toast('已重置为体验账号（演示）');
 }
 
 /* ---------- 首页 ---------- */
@@ -4274,14 +4283,14 @@ function viewGuide(){
   const groups = [
     { t:'核心服务', en:'SERVICES · 买卖主流程', desc:'从输入课表到拿书、从旧书到积分，全部在同一个站点里完成。', links:[
       {href:'#/home', name:'首页', desc:'平台总览、在架教材与运营摘要', tag:'公开'},
-      {href:'#/match', name:'课表配书', desc:'选学院、学期与班级，一键生成教材清单', tag:'需登录'},
-      {href:'#/shop', name:'教材书城', desc:'按学院、品相浏览在架教材', tag:'需登录'},
-      {href:'#/recycle', name:'上门回收', desc:'扫码或输入 ISBN 自动填书、预约宿舍楼回收', tag:'需登录'},
-      {href:'#/points', name:'碳积分', desc:'回收与购书积分，抵扣书费', tag:'需登录'},
-      {href:'#/me', name:'我的订单', desc:'查看预订、回收预约与积分记录', tag:'需登录'}
+      {href:'#/match', name:'课表配书', desc:'选学院、学期与班级，一键生成教材清单', tag:'直接体验'},
+      {href:'#/shop', name:'教材书城', desc:'按学院、品相浏览在架教材', tag:'直接体验'},
+      {href:'#/recycle', name:'上门回收', desc:'扫码或输入 ISBN 自动填书、预约宿舍楼回收', tag:'直接体验'},
+      {href:'#/points', name:'碳积分', desc:'回收与购书积分，抵扣书费', tag:'直接体验'},
+      {href:'#/me', name:'我的订单', desc:'查看预订、回收预约与积分记录', tag:'直接体验'}
     ]},
     { t:'数据与信任', en:'DATA & TRUST · 说得清', desc:'哪些是演示数据、哪些是真实调研、依据是什么，全部摊开来讲。', links:[
-      {href:'#/data', name:'运营看板', desc:'回收、成交、周转与减碳的演示口径', tag:'需登录'},
+      {href:'#/data', name:'运营看板', desc:'回收、成交、周转与减碳的演示口径', tag:'直接体验'},
       {href:'#/evidence', name:'需求验证', desc:'问卷汇总、匿名访谈、内测候补与报告导出', tag:'公开'},
       {href:'#/trust', name:'标准与透明', desc:'三档品相标准、定价计算器、碳减排口径', tag:'公开'}
     ]},
@@ -4321,7 +4330,7 @@ function viewGuide(){
       <a class="btn btn-ghost" href="#/trust">查品相与定价标准</a>
       <a class="btn btn-ghost" href="#/faq">看常见问题</a>
     </div>
-    <p class="ev-mini" style="margin-top:14px">标注「需登录」的页面使用演示登录（微信登录弹窗内填写昵称与手机号即可），仅在本机保存，不会上传真实身份信息。其余页面无需登录即可查看。</p>
+    <p class="ev-mini" style="margin-top:14px">本站为演示版：打开即自动进入体验账号（「书循环体验员」），无需扫码、不用填写手机号，所有页面直接可用。记录仅保存在本机浏览器，不会上传真实身份信息；这是演示身份，不是真实微信授权。</p>
   </section>`;
 }
 function viewFaq(){
@@ -4340,7 +4349,7 @@ function viewFaq(){
     ]},
     { t:'🔐 信任、数据与账户', items:[
       { q:'页面里的 486 册、312 单是真实数据吗？', a:'不是。它们是用于展示运营看板结构与计算口径的<b>演示示例数据</b>。真实调研数据在 <a href="#/evidence">需求验证</a> 页，由团队自己手动录入，目前从 0 开始；我们不会用示例数据冒充真实经营数据。' },
-      { q:'微信登录是真的吗？', a:'当前是<b>演示绑定</b>：填写昵称和手机号后只保存在本机浏览器，用来展示「微信身份 + 手机号」绑定同一书单、回收预约与碳积分的流程。真实微信扫码登录需要已认证主体的小程序或网站应用、能保管 AppSecret 的后端接口和已备案回调域名，不在当前纯静态演示范围内。' },
+      { q:'为什么打开网站就直接登录了？是真微信登录吗？', a:'当前是<b>演示版自动体验账号</b>：打开网站会自动进入「书循环体验员」这个本机账号，不需要扫码、不用填手机号，也不会弹登录提示；账号只保存在本机浏览器。它用来展示同一份书单、回收预约与碳积分跟着身份走的产品流程，<b>不是真实微信授权</b>。真实微信扫码登录需要已认证主体的小程序或网站应用、能保管 AppSecret 的后端接口和已备案回调域名，不在当前纯静态演示范围内。' },
       { q:'消毒、溯源和碳减排数字可信吗？', a:'消毒流程、溯源字段和 <b>0.6 kgCO₂e/册</b> 的估算口径已在 <a href="#/trust">标准与透明</a> 公开：按单册约 0.5 kg 纸张 × 纸张碳排放因子约 1.2 kgCO₂e/kg 测算，只计纸张与印刷隐含碳，不含运输与用电。当前批次记录是演示字段；正式报告和答辩中应注明这是估算及核算边界。' },
       { q:'我的调研数据和候补联系方式会被公开吗？', a:'需求验证工作台的数据只保存在当前浏览器 localStorage，不上传服务器；候补联系方式在页面默认脱敏展示（如 138****34），含原值的 CSV 仅供团队内部联系使用。收集真实手机号/微信前需取得对方同意，公开材料中不要展示原文。' }
     ]}
@@ -4371,7 +4380,7 @@ function viewFaq(){
 function viewRoadmap(){
   const items = [
     { phase:'阶段 0<br>2026.12', title:'全流程原型与 Demo', badge:'已完成', cls:'done', sub:'把主流程在一个站点里跑通，并且每个页面可用、可演示。', list:[
-      '统一单页站点：首页、课表配书、教材书城、书籍详情、上门回收（扫码/输入 ISBN 自动填书）、碳积分、演示登录与我的订单。',
+      '统一单页站点：首页、课表配书、教材书城、书籍详情、上门回收（扫码/输入 ISBN 自动填书）、碳积分、自动体验账号与我的订单。',
       '移动端体验修复：登录后顶栏不撑宽、底部快捷栏不遮挡内容；320–1440px 多宽度回归。',
       '需求验证工作台：问卷/访谈/候补汇总、CSV 导出、验证报告导出；无数据时从 0 诚实开始。',
       '标准与透明：三档品相标准、拒收清单、定价计算器、碳减排口径与溯源字段说明；演示数据明确标注。',
@@ -4465,6 +4474,10 @@ function render(){
   const parts = raw.split('/');
   let path = parts[0] || 'home';
   const param = parts[1];
+  if(path === 'login' && WXU){
+    if(location.hash !== '#/home'){ location.replace('#/home'); return; }
+    path = 'home';
+  }
   if(!WXU && PUBLIC_PATHS.indexOf(path) === -1){
     WX_PENDING = '#/' + raw;
     path = 'login';
