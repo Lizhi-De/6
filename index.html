@@ -1690,7 +1690,14 @@ function tick(text){ return `<span style="display:inline-flex;align-items:center
 /* ---------- 微信登录（演示） ---------- */
 const WX_KEY = 'shuxunhuan_wx_v1';
 const WX_COLORS = ['#07c160','#3a7bd5','#c96a2b','#7b5cc4','#0f8f8f','#b8455b'];
-let WXU = (function(){ try{ return JSON.parse(localStorage.getItem(WX_KEY)||'null'); }catch(e){ return null; } })();
+let WXU = (function(){
+  try{
+    const u = JSON.parse(localStorage.getItem(WX_KEY)||'null');
+    // 清理此前「免登录自动体验账号」遗留的本机身份，恢复需主动登录的规则
+    if(u && u.auto === true){ localStorage.removeItem(WX_KEY); return null; }
+    return u;
+  }catch(e){ return null; }
+})();
 function wxPersist(){ try{ localStorage.setItem(WX_KEY, JSON.stringify(WXU)); }catch(e){} }
 function refreshWxNav(){
   const el = document.getElementById('navUser'); if(!el) return;
