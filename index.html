@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>书循环 · 校园教材循环与碳积分平台</title>
 <meta name="description" content="书循环：把上一届的教材，交到下一届手里。课表智能配书、消毒溯源、宿舍楼回收、碳积分激励的校园教材循环平台。">
-<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
@@ -446,32 +445,6 @@ header{
 .tabbar button.on{color:var(--green);border-color:var(--green);font-weight:500}
 .ledger{background:var(--white)}
 .led-row{display:flex;justify-content:space-between;align-items:center;padding:16px 22px;border-bottom:1px solid var(--line2);font-size:13px;gap:12px}
-/* 订单卡片 */
-.ord-list{display:flex;flex-direction:column;gap:16px}
-.ord-card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
-.ord-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 22px;border-bottom:1px solid var(--line2);flex-wrap:wrap}
-.ord-head .ol{display:flex;flex-direction:column;gap:3px;font-size:13px}
-.ord-head .ol b{font-size:13.5px;color:var(--ink)}
-.ord-head .ol span{font-size:11.5px;color:var(--ink3)}
-.ord-status{font-size:12px;font-weight:500;padding:5px 12px;border-radius:999px;display:inline-flex;align-items:center;gap:6px}
-.ord-status.ready{background:var(--amber-soft);color:#8a5a12}
-.ord-status.taken{background:var(--mint);color:var(--green)}
-.ord-body{padding:14px 22px;display:flex;flex-direction:column;gap:10px}
-.ord-item{display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:13px;color:var(--ink2)}
-.ord-item .oi-l{display:flex;flex-direction:column;gap:2px;min-width:0}
-.ord-item .oi-l b{color:var(--ink);font-weight:500;font-size:13px}
-.ord-item .oi-l span{font-size:11px;color:var(--ink3)}
-.ord-item .oi-p{font-family:'Noto Serif SC',serif;color:var(--ink);white-space:nowrap}
-.ord-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 22px;border-top:1px dashed var(--line);flex-wrap:wrap}
-.ord-foot .of-total{font-size:13px;color:var(--ink2)}
-.ord-foot .of-total b{font-family:'Noto Serif SC',serif;font-size:18px;color:var(--green)}
-.ord-empty{padding:70px 24px;text-align:center;color:var(--ink3)}
-.ord-empty .oe-ic{font-size:34px;opacity:.6;margin-bottom:12px}
-.ord-empty p{font-size:13px;margin-top:6px}
-.ord-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:26px 0}
-.ord-stat{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:22px;text-align:center}
-.ord-stat b{font-family:'Noto Serif SC',serif;font-size:28px;color:var(--green);display:block;line-height:1.2}
-.ord-stat span{font-size:12px;color:var(--ink3)}
 .led-row .l{display:flex;flex-direction:column;gap:3px}
 .led-row .l span{font-size:11px;color:var(--ink3)}
 .led-row .n{font-family:'Noto Serif SC',serif;font-size:17px;font-weight:700}
@@ -501,7 +474,7 @@ header{
 
 /* 底部 */
 footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
-.foot-in{padding:48px 0 26px;display:grid;grid-template-columns:1.5fr .9fr .95fr .95fr 1.15fr;gap:28px}
+.foot-in{padding:48px 0 26px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:34px}
 .foot-in .fbrand{font-family:'Noto Serif SC',serif;font-size:20px;color:#fff;letter-spacing:.06em;display:flex;align-items:center;gap:9px}
 .foot-in .fbrand svg{width:26px;height:26px}
 .foot-in p{font-size:12px;line-height:1.9;margin-top:12px;max-width:320px;color:rgba(255,255,255,.6)}
@@ -543,11 +516,6 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
   .grid.split{grid-template-columns:1fr}
   .foot-in{grid-template-columns:1fr 1fr;gap:26px}
 }
-/* 平板/小笔记本：顶栏放不下英文副标与积分胶囊时先收起，保证 7 个导航入口全部可见不出现隐藏滚动 */
-@media (max-width:1120px){
-  .brand .btag{display:none}
-  .navright .chip-points{display:none}
-}
 @media (max-width:620px){
   .wrap{padding:0 16px}
   .sec{padding:52px 0}
@@ -576,18 +544,7 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
   .pagehead h1{font-size:28px}
   .dinfo h1{font-size:26px}
   .menu a{padding:6px 7px;font-size:12.5px}
-  /* 手机端顶栏：品牌+用户胶囊单行放下；碳积分入口收进底部标签栏，避免撑宽布局视口 */
-  .nav{gap:8px;min-width:0}
-  .brand{flex:0 1 auto;min-width:0}
-  .brand .bname{font-size:19px;white-space:nowrap}
-  .brand .btag{display:none}
-  .navright{gap:6px;min-width:0}
   .navright .btn-primary{display:none}
-  .navright .chip-points{display:none}
-  .chip-user{padding:6px 10px;gap:6px;min-width:0;flex:0 1 auto}
-  .chip-user b{font-size:12.5px;max-width:6em}
-  .chip-user .wxav{flex:0 0 22px}
-  .wrap.lockwrap{padding:0 16px 60px;gap:14px}
   .foot-in{grid-template-columns:1fr}
   .cartbar{right:12px;left:12px;bottom:12px;justify-content:space-between}
   .carbon-in{padding:44px 0}
@@ -625,14 +582,13 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 /* ---------- 微信登录（演示） ---------- */
 .chip-user{display:inline-flex;align-items:center;gap:8px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:#fff;cursor:pointer;font-size:13px;color:var(--ink2);text-decoration:none;transition:.2s}
 .chip-user:hover{border-color:#b9e05f;color:var(--ink)}
-.chip-user b{font-weight:600;color:var(--ink);font-size:13px;display:inline-block;max-width:8em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;vertical-align:bottom}
+.chip-user b{font-weight:600;color:var(--ink);font-size:13px}
 .wxdot{width:15px;height:15px;border-radius:50%;background:#07c160;display:inline-block}
 .wxav{width:22px;height:22px;border-radius:50%;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
 .wxmask{position:fixed;inset:0;background:rgba(16,28,22,.42);backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;z-index:80;padding:20px}
 .wxmask.on{display:flex}
 .wxcard{width:min(430px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:20px;padding:26px 24px 18px;position:relative;box-shadow:0 24px 60px rgba(15,40,30,.28);border:1px solid var(--line)}
-.wxclose{position:absolute;right:8px;top:6px;width:40px;height:40px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;font-size:24px;color:var(--ink3);cursor:pointer;line-height:1;border-radius:50%}
-.wxclose:active{background:var(--line2)}
+.wxclose{position:absolute;right:14px;top:10px;border:0;background:transparent;font-size:22px;color:var(--ink3);cursor:pointer;line-height:1}
 .wxh{display:flex;align-items:center;gap:10px;margin-bottom:4px}
 .wxh .wico{width:26px;height:26px;border-radius:8px;background:#07c160;display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;font-weight:700}
 .wxt{font-family:'Noto Serif SC',serif;font-size:20px;color:var(--ink)}
@@ -640,10 +596,9 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 .qrwrap{margin:16px auto 6px;width:180px;position:relative}
 .qrwrap svg{width:180px;height:180px;display:block;border:1px solid var(--line);border-radius:12px;padding:9px;background:#fff;box-sizing:border-box}
 .qrwrap .qrb{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:24px;height:24px;border-radius:7px;background:#07c160;color:#fff;font-size:11px;display:flex;align-items:center;justify-content:center;font-weight:700}
-.wxform{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:14px}
-.wxform>*{min-width:0}
-.wxrow{display:flex;gap:8px;min-width:0}
-.wxin{flex:1 1 0%;min-width:0;width:0;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fbfdf9;color:var(--ink)}
+.wxform{display:grid;gap:10px;margin-top:14px}
+.wxrow{display:flex;gap:8px}
+.wxin{flex:1;min-width:0;padding:11px 13px;border-radius:10px;border:1px solid var(--line);font-size:14px;font-family:inherit;background:#fbfdf9;color:var(--ink)}
 .wxin:focus{outline:none;border-color:#b9e05f;background:#fff}
 .wxbtn{border:0;border-radius:10px;padding:11px 16px;background:#07c160;color:#fff;font-size:14px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap}
 .wxbtn:disabled{opacity:.55;cursor:not-allowed}
@@ -656,10 +611,9 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 .wxkv dd{color:var(--ink);font-weight:500;margin:0}
 
 /* ---------- 登录门禁 ---------- */
-.lockwrap{display:grid;gap:18px;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);padding:0 24px 80px}
-.lockwrap>*{min-width:0}
-@media (max-width:900px){ .lockwrap{grid-template-columns:minmax(0,1fr)} }
-.lockcard{padding:26px 24px;min-width:0}
+.lockwrap{display:grid;gap:18px;grid-template-columns:1.05fr .95fr;padding:0 24px 80px}
+@media (max-width:900px){ .lockwrap{grid-template-columns:1fr} }
+.lockcard{padding:26px 24px}
 .lockcard h3{font-family:'Noto Serif SC',serif;font-size:19px;color:var(--ink);margin-bottom:8px}
 .locktip{font-size:12.5px;color:var(--ink3);line-height:1.75}
 .flist{display:flex;flex-direction:column;gap:12px;margin-top:14px}
@@ -667,219 +621,6 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 .flist .fi:last-child{border-bottom:0;padding-bottom:0}
 .flist .fi b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
 .flist .fck{width:20px;height:20px;flex:none;border-radius:50%;background:var(--mint);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:1px}
-
-/* ---------- 需求验证工作台 ---------- */
-.ev-hero-links{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:12.5px}
-.ev-hero-links a,.ev-link{color:var(--green2);font-weight:600;text-decoration:none;border-bottom:1px dashed rgba(26,122,77,.45)}
-.ev-hero-links a:hover,.ev-link:hover{color:var(--green);border-bottom-style:solid}
-.ev-crosslinks{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.ev-crosslinks a{display:inline-flex;align-items:center;padding:7px 12px;border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink2);font-size:12px;text-decoration:none}
-.ev-crosslinks a:hover{border-color:var(--green2);color:var(--green)}
-.ev-banner{padding:12px 16px;border-radius:12px;font-size:12.5px;line-height:1.75;margin-bottom:16px;background:var(--amber-soft,#fdf1dc);border:1px solid #f0d6a8;color:#7a4a05}
-.ev-banner.warn{background:#fdf1dc;border-color:#f0d6a8;color:#7a4a05}
-.ev-banner.ok{background:var(--mint2,#f1f7f2);border-color:#cfe5d6;color:var(--green)}
-.ev-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-.ev-kpi{padding:18px;min-width:0}
-.ev-kpi .lab{font-size:12px;color:var(--ink3);letter-spacing:.04em;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.ev-kpi .val{font-family:'Noto Serif SC','Songti SC',serif;font-size:30px;font-weight:700;color:var(--green);line-height:1.25;margin-top:8px;overflow-wrap:anywhere}
-.ev-kpi .val small{font-size:11.5px;color:var(--ink3);font-weight:400;font-family:'Noto Sans SC','PingFang SC',sans-serif;white-space:normal}
-.ev-kpi .sub{font-size:11px;color:var(--ink3);line-height:1.65;margin-top:6px;overflow-wrap:anywhere}
-.ev-prog{height:6px;border-radius:999px;background:var(--line2);overflow:hidden;margin-top:10px}
-.ev-prog i{display:block;height:100%;background:var(--green2);border-radius:inherit}
-.ev-src{font-size:10px;color:var(--green);background:var(--mint);border-radius:999px;padding:2px 7px;white-space:nowrap}
-.ev-card{padding:22px;margin-top:18px;min-width:0}
-.ev-card h2{font-family:'Noto Serif SC','Songti SC',serif;font-size:19px;line-height:1.35;color:var(--ink);margin-bottom:8px}
-.ev-card h3{font-size:14px;color:var(--ink);margin:14px 0 6px}
-.ev-sub{font-size:12px;color:var(--ink3);line-height:1.75}
-.ev-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.ev-actions .btn{white-space:normal;text-align:center}
-.ev-details{border:1px solid var(--line);border-radius:12px;background:#fbfaf6;margin-top:12px;overflow:hidden}
-.ev-details>summary{cursor:pointer;padding:12px 14px;font-size:13px;font-weight:600;color:var(--ink);list-style:none;display:flex;justify-content:space-between;gap:8px;align-items:center}
-.ev-details>summary::-webkit-details-marker{display:none}
-.ev-details>summary::after{content:'展开 +';font-weight:400;font-size:11.5px;color:var(--ink3);white-space:nowrap}
-.ev-details[open]>summary::after{content:'收起 −'}
-.ev-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:2px 14px 16px}
-.ev-form .full{grid-column:1/-1}
-.ev-field{display:flex;flex-direction:column;gap:5px;min-width:0;font-size:12px;color:var(--ink3)}
-.ev-field input,.ev-field select,.ev-field textarea{width:100%;min-width:0;box-sizing:border-box;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:14px;font-family:inherit;color:var(--ink);line-height:1.5}
-.ev-field textarea{min-height:76px;resize:vertical}
-.ev-field input:focus,.ev-field select:focus,.ev-field textarea:focus{outline:none;border-color:var(--green2);box-shadow:0 0 0 2px rgba(26,122,77,.08)}
-.ev-check{display:flex;align-items:flex-start;gap:8px;font-size:12px;line-height:1.6;color:var(--ink2)}
-.ev-check input{width:16px;height:16px;flex:none;margin-top:1px}
-.ev-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin-top:12px;border:1px solid var(--line2);border-radius:12px}
-.ev-table{width:100%;border-collapse:collapse;font-size:12.5px;min-width:600px}
-.ev-table th{text-align:left;font-weight:600;color:var(--ink3);background:#f7f4ec;padding:10px 12px;white-space:nowrap}
-.ev-table td{padding:10px 12px;border-top:1px solid var(--line2);vertical-align:top;line-height:1.65;color:var(--ink2);word-break:break-word}
-.ev-table td.q{min-width:210px;color:var(--ink)}
-.ev-empty{padding:18px;border:1px dashed var(--line);border-radius:12px;text-align:center;color:var(--ink3);font-size:12.5px;line-height:1.8;margin-top:12px;background:#fbfaf6}
-.ev-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.ev-chips span{font-size:11.5px;padding:5px 10px;border-radius:999px;background:var(--mint2,#f1f7f2);border:1px solid #d8e8db;color:var(--green);line-height:1.5}
-.ev-method{margin-top:10px;padding-left:18px;font-size:12.5px;line-height:1.9;color:var(--ink2)}
-.ev-method li{margin-bottom:4px}
-.ev-mini{font-size:11px;color:var(--ink3);line-height:1.7}
-
-/* ---------- 信任中心 ---------- */
-.tr-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
-.tr-grade{padding:18px;min-width:0}
-.tr-grade .tr-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
-.tr-grade .tr-name{font-family:'Noto Serif SC','Songti SC',serif;font-size:19px;color:var(--ink);font-weight:700}
-.tr-grade .tr-rate{font-size:11.5px;color:var(--green);background:var(--mint);border-radius:999px;padding:3px 9px}
-.tr-book{position:relative;width:70px;height:92px;border-radius:4px 9px 9px 4px;margin:6px 0 14px;background:linear-gradient(135deg,#1a7a4d,#0f5132);box-shadow:4px 4px 0 rgba(15,81,50,.12);overflow:hidden}
-.tr-book::before{content:'';position:absolute;left:6px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.35)}
-.tr-book::after{content:'';position:absolute;left:14px;top:14px;right:14px;height:34px;border-radius:3px;background:rgba(255,255,255,.16)}
-.tr-book i{position:absolute;left:14px;height:2px;border-radius:2px;background:rgba(255,255,255,.55)}
-.tr-book .tr-fold{position:absolute;right:0;top:0;width:16px;height:16px;background:linear-gradient(225deg,var(--paper,#f8f5ee) 50%,rgba(0,0,0,.18) 51%);border-radius:0 8px 0 0}
-.tr-grade.g8 .tr-book{background:linear-gradient(135deg,#2a8a5c,#176340)}
-.tr-grade.g7 .tr-book{background:linear-gradient(135deg,#6f9253,#426b37)}
-.tr-list{margin:6px 0 0;padding-left:17px;font-size:12.5px;line-height:1.85;color:var(--ink2)}
-.tr-list li{margin-bottom:2px}
-.tr-ex{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:11.5px;color:var(--ink3);line-height:1.7}
-.tr-ex b{color:#b8452c}
-.tr-calc{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fbfaf6;margin-top:12px}
-.tr-calc-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.tr-out{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
-.tr-out-item{border:1px solid var(--line2);background:#fff;border-radius:12px;padding:12px 14px;min-width:0}
-.tr-out-item span{display:block;font-size:11.5px;color:var(--ink3);margin-bottom:3px}
-.tr-out-item b{font-family:'Noto Serif SC','Songti SC',serif;font-size:23px;color:#b8452c;line-height:1.3;overflow-wrap:anywhere}
-.tr-formula{margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--mint2,#f1f7f2);border:1px dashed #c7dfcf;font-size:12px;line-height:1.8;color:var(--green);overflow-wrap:anywhere}
-.tr-reject{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
-.tr-reject span{font-size:11.5px;padding:6px 10px;border-radius:8px;background:#fbeee9;border:1px solid #f0d2c6;color:#8f3c22;line-height:1.5}
-
-@media (max-width:900px){
-  .ev-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .tr-grid{grid-template-columns:minmax(0,1fr)}
-  .tr-grade{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:start}
-  .tr-grade .tr-book{grid-row:1/5;margin:2px 0 0}
-  .tr-grade .tr-top,.tr-grade .tr-list,.tr-grade .tr-ex{grid-column:2}
-}
-@media (max-width:620px){
-  .ev-card{padding:18px 16px}
-  .ev-form{grid-template-columns:minmax(0,1fr)}
-  .ev-kpi{padding:15px 14px}
-  .ev-kpi .val{font-size:26px}
-  .tr-calc-grid,.tr-out{grid-template-columns:minmax(0,1fr)}
-  .tr-grade{column-gap:12px;padding:16px}
-  .tr-grade .tr-book{width:58px;height:78px}
-  .ev-crosslinks a{font-size:11.5px;padding:6px 10px}
-}
-@media (max-width:360px){
-  .ev-kpi .val{font-size:23px}
-}
-
-/* ============ 统一门户导航 ============ */
-.menu{overflow:visible}
-.nav-more{position:relative;display:flex;align-items:center}
-.nav-more-btn{font:inherit;font-size:14px;color:var(--ink2);padding:7px 12px;border-radius:999px;background:none;border:0;white-space:nowrap;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:.2s}
-.nav-more-btn:hover{background:var(--mint);color:var(--green)}
-.nav-more-btn.on{background:var(--green);color:#fff}
-.nav-more-btn .chev{font-size:10px;transition:transform .2s;display:inline-block}
-.nav-more.open .chev{transform:rotate(180deg)}
-.nav-more-panel{display:none;position:absolute;top:calc(100% + 16px);left:50%;transform:translateX(-50%);width:430px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 18px 40px rgba(19,32,25,.16);padding:14px;z-index:70}
-.nav-more-panel::before{content:'';position:absolute;left:0;right:0;top:-16px;height:16px}
-.nav-more.open .nav-more-panel{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
-.nav-more-panel .nmg{grid-column:1/-1;font-size:10.5px;color:var(--ink3);letter-spacing:.14em;font-weight:600;padding:7px 10px 3px}
-.nav-more-panel .nmi{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:10px;text-decoration:none;color:var(--ink);transition:.15s}
-.nav-more-panel .nmi:hover{background:var(--mint)}
-.nav-more-panel .nmi.on{background:var(--green);color:#fff}
-.nav-more-panel .nmi b{font-size:13px;font-weight:600}
-.nav-more-panel .nmi span{font-size:11px;color:var(--ink3);line-height:1.45}
-.nav-more-panel .nmi.on span{color:rgba(255,255,255,.75)}
-.nav-burger{display:none}
-.mdrawer,.mdrawer-mask,.mbar{display:none}
-
-/* ============ 首页全站入口 ============ */
-.home-hub{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.home-tile{display:flex;flex-direction:column;gap:5px;padding:18px 18px 16px;text-decoration:none;color:var(--ink);transition:.2s}
-.home-tile:hover{border-color:var(--green2);transform:translateY(-2px)}
-.home-tile .ht-ic{font-size:22px;line-height:1.2}
-.home-tile b{font-family:'Noto Serif SC',serif;font-size:16px;margin-top:2px}
-.home-tile span{font-size:11.5px;color:var(--ink3);line-height:1.6}
-
-/* ============ 平台导览 / 常见问题 / 路线图 ============ */
-.hub-steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.hub-step{padding:22px 22px 20px;display:flex;flex-direction:column;gap:6px}
-.hub-step .no{font-size:10.5px;letter-spacing:.16em;color:var(--green2);font-weight:600}
-.hub-step h3{font-size:19px;margin:2px 0 0}
-.hub-step p{font-size:12.5px;color:var(--ink2);line-height:1.8;margin:0;flex:1}
-.hub-step a{font-size:12px;color:var(--green);font-weight:600;text-decoration:none;margin-top:4px}
-.hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
-.hub-group{padding:24px 22px}
-.hub-group h3{font-size:20px;margin:6px 0 4px}
-.hub-list{display:grid;gap:8px;margin-top:12px}
-.hub-link{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 13px;border:1px solid var(--line2);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff;transition:.15s}
-.hub-link:hover{border-color:var(--green2);background:#fbfdf9}
-.hub-link .hmain{min-width:0}
-.hub-link b{font-size:13.5px;font-weight:600;display:block}
-.hub-link .hdesc{font-size:11.5px;color:var(--ink3);line-height:1.6;margin-top:2px}
-.hub-link .tag{flex:0 0 auto;font-size:10px;color:var(--ink3);background:var(--paper2);border-radius:999px;padding:3px 8px;white-space:nowrap}
-.faq-cat{font-family:'Noto Serif SC',serif;font-size:21px;margin:28px 0 10px;display:flex;align-items:center;gap:8px}
-.faq-cat:first-of-type{margin-top:4px}
-.faq-item{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;overflow:hidden}
-.faq-item summary{cursor:pointer;list-style:none;padding:15px 18px;font-size:14px;font-weight:600;display:flex;justify-content:space-between;gap:12px;align-items:center;line-height:1.6}
-.faq-item summary::-webkit-details-marker{display:none}
-.faq-item summary::after{content:'+';font-size:18px;color:var(--green2);font-weight:400;flex:0 0 auto;line-height:1}
-.faq-item[open] summary::after{content:'−'}
-.faq-item .faq-a{padding:0 18px 16px;font-size:13px;color:var(--ink2);line-height:1.9}
-.faq-item .faq-a a{color:var(--green);text-decoration:underline}
-.faq-item .faq-a b{color:var(--ink)}
-.road-map{display:grid;gap:14px}
-.road-item{display:grid;grid-template-columns:118px minmax(0,1fr);gap:18px;padding:22px 24px;background:#fff;border:1px solid var(--line);border-radius:16px}
-.road-phase{font-family:'Noto Serif SC',serif;font-size:13px;color:var(--ink3);letter-spacing:.04em;line-height:1.7}
-.road-item h3{font-size:19px;margin:0 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.road-badge{font-size:10px;font-weight:600;padding:3px 9px;border-radius:999px;letter-spacing:.02em;font-family:'Noto Sans SC',sans-serif;white-space:nowrap}
-.road-badge.done{background:#e4f0e7;color:#1a6b45}
-.road-badge.now{background:#fdf1df;color:#8a5a12}
-.road-badge.next{background:#eef0f5;color:#4a5670}
-.road-item ul{margin:8px 0 0 18px;font-size:12.5px;line-height:1.85;color:var(--ink2)}
-.road-item li{margin-bottom:2px}
-.road-item .ev-sub{margin:0}
-
-@media (max-width:1080px){
-  .nav-more-btn{font-size:13px;padding:6px 9px}
-  .home-hub{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media (max-width:900px){
-  .hub-grid{grid-template-columns:minmax(0,1fr)}
-  .hub-steps{grid-template-columns:minmax(0,1fr)}
-  .road-item{grid-template-columns:minmax(0,1fr);gap:6px;padding:18px 16px}
-}
-@media (max-width:920px){
-  .menu{display:none !important}
-  .nav-burger{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-size:20px;line-height:1;cursor:pointer;flex:0 0 auto;padding:0}
-  .nav-burger:active{background:var(--line2)}
-  .mdrawer-mask{display:block;position:fixed;inset:0;background:rgba(12,28,20,.46);z-index:88;opacity:0;pointer-events:none;transition:opacity .25s}
-  .mdrawer-mask.open{opacity:1;pointer-events:auto}
-  .mdrawer{display:flex;flex-direction:column;position:fixed;top:0;right:0;bottom:0;width:min(330px,88vw);background:var(--paper);z-index:89;transform:translateX(105%);transition:transform .28s ease;box-shadow:-18px 0 50px rgba(11,35,23,.2);overflow:auto;padding:18px 16px 28px;visibility:hidden}
-  .mdrawer.open{transform:translateX(0);visibility:visible}
-  .md-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:4px}
-  .md-title{font-family:'Noto Serif SC',serif;font-weight:900;font-size:20px;color:var(--ink)}
-  .md-close{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:#fff;font-size:22px;line-height:1;cursor:pointer;color:var(--ink2);padding:0}
-  .md-sub{font-size:11.5px;color:var(--ink3);line-height:1.7;margin-bottom:10px}
-  .md-group{margin-top:12px}
-  .md-group>span{display:block;font-size:10.5px;letter-spacing:.14em;color:var(--ink3);font-weight:600;margin:0 6px 5px}
-  .md-group a{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;border-radius:12px;font-size:14px;color:var(--ink);text-decoration:none;border:1px solid transparent}
-  .md-group a:active{background:var(--mint);border-color:#dbe7da}
-  .md-group a.on{background:var(--green);color:#fff}
-  .md-group a small{font-size:10.5px;color:var(--ink3);font-weight:400}
-  .md-group a.on small{color:rgba(255,255,255,.7)}
-  .md-foot{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:11px;color:var(--ink3);line-height:1.7}
-  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(248,245,238,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(19,32,25,.08)}
-  .mbar a{flex:1 1 0;min-width:0;text-align:center;white-space:nowrap;font-size:11px;padding:7px 0 6px;border-radius:10px;color:var(--ink2);text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:3px;line-height:1.2}
-  .mbar a .mbi{font-size:16px;line-height:1}
-  .mbar a.on{background:var(--green);color:#fff}
-  body{padding-bottom:calc(66px + env(safe-area-inset-bottom))}
-  .cartbar{bottom:calc(76px + env(safe-area-inset-bottom))}
-  #toast{bottom:calc(86px + env(safe-area-inset-bottom))}
-}
-@media (max-width:620px){
-  .home-hub{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-  .home-tile{padding:14px 14px 13px}
-  .home-tile b{font-size:15px}
-  .hub-group{padding:20px 16px}
-  .faq-item summary{padding:13px 14px;font-size:13px}
-  .faq-item .faq-a{padding:0 14px 14px;font-size:12.5px}
-  .road-item{padding:16px 14px}
-}
 </style>
 </head>
 <body>
@@ -898,73 +639,22 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
       <span class="bname">书循环</span>
       <span class="btag">BOOK<br>CYCLE</span>
     </a>
-    <nav class="menu" id="menu" aria-label="主导航">
+    <nav class="menu" id="menu">
       <a href="#/home">首页</a>
       <a href="#/match">课表配书</a>
       <a href="#/shop">教材书城</a>
       <a href="#/recycle">上门回收</a>
       <a href="#/points">碳积分</a>
-      <div class="nav-more" id="navMore">
-        <button type="button" class="nav-more-btn" id="navMoreBtn" onclick="toggleNavMore(event)" aria-expanded="false" aria-controls="navMorePanel">更多 <span class="chev">▾</span></button>
-        <div class="nav-more-panel" id="navMorePanel">
-          <div class="nmg">数据与信任</div>
-          <a class="nmi" href="#/data"><b>运营看板</b><span>演示数据与单位经济</span></a>
-          <a class="nmi" href="#/evidence"><b>需求验证</b><span>问卷 · 访谈 · 候补</span></a>
-          <a class="nmi" href="#/trust"><b>标准与透明</b><span>品相 · 定价 · 碳口径</span></a>
-          <div class="nmg">了解平台</div>
-          <a class="nmi" href="#/guide"><b>平台导览</b><span>全站地图与服务入口</span></a>
-          <a class="nmi" href="#/faq"><b>常见问题</b><span>买卖与信任答疑</span></a>
-          <a class="nmi" href="#/roadmap"><b>发展路线</b><span>已完成 · 进行中 · 下一步</span></a>
-          <a class="nmi" href="#/about"><b>关于我们</b><span>模式 · 团队 · 合规</span></a>
-        </div>
-      </div>
+      <a href="#/data">运营看板</a>
+      <a href="#/about">关于我们</a>
     </nav>
     <div class="navright">
-      <button type="button" class="nav-burger" id="navBurger" onclick="openDrawer()" aria-label="打开全部页面菜单" aria-controls="mDrawer" aria-expanded="false">☰</button>
       <a class="chip-user" id="navUser" href="javascript:void(0)" onclick="openWxModal()"><span class="wxdot"></span><b>微信登录</b></a>
       <a class="chip-points" href="#/points"><span>碳积分</span><b id="navPoints">1,280</b></a>
       <a class="btn btn-primary btn-sm" href="#/match">配我的书单</a>
     </div>
   </div>
 </header>
-
-<!-- ============ 移动端全部页面抽屉 ============ -->
-<div class="mdrawer-mask" id="mDrawerMask" onclick="closeDrawer()"></div>
-<aside class="mdrawer" id="mDrawer" aria-label="全部页面菜单">
-  <div class="md-head"><span class="md-title">全部页面</span><button type="button" class="md-close" onclick="closeDrawer()" aria-label="关闭菜单">×</button></div>
-  <div class="md-sub">书循环 · 一个站点：买书、卖书、验证与标准都在这里。</div>
-  <div class="md-group"><span>核心服务</span>
-    <a href="#/home" onclick="closeDrawer()">首页 <small>平台总览</small></a>
-    <a href="#/match" onclick="closeDrawer()">课表配书 <small>一键配齐</small></a>
-    <a href="#/shop" onclick="closeDrawer()">教材书城 <small>挑选教材</small></a>
-    <a href="#/recycle" onclick="closeDrawer()">上门回收 <small>扫码估价</small></a>
-    <a href="#/points" onclick="closeDrawer()">碳积分 <small>绿色激励</small></a>
-  </div>
-  <div class="md-group"><span>数据与信任</span>
-    <a href="#/data" onclick="closeDrawer()">运营看板 <small>演示数据</small></a>
-    <a href="#/evidence" onclick="closeDrawer()">需求验证 <small>问卷 / 访谈 / 候补</small></a>
-    <a href="#/trust" onclick="closeDrawer()">标准与透明 <small>品相 / 定价 / 碳口径</small></a>
-  </div>
-  <div class="md-group"><span>了解平台</span>
-    <a href="#/guide" onclick="closeDrawer()">平台导览 <small>全站地图</small></a>
-    <a href="#/faq" onclick="closeDrawer()">常见问题 <small>买卖答疑</small></a>
-    <a href="#/roadmap" onclick="closeDrawer()">发展路线 <small>里程碑</small></a>
-    <a href="#/about" onclick="closeDrawer()">关于我们 <small>模式与团队</small></a>
-  </div>
-  <div class="md-group"><span>我的</span>
-    <a href="#/me" onclick="closeDrawer()">我的订单 <small>预订 / 回收记录</small></a>
-  </div>
-  <div class="md-foot">演示环境（Demo）：页面内书名、价格、订单与运营数据均为示例；真实调研进度见「需求验证」。</div>
-</aside>
-
-<!-- ============ 移动端底部快捷栏 ============ -->
-<nav class="mbar" id="mBar" aria-label="底部快捷导航">
-  <a href="#/home"><span class="mbi" aria-hidden="true">🏠</span>首页</a>
-  <a href="#/match"><span class="mbi" aria-hidden="true">📚</span>配书</a>
-  <a href="#/shop"><span class="mbi" aria-hidden="true">🛒</span>书城</a>
-  <a href="#/recycle"><span class="mbi" aria-hidden="true">♻️</span>回收</a>
-  <a href="#/me"><span class="mbi" aria-hidden="true">👤</span>我的</a>
-</nav>
 
 <main id="view"></main>
 
@@ -1008,17 +698,11 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
       <a href="#/points">碳积分兑换</a>
     </div>
     <div class="fcol">
-      <h4>数据与信任</h4>
-      <a href="#/data">运营看板</a>
-      <a href="#/evidence">需求验证</a>
-      <a href="#/trust">标准与透明</a>
-    </div>
-    <div class="fcol">
-      <h4>帮助与了解</h4>
-      <a href="#/guide">平台导览</a>
-      <a href="#/faq">常见问题</a>
-      <a href="#/roadmap">发展路线</a>
-      <a href="#/about">关于我们</a>
+      <h4>关于平台</h4>
+      <a href="#/about">运营模式</a>
+      <a href="#/about">消毒与溯源</a>
+      <a href="#/data">运营数据</a>
+      <a href="#/about">正版说明</a>
     </div>
     <div class="fcol">
       <h4>联系我们</h4>
@@ -1696,7 +1380,7 @@ const CURRICULUM = {
 /* ---------- 状态 ---------- */
 const KEY = 'shuxunhuan_demo_v1';
 const DEFAULT_STATE = {
-  cart:[], points:1280, ptTab:'ledger', orders:[], meTab:'purchased',
+  cart:[], points:1280, ptTab:'ledger', orders:[],
   filter:{col:'全部',cond:'全部',sort:'recommend',q:''},
   ledger:[
     {t:'邀请同班同学注册',d:'2026-12-18',n:60},
@@ -1760,11 +1444,9 @@ function refreshWxNav(){
   if(WXU){
     el.className = 'chip-user';
     el.innerHTML = `<span class="wxav" style="background:${WXU.color}">${WXU.nick.slice(-1)}</span><b>${WXU.nick}</b>`;
-    el.href = '#/me'; el.onclick = ()=>{};
   }else{
     el.className = 'chip-user';
     el.innerHTML = '<span class="wxdot"></span><b>微信登录</b>';
-    el.href = 'javascript:void(0)'; el.onclick = ()=>openWxModal();
   }
 }
 function openWxModal(){ const m = document.getElementById('wxMask'); if(!m) return; m.classList.add('on'); drawWxBody(); }
@@ -1801,7 +1483,6 @@ function drawWxBody(){
         <dt>绑定时间</dt><dd>${WXU.at}</dd>
         <dt>当前身份</dt><dd>${WXU.role}</dd>
       </dl>
-      <div class="wxform"><button class="wxbtn" onclick="closeWx();go('#/me')">我的订单 · 购买查询</button></div>
       <div class="wxform"><button class="wxbtn ghost" onclick="wxUnbind()">解除绑定</button></div>`;
     return;
   }
@@ -1879,7 +1560,6 @@ function viewHome(){
           <div class="hstat"><b>291.6</b><span>累计减碳（kgCO₂e）</span></div>
         </div>
         <div class="hero-note">演示环境：以上为示例统计口径，正式运营后由后台订单与库存数据自动生成。</div>
-        <div class="ev-hero-links"><a href="#/evidence">需求验证进展 →</a><a href="#/trust">品相分级与定价标准 →</a><a href="#/guide">平台导览 · 全部页面 →</a></div>
       </div>
       <div class="hero-visual">
         <div class="bookstack">
@@ -1898,25 +1578,6 @@ function viewHome(){
   <div class="ticker"><div class="wrap ticker-in">
     ${tick('正版教材，不收复印本与盗版')}${tick('紫外 + 臭氧消毒 30 分钟')}${tick('批次号可追溯')}${tick('开学季宿舍楼下自提')}${tick('碳积分可抵书费')}${tick('同校当面验书，品相不符可退')}
   </div></div>
-
-  <section class="sec" style="padding:48px 0 20px">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <span class="eyebrow">One site · 全站入口</span>
-          <h2>所有服务、数据和说明，都在同一个站点</h2>
-          <p>不用再在几个页面之间来回找：买卖主流程在顶栏，「更多」里是数据、验证与标准；手机上点右上角 ☰ 看全部页面。</p>
-        </div>
-        <a class="btn btn-ghost btn-sm" href="#/guide">查看平台导览 →</a>
-      </div>
-      <div class="home-hub">
-        <a class="card home-tile" href="#/match"><span class="ht-ic" aria-hidden="true">📚</span><b>我要买书</b><span>课表配书 · 教材书城</span></a>
-        <a class="card home-tile" href="#/recycle"><span class="ht-ic" aria-hidden="true">♻️</span><b>我要卖书</b><span>扫码估价 · 上门回收</span></a>
-        <a class="card home-tile" href="#/evidence"><span class="ht-ic" aria-hidden="true">📝</span><b>看真实验证</b><span>需求验证 · 标准透明</span></a>
-        <a class="card home-tile" href="#/guide"><span class="ht-ic" aria-hidden="true">🧭</span><b>全站导览</b><span>全部页面 · 一键直达</span></a>
-      </div>
-    </div>
-  </section>
 
   <section class="sec">
     <div class="wrap">
@@ -2528,7 +2189,7 @@ function viewBook(id){
         <div class="trace" style="margin-top:18px">
           <div class="th">
             <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 1l6 2.5v5c0 3.2-2.6 5.6-6 6.5-3.4-.9-6-3.3-6-6.5v-5L8 1z" stroke="#0f5132" stroke-width="1.3"/><path d="M5.6 8.2l1.7 1.7 3.1-3.4" stroke="#1a7a4d" stroke-width="1.5"/></svg>
-            消毒与溯源 <span class="ev-src" style="margin-left:4px">演示记录</span>
+            消毒与溯源
           </div>
           <div class="trace-grid">
             <div><span>消毒批次</span>${batch}</div>
@@ -2538,7 +2199,7 @@ function viewBook(id){
             <div><span>来源</span>校内回收 · 匿名捐赠</div>
             <div><span>复检</span>第 2 次翻检无涂写</div>
           </div>
-          <div style="margin-top:12px;font-size:11px;color:var(--ink3)">演示环境中的批次号、日期与验收人为示例字段，用于展示记录结构；正式运营后每册贴唯一溯源码，扫码可见实际记录与品相照片，出现品相不符可当场退。<a class="ev-link" href="#/trust" style="font-size:11px">查看溯源口径 →</a></div>
+          <div style="margin-top:12px;font-size:11px;color:var(--ink3)">每册贴唯一溯源码，扫码可见上述记录与品相照片；出现品相不符可当场退。</div>
         </div>
         <div class="card" style="padding:18px 22px;margin-top:16px">
           <div class="serif" style="font-size:15px;margin-bottom:10px">这本书的流通记录</div>
@@ -2873,7 +2534,7 @@ function viewRecycle(){
             <div class="pillrow" id="rCount">
               ${[3,5,8,12,20].map((n,i)=>`<button class="pill ${i===1?'on':''}" data-n="${n}" onclick="pickCount(this)">${n} 册</button>`).join('')}
             </div></div>
-          <div class="field full"><label>整体品相 <a class="ev-link" href="#/trust" style="font-size:11px;margin-left:6px">查看分级标准 →</a></label>
+          <div class="field full"><label>整体品相</label>
             <div class="pillrow" id="rCond">
               ${Object.keys(COND_RATE).map((c,i)=>`<button class="pill ${c==='八成新'?'on':''}" data-c="${c}" onclick="pickCond(this)">${c}</button>`).join('')}
             </div></div>
@@ -2897,7 +2558,7 @@ function viewRecycle(){
           <button class="btn btn-primary" onclick="submitRecycle()">提交预约，生成回收单</button>
           <button class="btn btn-ghost" onclick="go('#/shop')">我想买书</button>
         </div>
-        <div style="font-size:11px;color:var(--ink3);margin-top:14px;line-height:1.8">※ 估价按“原价 × 品相系数”计算：扫码识别后按各册参考定价精算，未扫码的册数按均价 ￥45 估算，最终以现场验书结果为准；缺页、泡水、盗版不予回收。单次满 8 册可约上门。<a class="ev-link" href="#/trust" style="font-size:11px">完整《品相分级与定价标准》 →</a><br>※ 上传照片后，回收员会在上门前完成版本与品相预审，现场按预审结论结算，减少当面议价；照片随本次预约归档，不对外公开。</div>
+        <div style="font-size:11px;color:var(--ink3);margin-top:14px;line-height:1.8">※ 估价按“原价 × 品相系数”计算：扫码识别后按各册参考定价精算，未扫码的册数按均价 ￥45 估算，最终以现场验书结果为准；缺页、泡水、盗版不予回收。单次满 8 册可约上门。<br>※ 上传照片后，回收员会在上门前完成版本与品相预审，现场按预审结论结算，减少当面议价；照片随本次预约归档，不对外公开。</div>
       </div>
       <div id="recycleResult"><div class="card result-card empty">
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none"><rect x="3" y="4" width="8" height="16" rx="1.5" stroke="#71857a" stroke-width="1.5"/><rect x="13" y="4" width="8" height="16" rx="1.5" stroke="#71857a" stroke-width="1.5"/><path d="M13 18c-2 .4-3 1.6-3 3" stroke="#71857a" stroke-width="1.5"/></svg>
@@ -3144,7 +2805,6 @@ function viewData(){
     </div>
   </section>
   <section class="wrap" style="padding:32px 24px 80px">
-    <div class="ev-crosslinks"><a href="#/evidence">需求验证看板：看真实问卷与访谈 →</a><a href="#/trust">品相分级 / 定价公式 / 碳口径 →</a></div>
     <div class="dash">
       <div class="kpi card"><div class="lab">累计回收</div><div class="val">486<small>册</small></div><div class="sub">4 个回收批次 · 拒收 12 册</div></div>
       <div class="kpi card"><div class="lab">成交订单</div><div class="val">312<small>单</small></div><div class="sub">客单价 ￥46 · 复购 18%</div></div>
@@ -3171,7 +2831,7 @@ function viewData(){
 
     <div class="grid split" style="margin-top:20px">
       <div class="card" style="overflow:hidden">
-        <div style="padding:18px 22px;border-bottom:1px solid var(--line2);font-family:'Noto Serif SC',serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">回收定价与售价规则 <a class="ev-link" href="#/trust" style="font-family:'Noto Sans SC','PingFang SC',sans-serif;font-size:11.5px;font-weight:600">品相标准与公式 →</a></div>
+        <div style="padding:18px 22px;border-bottom:1px solid var(--line2);font-family:'Noto Serif SC',serif;font-size:17px">回收定价与售价规则</div>
         <table class="tbl">
           <thead><tr><th>品相</th><th>回收价 / 原价</th><th>售价 / 原价</th><th>单册毛利*</th></tr></thead>
           <tbody>
@@ -3256,12 +2916,12 @@ function viewAbout(){
     </div>
 
     <div style="padding:6px 0 20px">
-      <div class="sec-head"><div><span class="eyebrow">Team</span><h2 style="font-size:26px">运营团队</h2><p>3–5 名本校学生，按收书、上架、客服、技术分工轮班。（演示占位，请替换为真实成员信息）</p></div></div>
+      <div class="sec-head"><div><span class="eyebrow">Team</span><h2 style="font-size:26px">运营团队</h2><p>项目组 4 人，队长统筹对接学院，其余成员按收书、上架、客服、技术轮班。</p></div></div>
       <div class="team-grid">
-        <div class="member card"><div class="av">队</div><b>队长（待填）</b><span>统筹 · 对接学院</span></div>
-        <div class="member card"><div class="av">收</div><b>回收负责人（待填）</b><span>宿舍楼设点 · 验书定价</span></div>
-        <div class="member card"><div class="av">运</div><b>运营负责人（待填）</b><span>书单维护 · 自提点</span></div>
-        <div class="member card"><div class="av">技</div><b>技术负责人（待填）</b><span>小程序 / 数据看板</span></div>
+        <div class="member card"><div class="av">马</div><b>马振国</b><span>队长 · 统筹 · 对接学院</span></div>
+        <div class="member card"><div class="av">李</div><b>李志</b><span>队员 · 收书 / 上架 / 客服轮班</span></div>
+        <div class="member card"><div class="av">何</div><b>何旭辉</b><span>队员 · 收书 / 上架 / 客服轮班</span></div>
+        <div class="member card"><div class="av">张</div><b>张建</b><span>队员 · 收书 / 上架 / 客服轮班</span></div>
       </div>
     </div>
 
@@ -3315,94 +2975,15 @@ function checkout(){
   if(!WXU){ toast('请先微信登录（演示）'); go('#/login'); return; }
   if(!S.cart.length){ toast('书架还是空的，先去配一份书单'); return; }
   const total = S.cart.reduce((a,id)=>a+(findBook(id)||{}).used,0);
-  const items = S.cart.map(id=>{ const b=findBook(id); return b?{id:b.id,t:b.t,e:b.e,used:b.used,cond:b.cond}:null; }).filter(Boolean);
-  const n = items.length;
+  const n = S.cart.length;
   const pts = n * 10;
   const no = 'DD-' + today().replace(/-/g,'').slice(2) + '-' + String(Math.floor(Math.random()*9000)+1000);
   S.points += pts;
   S.ledger.unshift({t:`预订教材 ${n} 册`, d:today(), n:pts});
-  S.orders.unshift({no, n, amount:total, date:today(), type:'购书', status:'ready', items, point:6});
+  S.orders.unshift({no, n, amount:total, date:today(), type:'购书'});
   S.cart = [];
   save(); render();
   toast(`预订成功：${n} 册 · 合计 ${C}${total} · +${pts} 积分，开学季到自提点取书`);
-}
-
-/* ---------- 我的 · 订单查询 ---------- */
-function myOrders(){
-  if(!S.orders) S.orders = [];
-  return S.orders.filter(o=>o.type==='购书');
-}
-function confirmPickup(no){
-  const o = S.orders.find(x=>x.no===no);
-  if(!o || o.status!=='ready') return;
-  o.status = 'taken';
-  o.takenAt = today();
-  save(); render();
-  toast('已确认取书，感谢使用书循环');
-}
-function viewMe(){
-  const orders = myOrders();
-  const ready = orders.filter(o=>o.status==='ready');
-  const taken = orders.filter(o=>o.status==='taken');
-  const tab = S.meTab || 'purchased';
-  const stat = [
-    {b:orders.length, s:'全部已购'},
-    {b:ready.length, s:'待取书'},
-    {b:taken.length, s:'已取书'}
-  ];
-  const card = (o)=>{
-    const st = o.status==='taken'
-      ? `<span class="ord-status taken">✓ 已取书</span>`
-      : `<span class="ord-status ready">待取书</span>`;
-    const rows = (o.items||[]).map(it=>`
-      <div class="ord-item">
-        <div class="oi-l"><b>${it.t}</b><span>${it.e||''}${it.cond?' · '+it.cond:''}</span></div>
-        <div class="oi-p">${C}${it.used}</div>
-      </div>`).join('');
-    return `
-    <div class="ord-card">
-      <div class="ord-head">
-        <div class="ol"><b>订单号 ${o.no}</b><span>下单时间：${o.date}${o.takenAt?' · 取书时间：'+o.takenAt:''}</span></div>
-        ${st}
-      </div>
-      <div class="ord-body">${rows || `<div class="ord-item"><span>教材明细（演示）</span></div>`}</div>
-      <div class="ord-foot">
-        <div class="of-total">共 ${o.n} 册 · 合计 <b>${C}${o.amount}</b></div>
-        ${o.status==='ready'
-          ? `<button class="btn btn-primary btn-sm" onclick="confirmPickup('${o.no}')">我已到自提点 · 确认取书</button>`
-          : `<button class="btn btn-ghost btn-sm" onclick="go('#/shop')">再买一单</button>`}
-      </div>
-    </div>`;
-  };
-  let list;
-  if(tab==='ready'){
-    list = ready.length ? `<div class="ord-list">${ready.map(card).join('')}</div>` : emptyOrder('暂无待取书的订单');
-  }else if(tab==='taken'){
-    list = taken.length ? `<div class="ord-list">${taken.map(card).join('')}</div>` : emptyOrder('暂无已取书的订单');
-  }else{
-    list = orders.length ? `<div class="ord-list">${orders.map(card).join('')}</div>` : emptyOrder('还没有购买记录，去书城挑一本吧');
-  }
-  return `
-  <section class="pagehead">
-    <div class="wrap">
-      <div class="crumb"><a href="#/home">首页</a> / 我的订单</div>
-      <span class="eyebrow">My orders</span>
-      <h1>我的订单</h1>
-      <p>查询已购买的教材，按「待取书 / 已取书」查看进度；到自提点当面验书后可确认取书。</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding:0 24px 80px">
-    <div class="ord-grid">${stat.map(x=>`<div class="ord-stat"><b>${x.b}</b><span>${x.s}</span></div>`).join('')}</div>
-    <div class="tabbar">
-      <button class="${tab==='purchased'?'on':''}" onclick="S.meTab='purchased';save();render()">全部已购</button>
-      <button class="${tab==='ready'?'on':''}" onclick="S.meTab='ready';save();render()">待取书</button>
-      <button class="${tab==='taken'?'on':''}" onclick="S.meTab='taken';save();render()">已取书</button>
-    </div>
-    ${list}
-  </section>`;
-}
-function emptyOrder(text){
-  return `<div class="ord-empty"><div class="oe-ic">📚</div><p>${text}</p><a class="btn btn-ghost btn-sm" style="margin-top:14px" href="#/shop">去教材书城</a></div>`;
 }
 
 let toastTimer;
@@ -3420,7 +3001,7 @@ function toast(msg){
 let WX_PENDING = null;
 function lockedTarget(){
   const t = WX_PENDING || '#/home';
-  const map = {'#/match':'课表配书','#/shop':'教材书城','#/points':'碳积分','#/data':'运营看板','#/about':'关于我们','#/recycle':'上门回收','#/me':'我的订单'};
+  const map = {'#/match':'课表配书','#/shop':'教材书城','#/points':'碳积分','#/data':'运营看板','#/about':'关于我们','#/recycle':'上门回收'};
   const k = t.split('/').slice(0,2).join('/');
   return map[k] || (k.indexOf('#/book') === 0 ? '教材详情' : '刚才那一页');
 }
@@ -3464,765 +3045,14 @@ function viewLogin(){
     </div>
   </div>`;
 }
-/* ============================================================
-   需求验证工作台（Top1）
-   ============================================================ */
-const EV_KEY = 'sxh_evidence_v1';
-function evToday(){
-  const d = new Date(), p = n => String(n).padStart(2,'0');
-  return d.getFullYear() + '-' + p(d.getMonth()+1) + '-' + p(d.getDate());
-}
-function evEsc(s){
-  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-}
-function evMd(s){
-  return String(s == null ? '' : s).replace(/\|/g,'\\|').replace(/\r?\n/g,' ').trim();
-}
-function evCsv(s){
-  s = String(s == null ? '' : s);
-  return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g,'""') + '"' : s;
-}
-function evDefault(){
-  return {demo:false, survey:{count:0, willing:0, date:'', source:'', note:''}, waitExtra:0, interviews:[], waitlist:[], meta:{updatedAt:''}};
-}
-function evLoad(){
-  try{
-    const raw = localStorage.getItem(EV_KEY);
-    if(!raw) return evDefault();
-    const d = JSON.parse(raw) || {};
-    const b = evDefault();
-    return {
-      demo: !!d.demo,
-      survey: Object.assign(b.survey, d.survey || {}),
-      waitExtra: Math.max(0, Number(d.waitExtra) || 0),
-      interviews: Array.isArray(d.interviews) ? d.interviews : [],
-      waitlist: Array.isArray(d.waitlist) ? d.waitlist : [],
-      meta: Object.assign(b.meta, d.meta || {})
-    };
-  }catch(e){ return evDefault(); }
-}
-function evPersist(d){
-  d.meta = d.meta || {};
-  d.meta.updatedAt = evToday();
-  try{ localStorage.setItem(EV_KEY, JSON.stringify(d)); }catch(e){ toast('本机存储不可用，数据未能保存'); }
-  return d;
-}
-function evUid(p){ return p + Date.now().toString(36) + Math.floor(Math.random()*46656).toString(36); }
-function evMaskName(s){
-  s = String(s || '');
-  if(!s) return '—';
-  return s.length <= 1 ? s + '**' : s.slice(0,1) + '**';
-}
-function evMaskContact(s){
-  s = String(s || '');
-  if(!s) return '—';
-  return s.length <= 4 ? s.slice(0,1) + '***' : s.slice(0,3) + '****' + s.slice(-2);
-}
-function evOpen(id){
-  const el = document.getElementById(id);
-  if(el){
-    el.open = true;
-    try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ el.scrollIntoView(); }
-  }
-}
-function evDownload(name, text){
-  try{
-    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = name;
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-  }catch(e){ toast('下载失败，请换用电脑浏览器重试'); }
-}
-function evLoadDemo(){
-  if(!confirm('将载入“演示示例数据”用于查看版式；会覆盖当前数据，且页面会一直显示演示标记。确定载入？')) return;
-  const d = {
-    demo:true,
-    survey:{count:120, willing:78, date:'2026-12（示例）', source:'示例：线下扫码 + 班级群', note:'演示示例 · 覆盖 3 个学院；非真实采集，请勿引用'},
-    waitExtra:8,
-    interviews:[
-      {id:'demo1', code:'A01', college:'电子电气工程学院', grade:'大二', wtp:'愿意购买', quote:'如果同一门课能按课表直接配齐，我愿意买八成新的；单独一本本找太麻烦。', date:'2026-12-20'},
-      {id:'demo2', code:'A02', college:'石油化学工程学院', grade:'大一', wtp:'可能购买', quote:'新书太贵，但我会担心二手书里有缺页或者上一个人的笔记看不清。', date:'2026-12-21'},
-      {id:'demo3', code:'A03', college:'机械工程学院', grade:'大三', wtp:'愿意回收', quote:'旧书最后都当废纸卖了，如果有人上门收、价格透明，我愿意交出去。', date:'2026-12-21'},
-      {id:'demo4', code:'A04', college:'信息工程学院', grade:'大二', wtp:'愿意购买', quote:'消毒和来源可查会加分，尤其是公共课教材，我愿意为放心多付两三块钱。', date:'2026-12-22'}
-    ],
-    waitlist:[
-      {id:'demow1', name:'示例用户A', college:'电子电气工程学院', grade:'大二', contact:'demo-wechat-A', date:'2026-12-22'},
-      {id:'demow2', name:'示例用户B', college:'石油化学工程学院', grade:'大一', contact:'demo-wechat-B', date:'2026-12-23'},
-      {id:'demow3', name:'示例用户C', college:'机械工程学院', grade:'大三', contact:'demo-phone-C', date:'2026-12-23'}
-    ],
-    meta:{updatedAt:evToday()}
-  };
-  evPersist(d); render(); toast('已载入演示示例数据（非真实采集）');
-}
-function evClearAll(){
-  if(!confirm('确定清空全部调研汇总、访谈记录与候补登记？清空后不可恢复。')) return;
-  try{ localStorage.removeItem(EV_KEY); }catch(e){}
-  render(); toast('已清空，可重新录入真实数据');
-}
-function evSaveSurvey(e){
-  if(e) e.preventDefault();
-  const d = evLoad();
-  if(d.demo){ alert('当前是演示示例数据，请先点击“清空全部数据”，再录入真实调研。'); return; }
-  const count = Math.max(0, parseInt((document.getElementById('evSurveyCount')||{}).value, 10) || 0);
-  const willing = Math.max(0, parseInt((document.getElementById('evSurveyWilling')||{}).value, 10) || 0);
-  const waitExtra = Math.max(0, parseInt((document.getElementById('evWaitExtra')||{}).value, 10) || 0);
-  if(willing > count){ toast('愿意尝试人数不能大于有效问卷份数'); return; }
-  d.survey = {
-    count, willing,
-    date: ((document.getElementById('evSurveyDate')||{}).value || '').trim(),
-    source: ((document.getElementById('evSurveySource')||{}).value || '').trim(),
-    note: ((document.getElementById('evSurveyNote')||{}).value || '').trim()
-  };
-  d.waitExtra = waitExtra;
-  evPersist(d); render(); toast('调研汇总已保存（仅保存在本机）');
-}
-function evAddInterview(e){
-  if(e) e.preventDefault();
-  const d = evLoad();
-  if(d.demo){ alert('当前是演示示例数据，请先点击“清空全部数据”，再录入真实访谈。'); return; }
-  const code = ((document.getElementById('evICode')||{}).value || '').trim() || ('A' + String(d.interviews.length + 1).padStart(2,'0'));
-  const college = ((document.getElementById('evICollege')||{}).value || '').trim();
-  const grade = ((document.getElementById('evIGrade')||{}).value || '').trim();
-  const wtp = ((document.getElementById('evIWtp')||{}).value || '未填写');
-  const quote = ((document.getElementById('evIQuote')||{}).value || '').trim();
-  const date = ((document.getElementById('evIDate')||{}).value || '').trim() || evToday();
-  if(!quote){ toast('请填写访谈原话或要点'); return; }
-  d.interviews.unshift({id:evUid('i'), code, college, grade, wtp, quote, date});
-  evPersist(d); render(); toast('已添加 1 条访谈记录');
-}
-function evDelInterview(id){
-  if(!confirm('删除这条访谈记录？')) return;
-  const d = evLoad(); d.interviews = d.interviews.filter(x => x.id !== id);
-  evPersist(d); render(); toast('已删除');
-}
-function evAddWait(e){
-  if(e) e.preventDefault();
-  const d = evLoad();
-  if(d.demo){ alert('当前是演示示例数据，请先点击“清空全部数据”，再登记真实候补。'); return; }
-  const name = ((document.getElementById('evWName')||{}).value || '').trim();
-  const college = ((document.getElementById('evWCollege')||{}).value || '').trim();
-  const grade = ((document.getElementById('evWGrade')||{}).value || '').trim();
-  const contact = ((document.getElementById('evWContact')||{}).value || '').trim();
-  const consent = (document.getElementById('evWConsent')||{}).checked;
-  if(!name || !contact){ toast('请填写称呼与联系方式'); return; }
-  if(!consent){ toast('请先勾选同意：信息仅用于内测联系'); return; }
-  d.waitlist.unshift({id:evUid('w'), name, college, grade, contact, date:evToday()});
-  evPersist(d); render(); toast('已登记候补（保存在本机）');
-}
-function evDelWait(id){
-  if(!confirm('删除这条候补登记？')) return;
-  const d = evLoad(); d.waitlist = d.waitlist.filter(x => x.id !== id);
-  evPersist(d); render(); toast('已删除');
-}
-function evSurveyDoc(){
-  return `# 书循环 · 校园教材循环调研问卷
-
-> 说明：约 2–3 分钟，匿名填写，仅用于三创赛项目需求验证与产品改进。可直接复制进问卷星/腾讯问卷。
-
-## 基本信息
-1. 你的院系：__________　年级：__________
-2. 你本学期购买了多少本教材？
-   A. 0–1 本　B. 2–3 本　C. 4–5 本　D. 6 本及以上
-3. 你本学期在教材上的花费大约是？
-   A. 100 元以下　B. 100–300 元　C. 300–500 元　D. 500 元以上
-
-## 二手教材使用情况
-4. 你是否买过二手教材？
-   A. 经常买　B. 偶尔买　C. 没买过，但愿意尝试　D. 不打算买
-5. 你不买/不敢买二手教材的最大顾虑是什么？（可多选）
-   □ 品相看不出来　□ 怕缺页/盗版　□ 没有可靠的来源　□ 不知道哪本适合我的课表
-   □ 卫生问题　□ 价格没有便宜多少　□ 其他：__________
-
-## 产品概念与意愿
-6. 如果“书循环”能根据你的课表一键配齐整套教材，八成新约原价的 4 折（原价 45 元的书约 17–20 元），你会购买吗？
-   A. 会买　B. 可能会买　C. 不确定　D. 不会
-7. 如果你有旧教材，平台按原价约 2 折回收（如原价 45 元约 9–12 元），在宿舍楼下设回收点并现场验书，你愿意把书交给平台回收吗？
-   A. 愿意　B. 可能愿意　C. 不确定　D. 不愿意
-8. 如果回收流程加入“每册消毒 + 来源可查 + 碳积分”，你会更愿意把旧书交给平台吗？
-   A. 明显更愿意　B. 会有一点点帮助　C. 没影响　D. 不需要
-9. 你能接受在哪个地点取书/交书？（可多选）
-   □ 宿舍楼下回收台　□ 教学楼固定点　□ 同校约见面　□ 只想用快递
-10. （选填）你希望优先在哪个学院/课程上线？若愿意参加内测，可留下微信号或手机号：__________（仅用于内测联系）
-
-## 结束
-感谢填写！我们会把匿名汇总结果与改进进展发布在“需求验证”页面。
-
----
-数据口径提示：问卷份数=有效提交数（剔除重复与明显异常）；愿意尝试人数=第 6 题选 A/B 或第 7 题选 A/B 的去重人数；建议目标≥100 份，并如实注明样本来源与局限。
-`;
-}
-function evGuideDoc(){
-  return `# 书循环 · 用户访谈提纲（15–20 分钟）
-
-> 访谈对象：本校在读学生（建议覆盖≥3 个学院、不同年级；买过和没买过二手书各半）。
-> 记录原则：只记匿名代号（A01、A02…），不记录真实姓名；先征得受访者同意再记录/录音。
-
-## 1. 开场（约 2 分钟）
-- 介绍自己与项目：“我们在做校园教材循环项目，想听听你的真实经历，没有标准答案。”
-- 说明匿名与退出机制：随时可跳过问题或停止；结果只用于匿名汇总分析。
-
-## 2. 购书经历（约 4 分钟）
-1. 这学期你买了哪些教材？是在哪里买的（新书/二手/电子版/借）？
-2. 最近一次买教材，最花时间或最麻烦的是哪一步？
-3. 你有没有买过二手教材？当时的品相、价格、来源如何？满意/不满意在哪里？
-
-## 3. 回收经历（约 4 分钟）
-4. 学期结束后，旧教材你一般怎么处理？为什么？
-5. 如果把旧教材交给平台回收，你最担心什么？什么价格/方式会让你愿意？
-6. 你有没有因为“不知道谁来收、怕被压价”而放弃卖旧书？请回忆一次。
-
-## 4. 概念测试（约 5 分钟）
-7. （展示课表配书+回收流程）如果按课表一键配齐、每本消毒并贴溯源码、宿舍楼下回收，你觉得哪一点最有价值？最不放心哪一点？
-8. 原价 45 元的八成新教材，卖 17–20 元；原价 45 元的旧书回收约 9–12 元。你怎么看这个价格？你会买/卖吗？
-9. 如果加碳积分（回收 30 分/册、购书 10 分/册、100 分抵 5 元），会影响你的决定吗？为什么？
-
-## 5. 收尾（约 2 分钟）
-10. 如果项目下学期先在你们学院试点，你愿意参加内测或推荐同学吗？愿意的话留下联系方式（另表登记）。
-11. 还有什么是我们没问到、但你觉得重要的？
-
-## 访谈后 5 分钟记录
-- 匿名代号：A__　院系：______　年级：______　日期：______
-- 最关键原话（尽量逐字）：______________________
-- 付费/回收意愿：□ 愿意购买 □ 可能购买 □ 愿意回收 □ 观望 □ 不会用
-- 最大顾虑：______________________
-- 记录人：
-`;
-}
-function evReportDoc(){
-  const d = evLoad(), sc = Number(d.survey.count) || 0, sw = Number(d.survey.willing) || 0;
-  const ratio = sc > 0 ? Math.round(sw / sc * 100) + '%' : '—';
-  const waitTotal = d.waitlist.length + (Number(d.waitExtra) || 0);
-  const L = [];
-  L.push('# 书循环 · 需求验证报告');
-  L.push('');
-  if(d.demo){ L.push('> ⚠ 本文件为演示示例数据，非真实采集，请勿用于答辩或申报。', ''); }
-  L.push('- 生成日期：' + evToday());
-  L.push('- 最近更新：' + (d.meta.updatedAt || '—'));
-  L.push('- 数据保存方式：本机浏览器 localStorage 中由团队手动录入/登记，未上传服务器');
-  L.push('');
-  L.push('## 一、验证概览');
-  L.push('');
-  L.push('| 指标 | 当前值 | 目标 | 说明 |');
-  L.push('|---|---:|---:|---|');
-  L.push('| 有效问卷 | ' + sc + ' 份 | 100 份 | 来源：' + (evMd(d.survey.source) || '未填写') + '；采集时间：' + (evMd(d.survey.date) || '未填写') + ' |');
-  L.push('| 愿意尝试购买/回收比例 | ' + ratio + ' | — | 愿意 ' + sw + ' 人 ÷ 有效问卷 ' + sc + ' 份（分子分母为同口径去重） |');
-  L.push('| 深度访谈 | ' + d.interviews.length + ' 人 | 15–20 人 | 已完成并记录原话/要点的匿名访谈 |');
-  L.push('| 内测候补 | ' + waitTotal + ' 人 | 持续积累 | 站内登记 ' + d.waitlist.length + ' 人 + 其他渠道 ' + (Number(d.waitExtra) || 0) + ' 人 |');
-  L.push('');
-  L.push('## 二、问卷汇总');
-  L.push('');
-  L.push('- 有效问卷：' + sc + ' 份');
-  L.push('- 愿意尝试购买/回收：' + sw + ' 人（' + ratio + '）');
-  L.push('- 样本说明：' + (evMd(d.survey.note) || '未填写'));
-  L.push('');
-  L.push('## 三、访谈记录（匿名）');
-  L.push('');
-  if(d.interviews.length){
-    L.push('| 代号 | 院系 | 年级 | 付费意愿 | 原话/要点 | 日期 |');
-    L.push('|---|---|---|---|---|---|');
-    d.interviews.forEach(x => L.push('| ' + [x.code, x.college, x.grade, x.wtp, x.quote, x.date].map(v => evMd(v) || '—').join(' | ') + ' |'));
-  }else{ L.push('暂无访谈记录。'); }
-  L.push('');
-  L.push('## 四、内测候补（联系方式脱敏）');
-  L.push('');
-  if(waitTotal){
-    if(d.waitlist.length){
-      L.push('| 称呼 | 院系 | 年级 | 联系方式（脱敏） | 登记日期 |');
-      L.push('|---|---|---|---|---|');
-      d.waitlist.forEach(x => L.push('| ' + [x.name, x.college, x.grade, evMaskContact(x.contact), x.date].map(v => evMd(v) || '—').join(' | ') + ' |'));
-    }
-    L.push('');
-    L.push('- 其他渠道候补：' + (Number(d.waitExtra) || 0) + ' 人（手动汇总）');
-  }else{ L.push('暂无候补登记。'); }
-  L.push('');
-  L.push('## 五、方法与局限');
-  L.push('');
-  L.push('- 问卷：通过问卷星/腾讯问卷或线下扫码收集，剔除重复、明显异常样本后计入有效份数。');
-  L.push('- 访谈：半结构化、15–20 分钟/人，仅记录匿名代号；原话用于理解动机，不代表全体学生。');
-  L.push('- 局限：样本来自有限院系与年级，存在自选偏差；本报告为需求验证，不等同于真实交易或财务数据。');
-  L.push('- 附件：问卷原文/访谈提纲可用页面“下载调研问卷 / 下载访谈提纲”导出。');
-  L.push('');
-  return L.join('\n');
-}
-function evExport(kind){
-  const d = evLoad();
-  if(kind === 'survey'){ evDownload('书循环_校园教材循环调研问卷.md', evSurveyDoc()); toast('已生成问卷文件（可复制进问卷星/腾讯问卷）'); return; }
-  if(kind === 'guide'){ evDownload('书循环_用户访谈提纲.md', evGuideDoc()); toast('已生成访谈提纲'); return; }
-  if(kind === 'report'){ evDownload('书循环_需求验证报告_' + evToday() + '.md', evReportDoc()); toast('已生成需求验证报告'); return; }
-  if(kind === 'ic' || kind === 'wc'){
-    if(kind === 'ic'){
-      if(!d.interviews.length){ toast('还没有访谈记录'); return; }
-      const rows = [['代号','院系','年级','付费意愿','访谈原话/要点','日期']].concat(d.interviews.map(x => [x.code,x.college,x.grade,x.wtp,x.quote,x.date]));
-      evDownload('书循环_访谈记录.csv', '\ufeff' + rows.map(r => r.map(evCsv).join(',')).join('\r\n'));
-      toast('已导出访谈 CSV');
-    }else{
-      if(!d.waitlist.length){ toast('还没有站内候补登记'); return; }
-      const rows = [['称呼','院系','年级','联系方式','登记日期']].concat(d.waitlist.map(x => [x.name,x.college,x.grade,x.contact,x.date]));
-      evDownload('书循环_候补登记_含联系方式.csv', '\ufeff' + rows.map(r => r.map(evCsv).join(',')).join('\r\n'));
-      toast('已导出候补 CSV（含联系方式，请妥善保管）');
-    }
-  }
-}
-function viewEvidence(){
-  const d = evLoad();
-  const sc = Number(d.survey.count) || 0, sw = Number(d.survey.willing) || 0;
-  const itv = d.interviews || [], wl = d.waitlist || [];
-  const ratio = sc > 0 ? Math.round(sw / sc * 100) + '%' : '—';
-  const waitTotal = wl.length + (Number(d.waitExtra) || 0);
-  const pc = (v, t) => Math.max(0, Math.min(100, Math.round(v / t * 100)));
-  const updated = d.meta.updatedAt || '—';
-  const empty = !d.demo && sc === 0 && itv.length === 0 && waitTotal === 0;
-  const demoBanner = d.demo ? '<div class="ev-banner warn"><b>演示示例数据：</b>当前看板为虚构示例（120 份问卷、4 条访谈等），仅用于展示版式，<b>不是真实采集，请勿用于答辩或申报</b>。点“清空全部数据”后可录入真实调研。</div>' : '';
-  const emptyBanner = empty ? '<div class="ev-banner">还没有录入真实调研数据。本页不会自动生成任何数字：先下载问卷 / 访谈提纲开展采集，再用下方表单汇总；所有真实数字由你们自己填写。</div>' : '';
-  const surveySub = sc > 0 ? ('采集时间：' + evEsc(d.survey.date || '未填写') + ' · 来源：' + evEsc(d.survey.source || '未填写')) : '尚未录入 · 先下载问卷开展采集';
-  const itvRows = itv.length ? itv.map(x => `<tr><td>${evEsc(x.code || '—')}</td><td>${evEsc(x.college || '—')}${x.grade ? ' · ' + evEsc(x.grade) : ''}</td><td>${evEsc(x.wtp || '—')}</td><td class="q">“${evEsc(x.quote || '')}”</td><td style="white-space:nowrap">${evEsc(x.date || '')}</td><td><button type="button" class="ev-link" style="background:none;border:0;padding:0;cursor:pointer;font-size:12px" onclick="evDelInterview('${x.id}')">删除</button></td></tr>`).join('') : '';
-  const wlRows = wl.length ? wl.map(x => `<tr><td>${evEsc(evMaskName(x.name))}</td><td>${evEsc(x.college || '—')}${x.grade ? ' · ' + evEsc(x.grade) : ''}</td><td>${evEsc(evMaskContact(x.contact))}</td><td style="white-space:nowrap">${evEsc(x.date || '')}</td><td><button type="button" class="ev-link" style="background:none;border:0;padding:0;cursor:pointer;font-size:12px" onclick="evDelWait('${x.id}')">删除</button></td></tr>`).join('') : '';
-  return `
-  <section class="pagehead">
-    <div class="wrap">
-      <div class="crumb"><a href="#/home">首页</a> / 需求验证</div>
-      <span class="eyebrow">Evidence · 需求验证</span>
-      <h1>需求验证看板</h1>
-      <p>不靠拍脑袋，也不靠漂亮但说不清来源的数字。这里记录我们真正做过的一手调研：问卷、访谈、候补名单；每一项都可追溯到原始记录与采集方法。</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding:32px 24px 80px">
-    <div class="ev-crosslinks"><a href="#/data">← 运营看板（演示数据）</a><a href="#/trust">标准与透明：品相 / 定价 / 碳口径 →</a></div>
-    ${demoBanner}${emptyBanner}
-    <div class="ev-kpis">
-      <div class="ev-kpi card">
-        <div class="lab"><span>有效问卷</span><span class="ev-src">汇总录入</span></div>
-        <div class="val">${sc}<small> / 目标 100 份</small></div>
-        <div class="sub">${surveySub}</div>
-        <div class="ev-prog"><i style="width:${pc(sc,100)}%"></i></div>
-      </div>
-      <div class="ev-kpi card">
-        <div class="lab"><span>深度访谈</span><span class="ev-src">逐条可查</span></div>
-        <div class="val">${itv.length}<small> / 目标 15–20 人</small></div>
-        <div class="sub">已完成并记录原话的匿名访谈 · 最近更新 ${evEsc(updated)}</div>
-        <div class="ev-prog"><i style="width:${pc(itv.length,20)}%"></i></div>
-      </div>
-      <div class="ev-kpi card">
-        <div class="lab"><span>愿意尝试比例</span><span class="ev-src">问卷计算</span></div>
-        <div class="val">${ratio}</div>
-        <div class="sub">${sc > 0 ? ('愿意购买/回收 ' + sw + ' 人 ÷ 有效问卷 ' + sc + ' 份') : '待录入问卷后按公式自动计算'}</div>
-      </div>
-      <div class="ev-kpi card">
-        <div class="lab"><span>内测候补</span><span class="ev-src">意向名单</span></div>
-        <div class="val">${waitTotal}<small> 人</small></div>
-        <div class="sub">站内登记 ${wl.length} + 其他渠道 ${Number(d.waitExtra) || 0} · 仅作内测邀约，不等同于成交</div>
-      </div>
-    </div>
-
-    <div class="card ev-card">
-      <h2>证据采集工具箱</h2>
-      <p class="ev-sub">所有记录只保存在本机浏览器（localStorage），不上传服务器。下载的文件由团队自己保管与汇总；候补联系方式已默认脱敏展示。</p>
-      <div class="ev-actions">
-        <button type="button" class="btn btn-primary btn-sm" onclick="evExport('survey')">下载调研问卷 .md</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="evExport('guide')">下载访谈提纲 .md</button>
-        <button type="button" class="btn btn-primary btn-sm" onclick="evExport('report')">导出验证报告 .md</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="evOpen('evSurveyForm')">录入问卷汇总</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="evOpen('evInterviewForm')">录入访谈</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="evOpen('evWaitForm')">登记候补</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="evLoadDemo()">载入演示示例</button>
-        <button type="button" class="btn btn-ghost btn-sm" onclick="evClearAll()">清空全部数据</button>
-      </div>
-    </div>
-
-    <div class="card ev-card">
-      <h2>① 问卷汇总</h2>
-      <p class="ev-sub">建议用问卷星 / 腾讯问卷发放下面这份问卷，后台导出后把有效份数与愿意尝试人数汇总到这里；也可以线下扫码后统一录入。</p>
-      <details class="ev-details" id="evSurveyForm">
-        <summary>展开录入 / 更新问卷汇总</summary>
-        <form class="ev-form" onsubmit="evSaveSurvey(event)">
-          <div class="ev-field"><label>有效问卷份数 *</label><input id="evSurveyCount" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(sc)}" required></div>
-          <div class="ev-field"><label>其中愿意尝试购买/回收人数 *</label><input id="evSurveyWilling" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(sw)}" required></div>
-          <div class="ev-field"><label>采集时间（如 2026-12-20 至 12-27）</label><input id="evSurveyDate" maxlength="40" value="${evEsc(d.survey.date || '')}" placeholder="2026-12-20 至 12-27"></div>
-          <div class="ev-field"><label>来源渠道</label><input id="evSurveySource" maxlength="60" value="${evEsc(d.survey.source || '')}" placeholder="线下扫码 + 班级群 + 问卷星"></div>
-          <div class="ev-field full"><label>样本说明（院系/年级构成、剔除规则等）</label><textarea id="evSurveyNote" maxlength="300" placeholder="例：覆盖电子电气工程学院、石油化学工程学院；剔除重复 IP 与答题少于 20 秒的样本">${evEsc(d.survey.note || '')}</textarea></div>
-          <div class="ev-field"><label>其他渠道候补人数（微信群 / 线下登记，非本站）</label><input id="evWaitExtra" type="number" min="0" step="1" inputmode="numeric" value="${evEsc(Number(d.waitExtra) || 0)}"></div>
-          <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">保存问卷汇总</button></div>
-        </form>
-      </details>
-      <p class="ev-mini" style="margin-top:10px">口径：有效问卷 = 剔除重复与明显异常后的提交数；愿意尝试人数 = 问卷第 6 题选“会买/可能会买”或第 7 题选“愿意/可能愿意”的去重人数。</p>
-    </div>
-
-    <div class="card ev-card">
-      <h2>② 深度访谈记录（匿名）</h2>
-      <p class="ev-sub">按访谈提纲做 15–20 分钟半结构化访谈，只记匿名代号与原话。原话比“用户说很好”有说服力得多。</p>
-      <details class="ev-details" id="evInterviewForm">
-        <summary>展开添加一条访谈记录</summary>
-        <form class="ev-form" onsubmit="evAddInterview(event)">
-          <div class="ev-field"><label>匿名代号 *</label><input id="evICode" maxlength="12" value="A${String(itv.length + 1).padStart(2,'0')}" placeholder="A01"></div>
-          <div class="ev-field"><label>访谈日期</label><input id="evIDate" type="date" value="${evToday()}"></div>
-          <div class="ev-field"><label>院系</label><input id="evICollege" maxlength="30" placeholder="电子电气工程学院"></div>
-          <div class="ev-field"><label>年级</label><input id="evIGrade" maxlength="12" placeholder="大二"></div>
-          <div class="ev-field"><label>付费 / 回收意愿</label><select id="evIWtp"><option>愿意购买</option><option>可能购买</option><option>愿意回收</option><option>观望</option><option>不会用</option></select></div>
-          <div class="ev-field full"><label>最关键原话 / 要点 *</label><textarea id="evIQuote" maxlength="300" required placeholder="尽量逐字记录；不要写真实姓名"></textarea></div>
-          <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">添加访谈记录</button></div>
-        </form>
-      </details>
-      ${itv.length ? `<div class="ev-tablewrap"><table class="ev-table"><thead><tr><th>代号</th><th>院系 / 年级</th><th>付费意愿</th><th>原话摘录</th><th>日期</th><th></th></tr></thead><tbody>${itvRows}</tbody></table></div>` : '<div class="ev-empty">还没有访谈记录。建议先完成 3 位同学的小范围试访，再滚到 15–20 人；没有记录就不要在报告里写访谈人数。</div>'}
-      <div class="ev-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="evExport('ic')">导出访谈 CSV</button></div>
-    </div>
-
-    <div class="card ev-card">
-      <h2>③ 内测候补名单</h2>
-      <p class="ev-sub">候补是“愿意留下联系方式、接受内测邀约”的真实意向，不等于成交。本演示版为纯静态页面：站内登记只保存在当前设备，建议在答辩演示机或统一收集设备上登记后导出 CSV。</p>
-      <details class="ev-details" id="evWaitForm">
-        <summary>展开登记一位候补用户</summary>
-        <form class="ev-form" onsubmit="evAddWait(event)">
-          <div class="ev-field"><label>称呼 *</label><input id="evWName" maxlength="20" placeholder="张同学 / 昵称"></div>
-          <div class="ev-field"><label>联系方式（手机号或微信号）*</label><input id="evWContact" maxlength="40" placeholder="仅保存在本机，用于内测联系"></div>
-          <div class="ev-field"><label>院系</label><input id="evWCollege" maxlength="30" placeholder="电子电气工程学院"></div>
-          <div class="ev-field"><label>年级</label><input id="evWGrade" maxlength="12" placeholder="大二"></div>
-          <div class="ev-field full"><label class="ev-check"><input type="checkbox" id="evWConsent"> 我同意以上信息仅用于“书循环”内测邀约与匿名统计，不用于其他用途；可随时要求删除。</label></div>
-          <div class="ev-field full"><button class="btn btn-primary btn-sm" type="submit" style="align-self:flex-start">登记候补</button></div>
-        </form>
-      </details>
-      ${wl.length ? `<div class="ev-tablewrap"><table class="ev-table" style="min-width:520px"><thead><tr><th>称呼</th><th>院系 / 年级</th><th>联系方式（脱敏）</th><th>登记日期</th><th></th></tr></thead><tbody>${wlRows}</tbody></table></div>` : '<div class="ev-empty">还没有站内候补登记。</div>'}
-      <div class="ev-actions"><button type="button" class="btn btn-ghost btn-sm" onclick="evExport('wc')">导出候补 CSV（含联系方式）</button></div>
-    </div>
-
-    <div class="card ev-card">
-      <h2>数据口径与隐私</h2>
-      <ul class="ev-method">
-        <li><b>有效问卷</b>：问卷星/腾讯问卷后台的有效提交数，剔除重复、明显异常（如答题 &lt;20 秒、逻辑矛盾）样本。</li>
-        <li><b>愿意尝试比例</b>：愿意购买（第 6 题 A/B）或愿意回收（第 7 题 A/B）的去重人数 ÷ 有效问卷份数。</li>
-        <li><b>深度访谈</b>：按访谈提纲完成、并在本页记录了原话的人员数；只记匿名代号，不录真实姓名。</li>
-        <li><b>内测候补</b>：站内登记（须勾选同意）+ 其他渠道手动汇总；只代表意向，不等同于交易或收入。</li>
-        <li><b>隐私</b>：本页面为静态演示站点，以上数据仅保存在当前浏览器 localStorage；导出文件由团队自行保管。收集真实手机号/微信前须取得对方同意，并避免在公开材料中展示原文。</li>
-        <li><b>诚实标注</b>：如果样本量未达标，如实写明“初步样本、仅作方向参考”；不要用演示示例数据冒充真实调研。点击“载入演示示例”后页面会持续显示黄色警示。</li>
-      </ul>
-    </div>
-  </section>`;
-}
-/* ============================================================
-   信任中心（Top3）
-   ============================================================ */
-function trCalc(){
-  const pEl = document.getElementById('trPrice'), cEl = document.getElementById('trCond');
-  if(!pEl || !cEl) return;
-  const p = parseFloat(pEl.value);
-  const parts = String(cEl.value || '0|0').split('|');
-  const r = parseFloat(parts[0]) || 0, s = parseFloat(parts[1]) || 0;
-  const ok = isFinite(p) && p >= 0;
-  const rEl = document.getElementById('trRecv'), sEl = document.getElementById('trSale');
-  if(rEl) rEl.textContent = ok ? '￥' + (p * r).toFixed(1) : '—';
-  if(sEl) sEl.textContent = ok ? '￥' + (p * s).toFixed(1) : '—';
-}
-function trCarbonCalc(){
-  const nEl = document.getElementById('trCarbonN'), out = document.getElementById('trCarbonOut');
-  if(!nEl || !out) return;
-  const n = parseFloat(nEl.value);
-  const ok = isFinite(n) && n >= 0;
-  out.textContent = ok ? (n * 0.6).toFixed(1) + ' kgCO₂e' : '—';
-}
-function viewTrust(){
-  const grades = [
-    {
-      k:'九成新', cls:'g9', recv:'28%', sale:'45%', exR:'￥12.6', exS:'￥20.3', fold:false, lines:[],
-      criteria:['封面封底完整，无缺页、无撕裂','内页干净，笔记/划线不超过约 5% 页面','无水渍、无霉斑、无明显涂鸦'],
-      tip:'接近新书，适合对品相要求高的同学'
-    },
-    {
-      k:'八成新', cls:'g8', recv:'22%', sale:'38%', exR:'￥9.9', exS:'￥17.1', fold:true, lines:[{top:54,width:'55%'}],
-      criteria:['封面边角轻微磨损或折角','有少量划线 / 笔记，但不遮挡正文','无缺页、无大面积污损'],
-      tip:'性价比主流款，适合公共课与专业基础课'
-    },
-    {
-      k:'七成新', cls:'g7', recv:'15%', sale:'30%', exR:'￥6.8', exS:'￥13.5', fold:true, lines:[{top:46,width:'65%'},{top:54,width:'50%'},{top:62,width:'58%'}],
-      criteria:['封面与书脊有明显使用痕迹、折角','笔记 / 划线较多，但正文完整可读','不缺页、不影响正常阅读与做题'],
-      tip:'价格更低，适合只求能看能用的同学'
-    }
-  ];
-  const cards = grades.map(g => `
-    <div class="card tr-grade ${g.cls}">
-      <div class="tr-book" aria-hidden="true">${g.fold ? '<span class="tr-fold"></span>' : ''}${g.lines.map(l => `<i style="top:${l.top}px;width:${l.width}"></i>`).join('')}</div>
-      <div class="tr-top"><span class="tr-name">${g.k}</span><span class="tr-rate">回收 ${g.recv} · 售价 ${g.sale}</span></div>
-      <ul class="tr-list">${g.criteria.map(c => `<li>${c}</li>`).join('')}</ul>
-      <div class="tr-ex">${g.tip}<br>原价 ￥45 示例：回收约 <b>${g.exR}</b> · 建议售价约 <b>${g.exS}</b></div>
-    </div>`).join('');
-  return `
-  <section class="pagehead">
-    <div class="wrap">
-      <div class="crumb"><a href="#/home">首页</a> / 标准与透明</div>
-      <span class="eyebrow">Trust by Design · 信任基建</span>
-      <h1>标准与透明</h1>
-      <p>二手教材最怕三件事：品相说不清、价格不透明、消毒溯源不放心。我们把标准、公式和口径直接公开，让卖书的人敢交、买书的人敢买、评委能复核。</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding:32px 24px 80px">
-    <div class="ev-crosslinks"><a href="#/data">← 运营看板（演示数据）</a><a href="#/evidence">需求验证：我们问了谁、他们怎么说 →</a></div>
-
-    <div class="card ev-card">
-      <span class="eyebrow">Cond · 品相标准</span>
-      <h2>品相分级标准：什么书算几成新</h2>
-      <p class="ev-sub">按“封面/内页/缺页”三个维度判定，回收员现场逐项检查。下面为分级示意；实际业务中应替换为真实书照，实物以现场验书结论为准。</p>
-      <div class="tr-grid">${cards}</div>
-      <h3>拒收清单（这些情况不回收）</h3>
-      <div class="tr-reject"><span>缺页、撕页、装订散架</span><span>水浸、发霉、明显异味</span><span>大面积涂鸦/污损影响阅读</span><span>盗版、复印本</span><span>非法内容</span><span>过期失效的旧版资料</span></div>
-      <p class="ev-mini" style="margin-top:10px">例外处理：如遇缺页、泡水、盗版等，回收员会当场说明原因并退回；已入库图书若品相与标注不符，支持 3 日内退货。</p>
-    </div>
-
-    <div class="card ev-card">
-      <span class="eyebrow">Pricing · 定价公式</span>
-      <h2>定价公式公开：不靠信息差赚钱</h2>
-      <p class="ev-sub">回收价与建议售价都锚定教材原价和品相系数，现场可复算。原价以版权页定价为准；未扫码教材先按均价 ￥45 估算，最终以现场验书结果为准。</p>
-      <div class="tr-calc">
-        <div class="tr-calc-grid">
-          <div class="ev-field"><label for="trPrice">教材原价（元）</label><input id="trPrice" type="number" min="0" max="9999" step="0.1" inputmode="decimal" value="45" oninput="trCalc()"></div>
-          <div class="ev-field"><label for="trCond">品相档位</label>
-            <select id="trCond" onchange="trCalc()">
-              <option value="0.28|0.45|九成新">九成新（回收 28% / 售价 45%）</option>
-              <option value="0.22|0.38|八成新" selected>八成新（回收 22% / 售价 38%）</option>
-              <option value="0.15|0.30|七成新">七成新（回收 15% / 售价 30%）</option>
-            </select>
-          </div>
-        </div>
-        <div class="tr-out">
-          <div class="tr-out-item"><span>预估回收价（你卖书能拿到）</span><b id="trRecv">￥9.9</b></div>
-          <div class="tr-out-item"><span>建议售价（下一届买书需付）</span><b id="trSale">￥17.1</b></div>
-        </div>
-        <div class="tr-formula">回收预估 = 原价 × 品相系数（九成新 0.28 / 八成新 0.22 / 七成新 0.15）<br>建议售价 = 原价 × 售价系数（0.45 / 0.38 / 0.30）<br>差价用于覆盖消毒耗材约 ￥1.2/册、运输损耗与平台分摊约 ￥1/册；人工由学生志愿班次承担，未计入现金成本。</div>
-        <p class="ev-mini" style="margin-top:10px">* 以上为测算口径，不是收购承诺。回收价会随品相、版本、库存与学期时段浮动，网站在提交预约时会明确显示预估金额；最终以现场验书结果为准。单册毛利与成本结构见 <a class="ev-link" href="#/data">运营看板</a>。</p>
-      </div>
-    </div>
-
-    <div class="card ev-card">
-      <span class="eyebrow">Carbon · 碳减排口径</span>
-      <h2>0.6 kgCO₂e / 册是怎么算出来的</h2>
-      <div class="tr-formula">单册约 0.5 kg 纸张 × 纸张碳排放因子约 1.2 kgCO₂e/kg ≈ 0.6 kgCO₂e</div>
-      <div class="tr-calc-grid" style="margin-top:12px">
-        <div class="ev-field"><label for="trCarbonN">循环册数（册）</label><input id="trCarbonN" type="number" min="0" step="1" inputmode="numeric" value="1" oninput="trCarbonCalc()"></div>
-        <div class="tr-out-item"><span>估算减碳量（按 0.6 kgCO₂e/册）</span><b id="trCarbonOut">0.6 kgCO₂e</b></div>
-      </div>
-      <ul class="tr-list" style="margin-top:12px">
-        <li><b>核算边界</b>：只计纸张与印刷的隐含碳，不含运输、用电与废弃物处理。</li>
-        <li><b>假设说明</b>：单册约 0.5 kg 纸张、纸张碳排放因子约 1.2 kgCO₂e/kg 为本项目测算假设；正式报告/答辩中请注明来源或明确标注“估算”，不能当作第三方核证减排量。</li>
-        <li><b>积分规则</b>：回收教材 30 分/册，购书返 10 分/册；积分按册计、不按交易额计，避免刷单；100 分抵 ￥5 书费。</li>
-      </ul>
-    </div>
-
-    <div class="card ev-card">
-      <span class="eyebrow">Trace · 消毒与溯源</span>
-      <h2>每册书都有一张可查的“身份证”</h2>
-      <div class="ev-chips"><span>① 入库验收</span><span>② 紫外 + 臭氧 30 min</span><span>③ 贴唯一溯源码</span><span>④ 录入品相与来源</span><span>⑤ 上架 / 自提</span></div>
-      <ul class="tr-list" style="margin-top:12px">
-        <li><b>溯源字段</b>：消毒批次、消毒日期、消毒方式、入库验收人、来源、复检结果、品相照片。</li>
-        <li><b>用户可见</b>：商品详情页展示上述记录与品相说明；出现品相不符，支持 3 日内退货。</li>
-        <li><b>演示标注</b>：当前网站里的批次号、日期、验收人为示例字段，用于展示记录结构，不代表已完成真实消毒批次。详见 <a class="ev-link" href="#/about">关于我们 · 消毒流程</a>。</li>
-      </ul>
-    </div>
-
-    <div class="ev-actions" style="margin-top:20px">
-      <a class="btn btn-primary" href="#/recycle">去预约回收 →</a>
-      <a class="btn btn-ghost" href="#/data">看运营看板</a>
-      <a class="btn btn-ghost" href="#/evidence">看需求验证</a>
-    </div>
-  </section>`;
-}
-/* ============================================================
-   统一门户：平台导览 / 常见问题 / 发展路线
-   ============================================================ */
-function viewGuide(){
-  const groups = [
-    { t:'核心服务', en:'SERVICES · 买卖主流程', desc:'从输入课表到拿书、从旧书到积分，全部在同一个站点里完成。', links:[
-      {href:'#/home', name:'首页', desc:'平台总览、在架教材与运营摘要', tag:'公开'},
-      {href:'#/match', name:'课表配书', desc:'选学院、学期与班级，一键生成教材清单', tag:'需登录'},
-      {href:'#/shop', name:'教材书城', desc:'按学院、品相浏览在架教材', tag:'需登录'},
-      {href:'#/recycle', name:'上门回收', desc:'扫码或输入 ISBN 自动填书、预约宿舍楼回收', tag:'需登录'},
-      {href:'#/points', name:'碳积分', desc:'回收与购书积分，抵扣书费', tag:'需登录'},
-      {href:'#/me', name:'我的订单', desc:'查看预订、回收预约与积分记录', tag:'需登录'}
-    ]},
-    { t:'数据与信任', en:'DATA & TRUST · 说得清', desc:'哪些是演示数据、哪些是真实调研、依据是什么，全部摊开来讲。', links:[
-      {href:'#/data', name:'运营看板', desc:'回收、成交、周转与减碳的演示口径', tag:'需登录'},
-      {href:'#/evidence', name:'需求验证', desc:'问卷汇总、匿名访谈、内测候补与报告导出', tag:'公开'},
-      {href:'#/trust', name:'标准与透明', desc:'三档品相标准、定价计算器、碳减排口径', tag:'公开'}
-    ]},
-    { t:'了解平台', en:'ABOUT · 我们怎么想', desc:'项目背景、常见疑问与阶段规划，评委和同学都能快速看完。', links:[
-      {href:'#/about', name:'关于我们', desc:'运营模式、团队分工、消毒流程与合规说明', tag:'公开'},
-      {href:'#/faq', name:'常见问题', desc:'买书、卖书、信任与数据的高频问题', tag:'公开'},
-      {href:'#/roadmap', name:'发展路线', desc:'已完成、进行中、下一步与条件成熟后', tag:'公开'}
-    ]}
-  ];
-  const cards = groups.map(g => `
-    <div class="card hub-group">
-      <span class="eyebrow">${g.en}</span>
-      <h3>${g.t}</h3>
-      <p class="ev-sub">${g.desc}</p>
-      <div class="hub-list">${g.links.map(l => `<a class="hub-link" href="${l.href}"><div class="hmain"><b>${l.name}</b><div class="hdesc">${l.desc}</div></div><span class="tag">${l.tag}</span></a>`).join('')}</div>
-    </div>`).join('');
-  return `
-  <section class="pagehead">
-    <div class="wrap">
-      <div class="crumb"><a href="#/home">首页</a> / 平台导览</div>
-      <span class="eyebrow">Site Map · 一个站点全走通</span>
-      <h1>平台导览</h1>
-      <p>书循环不再拆成好几个入口：买书、卖书、看数据、查标准都在同一个网站里。这页是完整地图——不管你想做什么，从这里一步直达。</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding:32px 24px 80px">
-    <div class="ev-crosslinks"><a href="#/home">← 返回首页</a><a href="#/faq">先看常见问题 →</a><a href="#/roadmap">发展路线 →</a></div>
-    <div class="hub-steps">
-      <div class="card hub-step"><span class="no">01 · 我是买家</span><h3>选课表，一键配齐</h3><p>进「课表配书」选学院、学期和班级，系统列出本学期教材清单与二手价格；确认后加入书架并提交预订。</p><a href="#/match">去配我的书单 →</a></div>
-      <div class="card hub-step"><span class="no">02 · 我是卖家</span><h3>扫码估价，预约回收</h3><p>在「上门回收」输入或扫描 ISBN 自动填书，按品相看到预估回收价；单次满 8 册可预约宿舍楼回收点。</p><a href="#/recycle">去预约回收 →</a></div>
-      <div class="card hub-step"><span class="no">03 · 我想先了解</span><h3>看证据，也看标准</h3><p>「需求验证」只记录真实调研；「标准与透明」公开品相、定价与碳口径；「发展路线」说明我们做到哪一步。</p><a href="#/evidence">看真实验证进展 →</a></div>
-    </div>
-    <div class="hub-grid">${cards}</div>
-    <div class="ev-actions" style="margin-top:20px">
-      <a class="btn btn-primary" href="#/match">开始配书</a>
-      <a class="btn btn-ghost" href="#/recycle">预约回收</a>
-      <a class="btn btn-ghost" href="#/trust">查品相与定价标准</a>
-      <a class="btn btn-ghost" href="#/faq">看常见问题</a>
-    </div>
-    <p class="ev-mini" style="margin-top:14px">标注「需登录」的页面使用演示登录（微信登录弹窗内填写昵称与手机号即可），仅在本机保存，不会上传真实身份信息。其余页面无需登录即可查看。</p>
-  </section>`;
-}
-function viewFaq(){
-  const cats = [
-    { t:'📚 买书与配书', items:[
-      { q:'课表配书怎么用？真的能按我的班级配齐吗？', a:'在「课表配书」里依次选择学院、学期和班级，系统按内置的课表映射列出本学期课程、教材版本、是否必买与二手参考价，你可以一键把整套加入书架。<b>演示版</b>内置了 24 种教材与若干专业课表作为示例，覆盖范围和库存仅用于展示；正式版会对接教务课表与实时库存，缺货教材标注为「待补」。' },
-      { q:'二手书价格怎么定？会不会比新书只便宜一点？', a:'二手售价按 <b>原价 × 品相售价系数</b> 计算：九成新 45%、八成新 38%、七成新 30%。例如原价 45 元的八成新教材约 17.1 元。你可以在 <a href="#/trust">标准与透明</a> 的定价计算器里自己试算；最终以现场验书结果为准。' },
-      { q:'收到书发现品相不符怎么办？', a:'平台规则是每册书带溯源记录，品相与标注不符可在 3 日内退货。当前网站为演示环境，下单与售后流程只作功能展示，不构成实际交易；正式运营时会按公示规则执行，并保留人工客服入口。' },
-      { q:'可以只买一本，不配整套吗？', a:'可以。「教材书城」支持单本浏览、筛选品相并加入书架；「课表配书」只是按课表帮你快速凑齐整套，两者共用同一套书城库存（演示版库存为本地示例数据）。' }
-    ]},
-    { t:'♻️ 卖书与回收', items:[
-      { q:'哪些书你们回收？', a:'回收正版、正文完整、无缺页、无泡水、无霉变、无大面积污损的教材。缺页撕页、装订散架、水浸发霉、明显异味、大面积涂鸦影响阅读、盗版或复印本、过期失效资料不回收。完整清单见 <a href="#/trust">标准与透明</a>。' },
-      { q:'回收价格怎么算？', a:'回收预估 = <b>原价 × 品相回收系数 × 册数</b>，九成新 28%、八成新 22%、七成新 15%。扫码或输入 ISBN 后按每册实际原价精算，未扫码的册数先按均价 45 元估算；最终以现场验书结果为准。' },
-      { q:'多少本可以上门？什么时候能拿到钱和积分？', a:'单次满 8 册可以预约宿舍楼回收点或上门回收。回收验收合格后，碳积分按 30 分/册入账，现金结算按平台规则当场或线上完成；<b>演示版</b>只记录在本机，不涉及真实支付。积分可抵书费，按册计分、不按金额计，避免刷单。' },
-      { q:'旧书回收后会去哪里？', a:'合格旧书会经过验收、紫外 + 臭氧消毒 30 分钟、贴唯一溯源码、录入品相与来源，然后上架到书城；无法再流通的按合规渠道处理。当前演示版的批次号、日期与验收人为示例字段，尚未接入真实消毒与回收渠道。' }
-    ]},
-    { t:'🔐 信任、数据与账户', items:[
-      { q:'页面里的 486 册、312 单是真实数据吗？', a:'不是。它们是用于展示运营看板结构与计算口径的<b>演示示例数据</b>。真实调研数据在 <a href="#/evidence">需求验证</a> 页，由团队自己手动录入，目前从 0 开始；我们不会用示例数据冒充真实经营数据。' },
-      { q:'微信登录是真的吗？', a:'当前是<b>演示绑定</b>：填写昵称和手机号后只保存在本机浏览器，用来展示「微信身份 + 手机号」绑定同一书单、回收预约与碳积分的流程。真实微信扫码登录需要已认证主体的小程序或网站应用、能保管 AppSecret 的后端接口和已备案回调域名，不在当前纯静态演示范围内。' },
-      { q:'消毒、溯源和碳减排数字可信吗？', a:'消毒流程、溯源字段和 <b>0.6 kgCO₂e/册</b> 的估算口径已在 <a href="#/trust">标准与透明</a> 公开：按单册约 0.5 kg 纸张 × 纸张碳排放因子约 1.2 kgCO₂e/kg 测算，只计纸张与印刷隐含碳，不含运输与用电。当前批次记录是演示字段；正式报告和答辩中应注明这是估算及核算边界。' },
-      { q:'我的调研数据和候补联系方式会被公开吗？', a:'需求验证工作台的数据只保存在当前浏览器 localStorage，不上传服务器；候补联系方式在页面默认脱敏展示（如 138****34），含原值的 CSV 仅供团队内部联系使用。收集真实手机号/微信前需取得对方同意，公开材料中不要展示原文。' }
-    ]}
-  ];
-  const html = cats.map(c => `
-    <h2 class="faq-cat">${c.t}</h2>
-    ${c.items.map(x => `<details class="faq-item"><summary>${x.q}</summary><div class="faq-a">${x.a}</div></details>`).join('')}
-  `).join('');
-  return `
-  <section class="pagehead">
-    <div class="wrap">
-      <div class="crumb"><a href="#/home">首页</a> / 常见问题</div>
-      <span class="eyebrow">FAQ · 你可能想问的</span>
-      <h1>常见问题</h1>
-      <p>买书、卖书、数据真实性、微信登录和隐私——我们把最容易被问到的 12 个问题一次说清。点开任意一条看答案，答案里都有对应页面的直达链接。</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding:32px 24px 80px;max-width:920px">
-    ${html}
-    <div class="ev-actions" style="margin-top:22px">
-      <a class="btn btn-primary" href="#/match">去课表配书</a>
-      <a class="btn btn-ghost" href="#/recycle">去预约回收</a>
-      <a class="btn btn-ghost" href="#/trust">看标准与透明</a>
-      <a class="btn btn-ghost" href="#/guide">回平台导览</a>
-    </div>
-  </section>`;
-}
-function viewRoadmap(){
-  const items = [
-    { phase:'阶段 0<br>2026.12', title:'全流程原型与 Demo', badge:'已完成', cls:'done', sub:'把主流程在一个站点里跑通，并且每个页面可用、可演示。', list:[
-      '统一单页站点：首页、课表配书、教材书城、书籍详情、上门回收（扫码/输入 ISBN 自动填书）、碳积分、演示登录与我的订单。',
-      '移动端体验修复：登录后顶栏不撑宽、底部快捷栏不遮挡内容；320–1440px 多宽度回归。',
-      '需求验证工作台：问卷/访谈/候补汇总、CSV 导出、验证报告导出；无数据时从 0 诚实开始。',
-      '标准与透明：三档品相标准、拒收清单、定价计算器、碳减排口径与溯源字段说明；演示数据明确标注。',
-      '统一门户导航：桌面「更多」分组菜单 + 移动端底部 5 键快捷栏 + 全部页面抽屉 + 平台导览/常见问题/发展路线。'
-    ]},
-    { phase:'阶段 1<br>进行中', title:'真实需求验证', badge:'进行中', cls:'now', sub:'先把真实用户的声音拿到手，再决定下一步做什么、怎么定价。', list:[
-      '目标：100+ 份有效问卷、15–20 场 15–20 分钟深度访谈、30+ 内测候补登记。',
-      '当前进度以「需求验证」页面实际录入为准（初始为 0，不给预填假数字）。',
-      '产出：需求验证报告（问卷汇总 + 匿名访谈原话 + 内测意向），用于校准价格带、配书流程与信任设计。',
-      '如实记录样本来源与局限：不做“我们问过所有人”式表述。'
-    ]},
-    { phase:'阶段 2<br>下一步', title:'校园小范围试点', badge:'下一步', cls:'next', sub:'在一个学院、几门课里把真实流转跑起来，跑通一整套 SOP。', list:[
-      '范围：1 个学院、3–5 门课程、1 个固定回收点 + 线上预约；与教师、社团、宿管确认场地与时段。',
-      '流程：真实预约 → 现场验书 → 回收结算 → 消毒记录 → 贴码上架 → 自提/退款。',
-      '指标：真实单量、验书通过率、消毒批次完整率、履约时效、用户满意度；不用演示数据替代。',
-      '合规：正版核验、个人信息收集告知与授权、校园场地安全规范。'
-    ]},
-    { phase:'阶段 3<br>条件成熟后', title:'平台化与小程序', badge:'条件成熟后', cls:'next', sub:'只有在主体、备案与运营数据都准备好后，才考虑下一步技术形态。', list:[
-      '主体与资质：学校或企业主体、ICP 备案、相关服务类目与必要的出版物经营资质。',
-      '技术：原生微信小程序 + 云开发（wx.login 获取 openid、云数据库替代本机存储、wx.scanCode 扫码 ISBN、云 OCR / 云函数）。',
-      '真实微信登录与支付：需要后端保管 AppSecret、商户号与支付回调；个人主体小程序不能开通微信支付。',
-      '扩张：复制到更多学院和院校前，先验证单位经济模型与回收/消毒供给能否稳定。'
-    ]}
-  ];
-  const html = items.map(x => `<div class="road-item"><div class="road-phase">${x.phase}</div><div><h3>${x.title} <span class="road-badge ${x.cls}">${x.badge}</span></h3><p class="ev-sub">${x.sub}</p><ul>${x.list.map(li => `<li>${li}</li>`).join('')}</ul></div></div>`).join('');
-  return `
-  <section class="pagehead">
-    <div class="wrap">
-      <div class="crumb"><a href="#/home">首页</a> / 发展路线</div>
-      <span class="eyebrow">Roadmap · 诚实标注进度</span>
-      <h1>发展路线与里程碑</h1>
-      <p>我们把「已经做完的」、「正在做的」和「下一步才做的」分开写。当前网站是可交互的演示原型，不把计划当成果，也不把演示数据当真实经营数据。</p>
-    </div>
-  </section>
-  <section class="wrap" style="padding:32px 24px 80px">
-    <div class="ev-crosslinks"><a href="#/evidence">看真实需求验证进度 →</a><a href="#/trust">看标准与透明 →</a><a href="#/data">看演示运营看板 →</a></div>
-    <div class="road-map">${html}</div>
-    <p class="ev-mini" style="margin-top:16px">说明：路线图为项目规划，不构成上线时间、收益或资质获批的承诺；当前站点为电子商务三创赛项目展示用途，不构成实际交易。下一步我们最先做的是阶段 1 的真实调研，再决定试点规模。</p>
-    <div class="ev-actions" style="margin-top:16px">
-      <a class="btn btn-primary" href="#/evidence">去需求验证工作台</a>
-      <a class="btn btn-ghost" href="#/guide">回平台导览</a>
-      <a class="btn btn-ghost" href="#/faq">看常见问题</a>
-    </div>
-  </section>`;
-}
-
-/* ---------- 统一导航交互 ---------- */
-function toggleNavMore(e){
-  if(e){ e.stopPropagation(); }
-  const more = document.getElementById('navMore');
-  if(!more) return;
-  const open = !more.classList.contains('open');
-  more.classList.toggle('open', open);
-  const btn = document.getElementById('navMoreBtn');
-  if(btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-function closeNavMore(){
-  const more = document.getElementById('navMore');
-  if(more) more.classList.remove('open');
-  const btn = document.getElementById('navMoreBtn');
-  if(btn) btn.setAttribute('aria-expanded', 'false');
-}
-function openDrawer(){
-  const d = document.getElementById('mDrawer'), m = document.getElementById('mDrawerMask'), b = document.getElementById('navBurger');
-  if(!d) return;
-  d.classList.add('open'); d.setAttribute('aria-hidden', 'false');
-  if(m) m.classList.add('open');
-  if(b) b.setAttribute('aria-expanded', 'true');
-  document.body.style.overflow = 'hidden';
-}
-function closeDrawer(){
-  const d = document.getElementById('mDrawer'), m = document.getElementById('mDrawerMask'), b = document.getElementById('navBurger');
-  if(d){ d.classList.remove('open'); d.setAttribute('aria-hidden', 'true'); }
-  if(m) m.classList.remove('open');
-  if(b) b.setAttribute('aria-expanded', 'false');
-  document.body.style.overflow = '';
-}
-document.addEventListener('click', function(e){
-  const more = document.getElementById('navMore');
-  if(more && more.classList.contains('open') && !more.contains(e.target)) closeNavMore();
-});
-document.addEventListener('keydown', function(e){
-  if(e.key === 'Escape'){ closeNavMore(); closeDrawer(); }
-});
-const PUBLIC_PATHS = ['home','login','about','evidence','trust','guide','faq','roadmap'];
-const MORE_PATHS = ['data','evidence','trust','guide','faq','roadmap','about'];
-const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin, me:viewMe, evidence:viewEvidence, trust:viewTrust, guide:viewGuide, faq:viewFaq, roadmap:viewRoadmap};
+const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin};
 
 function render(){
   const raw = (location.hash || '#/home').replace(/^#\//,'');
   const parts = raw.split('/');
   let path = parts[0] || 'home';
   const param = parts[1];
-  if(!WXU && PUBLIC_PATHS.indexOf(path) === -1){
+  if(!WXU && path !== 'home' && path !== 'login'){
     WX_PENDING = '#/' + raw;
     path = 'login';
   }
@@ -4233,22 +3063,13 @@ function render(){
   }catch(err){
     view.innerHTML = '<section class="wrap" style="padding:60px 24px"><h1 class="serif">页面加载出错</h1><p style="color:var(--ink2);margin-top:10px">请刷新页面重试。</p></section>';
   }
-  document.querySelectorAll('#menu a, #mDrawer a, #mBar a').forEach(a=>{
-    const href = a.getAttribute('href') || '';
-    const p = href.replace('#/','');
+  document.querySelectorAll('#menu a').forEach(a=>{
+    const p = a.getAttribute('href').replace('#/','');
     a.classList.toggle('on', p === path);
   });
-  closeNavMore();
-  const moreBtn = document.getElementById('navMoreBtn');
-  if(moreBtn){
-    const inMore = MORE_PATHS.indexOf(path) !== -1;
-    moreBtn.classList.toggle('on', inMore);
-  }
-  closeDrawer();
   updateCartBar();
   try{ refreshWxNav(); }catch(e){}
   if(path === 'match'){ try{ doMatch(); }catch(e){} }
-  if(path === 'trust'){ try{ trCalc(); trCarbonCalc(); }catch(e){} }
   try{ renderPhotoThumbs(); }catch(e){}
   try{ renderIsbnList(); renderRecycleEst(); }catch(e){}
   try{ if(path === 'recycle') tpRebuild(); }catch(e){}
@@ -4256,8 +3077,6 @@ function render(){
 
 window.addEventListener('hashchange', ()=>{
   stopScan();
-  closeNavMore();
-  closeDrawer();
   render();
   window.scrollTo(0,0);
 });
