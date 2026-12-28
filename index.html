@@ -2911,7 +2911,7 @@ function viewRecycle(){
               <select id="rH" onchange="tpMsg()"></select>
               <select id="rMi" onchange="tpMsg()"></select>
             </div>
-            <div class="dt-hint" id="rTimeMsg">年 / 月 / 日 都能自己选（1–12 月、1–31 日）；只能约现在之后的时间，超过 30 天算提前预约</div>
+            <div class="dt-hint" id="rTimeMsg">年 / 月 / 日 都能自己选（2026–2040 年、1–12 月、1–31 日）；只能约现在之后的时间，超过 30 天算提前预约</div>
           </div>
           <div class="field full"><label>扫码识别教材（选填 · 扫 ISBN 自动带出书名与参考定价）</label>
             <div class="isbn-row">
@@ -2991,7 +2991,7 @@ function tpRebuild(){
   const seedM = Number(s.dataset.seedM) || (start.getMonth()+1);
   const seedD = Number(s.dataset.seedD) || start.getDate();
   const years=[];
-  for(let y=start.getFullYear(); y<=start.getFullYear()+5; y++) years.push({v:y, t:y+' 年'});
+  for(let y=start.getFullYear(); y<=start.getFullYear()+14; y++) years.push({v:y, t:y+' 年'});
   tpFill(s, years, seedY);
   const yv = Number(s.value) || start.getFullYear();
   const months=[];
