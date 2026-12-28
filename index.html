@@ -2911,7 +2911,7 @@ function viewRecycle(){
               <select id="rH" onchange="tpMsg()"></select>
               <select id="rMi" onchange="tpMsg()"></select>
             </div>
-            <div class="dt-hint" id="rTimeMsg">可预约今天起 14 天内的任意时段</div>
+            <div class="dt-hint" id="rTimeMsg">年 / 月 / 日 都能自己选（1–12 月、1–31 日）；只能约现在之后的时间，超过 30 天算提前预约</div>
           </div>
           <div class="field full"><label>扫码识别教材（选填 · 扫 ISBN 自动带出书名与参考定价）</label>
             <div class="isbn-row">
@@ -2991,24 +2991,16 @@ function tpRebuild(){
   const seedM = Number(s.dataset.seedM) || (start.getMonth()+1);
   const seedD = Number(s.dataset.seedD) || start.getDate();
   const years=[];
-  for(let y=start.getFullYear(); y<=end.getFullYear(); y++) years.push({v:y, t:y+' 年'});
+  for(let y=start.getFullYear(); y<=start.getFullYear()+5; y++) years.push({v:y, t:y+' 年'});
   tpFill(s, years, seedY);
   const yv = Number(s.value) || start.getFullYear();
   const months=[];
-  for(let m=1; m<=12; m++){
-    if(new Date(yv,m,0) < start) continue;
-    if(new Date(yv,m-1,1) > end) continue;
-    months.push({v:m, t:m+' 月'});
-  }
-  tpFill(mm, months.length?months:[{v:seedM,t:seedM+' 月'}], seedM);
+  for(let m=1; m<=12; m++) months.push({v:m, t:m+' 月'});
+  tpFill(mm, months, seedM);
   const mv = Number(mm.value) || seedM;
-  const days=[], dim=new Date(yv, mv, 0).getDate();
-  for(let d=1; d<=dim; d++){
-    const cur = new Date(yv, mv-1, d);
-    if(cur < start || cur > end) continue;
-    days.push({v:d, t:d+' 日'});
-  }
-  tpFill(dd, days.length?days:[{v:seedD,t:seedD+' 日'}], seedD);
+  const days=[];
+  for(let d=1; d<=31; d++) days.push({v:d, t:d+' 日'});
+  tpFill(dd, days, seedD);
   if(!hh.innerHTML){
     hh.innerHTML = Array.from({length:24},(_,i)=>`<option value="${i}">${tpPad(i)} 时</option>`).join('');
     mi.innerHTML = Array.from({length:60},(_,i)=>`<option value="${i}">${tpPad(i)} 分</option>`).join('');
@@ -3025,16 +3017,19 @@ function tpValue(){
 }
 const TP_WK = ['周日','周一','周二','周三','周四','周五','周六'];
 function tpRead(){
+  const s=$('#rY'), mm=$('#rM'), dd=$('#rD');
+  if(!s) return {ok:false, reason:'请先选择预约日期与时间'};
+  const y=Number(s.value), m=Number(mm.value), d=Number(dd.value);
+  const dim = new Date(y, m, 0).getDate();
+  if(d > dim) return {ok:false, reason:m + ' 月只有 ' + dim + ' 天，请把日期改到 1–' + dim + ' 日'};
   const v = tpValue();
   if(!v) return {ok:false, reason:'请先选择预约日期与时间'};
   const now = new Date();
   if(v.getTime() <= now.getTime()) return {ok:false, reason:'所选时间已经过去了，请选晚一点的时间'};
-  const {end} = tpRange();
-  if(v.getTime() > new Date(end.getFullYear(), end.getMonth(), end.getDate(), 23, 59).getTime())
-    return {ok:false, reason:'最多只能预约 14 天内的时间'};
   const pad = n => String(n).padStart(2,'0');
+  const gapDays = Math.round((tpDay0(v) - tpDay0(now))/864e5);
   const text = `${v.getFullYear()} 年 ${v.getMonth()+1} 月 ${v.getDate()} 日（${TP_WK[v.getDay()]}）${pad(v.getHours())}:${pad(v.getMinutes())}`;
-  return {ok:true, text, at:v};
+  return {ok:true, text, at:v, gapDays, ahead: gapDays > 30};
 }
 function tpMsg(){
   const box = document.getElementById('rTimeMsg'), v = tpValue();
@@ -3049,7 +3044,9 @@ function tpMsg(){
     const sameDay = v.toDateString() === now.toDateString();
     box.className = 'dt-hint ok';
     box.textContent = `已选：${v.getFullYear()}年${v.getMonth()+1}月${v.getDate()}日 ${TP_WK[v.getDay()]} ${pad(v.getHours())}:${pad(v.getMinutes())}` +
-      (sameDay ? '（今天，约 ' + (mins>=60 ? Math.floor(mins/60)+' 小时 ' + (mins%60)+' 分钟后' : mins+' 分钟后') + '）' : '（建议整点或半点，实际到达可能前后 15 分钟）');
+      (sameDay ? '（今天，约 ' + (mins>=60 ? Math.floor(mins/60)+' 小时 ' + (mins%60)+' 分钟后' : mins+' 分钟后') + '）'
+       : r.ahead ? `（提前预约：距今天 ${r.gapDays} 天，超过 30 天的单子客服会电话确认）`
+       : '（建议整点或半点，实际到达可能前后 15 分钟）');
   }
 }
 /* ---------- 预约提交 ---------- */
