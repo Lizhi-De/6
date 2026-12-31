@@ -5,6 +5,22 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>书循环 · 校园教材循环与碳积分平台</title>
 <meta name="description" content="书循环：把上一届的教材，交到下一届手里。课表智能配书、消毒溯源、宿舍楼回收、碳积分激励的校园教材循环平台。">
+<meta name="theme-color" content="#0f5132">
+<link rel="canonical" href="https://lizhi-de.github.io/6/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="书循环">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:title" content="书循环 · 把上一届的教材，交到下一届手里">
+<meta property="og:description" content="课表一键配书、消毒溯源、宿舍楼回收、碳积分激励。校园教材循环平台，让正版教材多转手几次。">
+<meta property="og:url" content="https://lizhi-de.github.io/6/">
+<meta property="og:image" content="https://lizhi-de.github.io/6/share-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="书循环 · 把上一届的教材，交到下一届手里">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="书循环 · 把上一届的教材，交到下一届手里">
+<meta name="twitter:description" content="课表一键配书、消毒溯源、宿舍楼回收、碳积分激励的校园教材循环平台。">
+<meta name="twitter:image" content="https://lizhi-de.github.io/6/share-card.png">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
@@ -817,6 +833,86 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
   .faq-item .faq-a{padding:0 14px 14px;font-size:12.5px}
   .road-item{padding:16px 14px}
 }
+/* ---------- 评委体验 / 省多少计算器 / 分享 / 看板三图 ---------- */
+.judge-bar{display:none;align-items:center;justify-content:space-between;gap:8px 14px;flex-wrap:wrap;background:#143d2b;color:#f4f1e7;border:1px solid rgba(185,224,95,.35);border-radius:14px;padding:10px 14px;margin:12px auto 0;font-size:12.5px;line-height:1.65}
+.judge-bar.on{display:flex}
+.judge-bar b{color:var(--lime);font-weight:700}
+.jb-acts{display:flex;gap:8px;flex-wrap:wrap}
+.jb-acts button{border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:12px;font-weight:600;border-radius:999px;padding:5px 12px;cursor:pointer;white-space:nowrap}
+.jb-acts button:active{background:rgba(255,255,255,.18)}
+.sv-card{padding:26px 28px}
+.sv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);gap:26px;align-items:center}
+.sv-controls{display:grid;gap:16px;min-width:0}
+.sv-field{min-width:0}
+.sv-field label{display:flex;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--ink2);margin-bottom:6px}
+.sv-field output{color:var(--green);font-weight:800;white-space:nowrap}
+.sv-range{width:100%;height:28px;margin:0;accent-color:var(--green);cursor:pointer}
+.sv-quick{display:flex;flex-wrap:wrap;gap:8px}
+.sv-chip{border:1px solid var(--line);background:#fff;color:var(--ink2);border-radius:999px;padding:7px 12px;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.sv-chip:active{background:var(--mint)}
+.sv-out{background:linear-gradient(135deg,#0f3d28,#17613f);border-radius:18px;padding:22px;color:#fff;min-width:0}
+.sv-out .lab{font-size:11.5px;letter-spacing:.08em;color:rgba(255,255,255,.68)}
+.sv-big{font-size:36px;font-weight:800;line-height:1.25;color:var(--lime);margin:4px 0 4px;letter-spacing:-.01em;overflow-wrap:anywhere}
+.sv-sub{font-size:12.5px;line-height:1.75;color:rgba(255,255,255,.82)}
+.sv-sub b{color:#fff;font-weight:700}
+.sv-meta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(255,255,255,.22)}
+.sv-meta div{min-width:0}
+.sv-meta span{display:block;font-size:10.5px;color:rgba(255,255,255,.6);line-height:1.5}
+.sv-meta b{display:block;font-size:13px;color:#fff;line-height:1.5;overflow-wrap:anywhere}
+.sv-links{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px;font-size:12px}
+.sv-links a{color:var(--lime);text-decoration:none;border-bottom:1px dashed rgba(185,224,95,.5)}
+.sv-note{font-size:11px;color:var(--ink3);line-height:1.75;margin-top:14px;border-top:1px dashed var(--line);padding-top:10px}
+.share-card{background:linear-gradient(135deg,#0f3d28,#1a6b45);border-radius:22px;padding:30px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:26px;align-items:center;color:#fff;position:relative;overflow:hidden}
+.share-card h2{font-family:'Noto Serif SC',serif;font-size:30px;line-height:1.35;color:#fff;margin:6px 0 8px}
+.share-card p{font-size:13px;color:rgba(255,255,255,.8);line-height:1.8}
+.sc-stats{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:rgba(255,255,255,.76)}
+.sc-stats b{font-size:20px;color:var(--lime);font-weight:800;margin-right:3px}
+.share-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.sc-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;padding:10px 14px;font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;line-height:1.3}
+.sc-btn.lime{background:var(--lime);border-color:var(--lime);color:#14301f}
+.sc-qrbox{background:#fffdf8;border-radius:18px;padding:10px 10px 12px;text-align:center;width:190px;flex:0 0 190px;color:var(--ink)}
+.sc-qrbox img{width:100%;height:auto;display:block;border-radius:10px}
+.sc-qrbox span{display:block;font-size:12px;font-weight:800;margin-top:6px;color:var(--green)}
+.sc-qrbox small{display:block;font-size:10px;color:var(--ink3);margin-top:2px}
+.share-tips{margin-top:18px;padding:22px 24px}
+.share-tips h3{font-size:17px;margin-bottom:10px}
+.dash3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:20px}
+.op-card{padding:20px;min-width:0;display:flex;flex-direction:column}
+.op-title{font-family:'Noto Serif SC',serif;font-size:16px;font-weight:700;color:var(--ink);line-height:1.4}
+.op-sub{font-size:11px;color:var(--ink3);margin:4px 0 14px;line-height:1.65}
+.op-foot{font-size:11px;color:var(--ink3);line-height:1.75;margin-top:auto;padding-top:12px;border-top:1px dashed var(--line)}
+.fun-row{margin-bottom:10px}
+.fun-top{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--ink2);margin-bottom:4px;line-height:1.5}
+.fun-top b{color:var(--ink);font-weight:700;white-space:nowrap}
+.fun-track{height:11px;border-radius:99px;background:var(--mint);overflow:hidden}
+.fun-fill{height:100%;border-radius:99px;min-width:4px}
+.donut-wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;flex:1}
+.donut{width:126px;height:126px;border-radius:50%;position:relative;flex:0 0 126px;display:flex;align-items:center;justify-content:center}
+.donut::after{content:'';position:absolute;inset:19px;border-radius:50%;background:var(--white)}
+.donut .dc{position:relative;z-index:1;text-align:center;line-height:1.2}
+.donut .dc b{display:block;font-size:19px;font-weight:800;color:var(--ink)}
+.donut .dc span{font-size:10px;color:var(--ink3)}
+.donut-legend{display:grid;gap:7px;flex:1;min-width:150px}
+.dl-item{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--ink2);line-height:1.4;min-width:0}
+.dl-dot{width:9px;height:9px;border-radius:3px;flex:0 0 9px}
+.dl-item span{min-width:0}
+.dl-item b{margin-left:auto;color:var(--ink);font-weight:700;white-space:nowrap;font-size:10.5px}
+.stack-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11px;color:var(--ink2);margin-bottom:4px}
+.stack-legend span{display:inline-flex;align-items:center;gap:5px}
+.sd{width:9px;height:9px;border-radius:2px;display:inline-block}
+.stack-chart{display:flex;align-items:stretch;gap:10px;height:165px;padding:4px 0 0;flex:1;min-width:0}
+.stack-col{flex:1;display:flex;flex-direction:column;align-items:center;min-width:0;height:100%}
+.stack-total{font-style:normal;font-size:10.5px;font-weight:700;color:var(--ink2);line-height:1.5;white-space:nowrap}
+.stack-bar-wrap{flex:1;width:100%;display:flex;align-items:flex-end;justify-content:center;min-height:0}
+.stack-bar{width:100%;max-width:38px;display:flex;flex-direction:column-reverse;border-radius:6px 6px 0 0;overflow:hidden;background:var(--mint)}
+.stack-seg{display:block;width:100%;min-height:2px}
+.stack-seg.s1{background:linear-gradient(180deg,#1a7a4d,#0f5132)}
+.stack-seg.s2{background:var(--lime)}
+.stack-month{font-size:10.5px;color:var(--ink3);line-height:1.7;white-space:nowrap}
+@media (max-width:1000px){.dash3{grid-template-columns:1fr}}
+@media (max-width:900px){.sv-grid{grid-template-columns:1fr;gap:18px}.sv-card{padding:22px 18px}}
+@media (max-width:680px){.share-card{grid-template-columns:1fr;padding:22px 18px;gap:18px}.share-card h2{font-size:24px}.sc-qrbox{width:170px;flex-basis:170px;justify-self:center}.sv-big{font-size:31px}.sv-meta{grid-template-columns:1fr 1fr 1fr;gap:6px}.op-card{padding:16px 14px}}
+@media (max-width:360px){.sv-meta{grid-template-columns:1fr}.dl-item{font-size:10.5px}.dl-item b{font-size:10px}.share-card h2{font-size:22px}}
 </style>
 </head>
 <body>
@@ -852,6 +948,7 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
           <a class="nmi" href="#/guide"><b>平台导览</b><span>全站地图与服务入口</span></a>
           <a class="nmi" href="#/faq"><b>常见问题</b><span>买卖与信任答疑</span></a>
           <a class="nmi" href="#/roadmap"><b>发展路线</b><span>已完成 · 进行中 · 下一步</span></a>
+          <a class="nmi" href="#/share"><b>分享给同学</b><span>分享卡片 · 进站二维码</span></a>
           <a class="nmi" href="#/about"><b>关于我们</b><span>模式 · 团队 · 合规</span></a>
         </div>
       </div>
@@ -864,6 +961,7 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
     </div>
   </div>
 </header>
+<div class="wrap"><div class="judge-bar" id="judgeBar"></div></div>
 
 <!-- ============ 移动端全部页面抽屉 ============ -->
 <div class="mdrawer-mask" id="mDrawerMask" onclick="closeDrawer()"></div>
@@ -886,6 +984,7 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
     <a href="#/guide" onclick="closeDrawer()">平台导览 <small>全站地图</small></a>
     <a href="#/faq" onclick="closeDrawer()">常见问题 <small>买卖答疑</small></a>
     <a href="#/roadmap" onclick="closeDrawer()">发展路线 <small>里程碑</small></a>
+    <a href="#/share" onclick="closeDrawer()">分享给同学 <small>分享卡片 / 二维码</small></a>
     <a href="#/about" onclick="closeDrawer()">关于我们 <small>模式与团队</small></a>
   </div>
   <div class="md-group"><span>我的</span>
@@ -943,6 +1042,7 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
       <a href="#/shop">教材书城</a>
       <a href="#/recycle">宿舍楼回收</a>
       <a href="#/points">碳积分兑换</a>
+      <a href="#/share">分享给同学</a>
     </div>
     <div class="fcol">
       <h4>数据与信任</h4>
@@ -1712,6 +1812,44 @@ function refreshWxNav(){
     el.innerHTML = '<span class="wxdot"></span><b>微信登录</b>';
     el.href = 'javascript:void(0)'; el.onclick = ()=>openWxModal();
   }
+  try{ refreshJudgeBar(); }catch(e){}
+}
+function refreshJudgeBar(){
+  const b = document.getElementById('judgeBar'); if(!b) return;
+  const on = !!(WXU && WXU.judge);
+  b.classList.toggle('on', on);
+  if(on){
+    b.innerHTML = '<div>🎯 <b>评委体验模式</b> · 已加载演示数据（非真实交易），可直接体验配书、书城、回收与看板。</div><div class="jb-acts"><button type="button" onclick="judgeReset()">重置演示数据</button><button type="button" onclick="judgeExit()">退出体验模式</button></div>';
+  }else{ b.innerHTML = ''; }
+}
+function judgeDemo(){
+  WXU = { nick:'评委体验官', color:'#0f5132', phone:'', at:today(), role:'评委体验（演示数据）', judge:true };
+  wxPersist();
+  S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  save();
+  try{ RC_ITEMS = []; stopScan(); }catch(e){}
+  closeWx();
+  const target = WX_PENDING; WX_PENDING = null;
+  refreshWxNav(); updateCartBar();
+  toast('评委体验模式已开启 · 已恢复演示数据');
+  if(target && target !== '#/login'){ if(target === location.hash) render(); else go(target); }
+  else if(location.hash === '#/login' || !location.hash){ go('#/home'); }
+  else { render(); }
+}
+function judgeReset(){
+  if(!WXU || !WXU.judge) return;
+  S = JSON.parse(JSON.stringify(DEFAULT_STATE));
+  save();
+  try{ RC_ITEMS = []; stopScan(); }catch(e){}
+  updateCartBar(); render();
+  toast('演示数据已重置为初始示例');
+}
+function judgeExit(){
+  WXU = null;
+  try{ localStorage.removeItem(WX_KEY); }catch(e){}
+  refreshWxNav();
+  toast('已退出评委体验模式');
+  render();
 }
 function openWxModal(){ const m = document.getElementById('wxMask'); if(!m) return; m.classList.add('on'); drawWxBody(); }
 function closeWx(){ const m = document.getElementById('wxMask'); if(m) m.classList.remove('on'); }
@@ -1757,6 +1895,7 @@ function drawWxBody(){
     <div class="qrwrap">${qrMock()}<span class="qrb">微</span></div>
     <div class="wxsub" style="text-align:center;margin-top:0">演示二维码 · 不可扫描</div>
     <div class="wxform"><button class="wxbtn" onclick="wxDemoLogin()">模拟扫码成功 · 一键微信登录</button></div>
+    <div class="wxform"><button class="wxbtn ghost" onclick="judgeDemo()">🎯 评委体验模式 · 一键进入（加载演示数据）</button></div>
     <div class="wxform">
       <div class="wxrow">
         <input class="wxin" id="wxPhone" inputmode="numeric" maxlength="11" placeholder="绑定手机号（选填）">
@@ -1825,7 +1964,7 @@ function viewHome(){
           <div class="hstat"><b>291.6</b><span>累计减碳（kgCO₂e）</span></div>
         </div>
         <div class="hero-note">演示环境：以上为示例统计口径，正式运营后由后台订单与库存数据自动生成。</div>
-        <div class="ev-hero-links"><a href="#/evidence">需求验证进展 →</a><a href="#/trust">品相分级与定价标准 →</a><a href="#/guide">平台导览 · 全部页面 →</a></div>
+        <div class="ev-hero-links"><a href="#/evidence">需求验证进展 →</a><a href="#/trust">品相分级与定价标准 →</a><a href="#/guide">平台导览 · 全部页面 →</a><a href="javascript:void(0)" onclick="judgeDemo()">评委体验 · 一键演示 →</a><a href="#/share">分享给同学 →</a></div>
       </div>
       <div class="hero-visual">
         <div class="bookstack">
@@ -1860,6 +1999,49 @@ function viewHome(){
         <a class="card home-tile" href="#/recycle"><span class="ht-ic" aria-hidden="true">♻️</span><b>我要卖书</b><span>扫码估价 · 上门回收</span></a>
         <a class="card home-tile" href="#/evidence"><span class="ht-ic" aria-hidden="true">📝</span><b>看真实验证</b><span>需求验证 · 标准透明</span></a>
         <a class="card home-tile" href="#/guide"><span class="ht-ic" aria-hidden="true">🧭</span><b>全站导览</b><span>全部页面 · 一键直达</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding:30px 0 12px">
+    <div class="wrap">
+      <div class="card sv-card">
+        <div class="sec-head" style="margin-bottom:18px">
+          <div>
+            <span class="eyebrow">Saving calculator</span>
+            <h2 style="font-size:26px">一学期省多少？拖动两下滑块就知道</h2>
+            <p>按教材书城「八成新 = 原价 × 38%」的售价系数估算，不含运费（校内自提 0 元）。</p>
+          </div>
+        </div>
+        <div class="sv-grid">
+          <div class="sv-controls">
+            <div class="sv-field">
+              <label for="svBooks"><span>本学期需要几本教材？</span><output id="svBooksOut" for="svBooks">5 本</output></label>
+              <input class="sv-range" id="svBooks" type="range" min="1" max="12" step="1" value="5" oninput="calcSaving()" aria-label="本学期教材本数">
+            </div>
+            <div class="sv-field">
+              <label for="svPrice"><span>新书平均定价是多少？</span><output id="svPriceOut" for="svPrice">￥45</output></label>
+              <input class="sv-range" id="svPrice" type="range" min="20" max="120" step="1" value="45" oninput="calcSaving()" aria-label="新书平均定价">
+            </div>
+            <div class="sv-quick">
+              <button type="button" class="sv-chip" onclick="setSaving(4,45)">4 门课 · ￥45</button>
+              <button type="button" class="sv-chip" onclick="setSaving(6,45)">6 门课 · ￥45</button>
+              <button type="button" class="sv-chip" onclick="setSaving(8,55)">8 门课 · ￥55</button>
+            </div>
+          </div>
+          <div class="sv-out" id="svOut" aria-live="polite">
+            <div class="lab">一学期预计少花</div>
+            <div class="sv-big" id="svSave">￥139.5</div>
+            <div class="sv-sub">比全部买新书省 <b id="svRate">62%</b> · 新书约 <b id="svNew">￥225</b> → 书循环 <b id="svUsed">￥85.5</b></div>
+            <div class="sv-meta">
+              <div><span>循环减碳</span><b id="svCarbon">3.0 kgCO₂e</b></div>
+              <div><span>预计获碳积分</span><b id="svPoints">50 分</b></div>
+              <div><span>积分可抵</span><b id="svOffset">￥2.5</b></div>
+            </div>
+            <div class="sv-links"><a href="#/shop">去书城看实价 →</a><a href="#/match">按课表精确配书 →</a><a href="#/trust">看定价口径 →</a></div>
+          </div>
+        </div>
+        <p class="sv-note">示例估算：1 册循环约减碳 0.6 kgCO₂e；购书每册返 10 积分，100 积分可抵 ￥5。实际书价随品相、版本与库存浮动。</p>
       </div>
     </div>
   </section>
@@ -2019,6 +2201,32 @@ function viewHome(){
       </div>
     </div>
   </section>`;
+}
+
+function svFix(v){
+  const r = Math.round(v * 10) / 10;
+  return Math.abs(r - Math.round(r)) < 0.05 ? String(Math.round(r)) : r.toFixed(1);
+}
+function calcSaving(){
+  const bn = document.getElementById('svBooks'); if(!bn) return;
+  const pn = document.getElementById('svPrice'); if(!pn) return;
+  const n = Math.max(1, Math.min(12, parseInt(bn.value, 10) || 5));
+  const p = Math.max(20, Math.min(120, parseInt(pn.value, 10) || 45));
+  const fresh = n * p, used = fresh * 0.38, save = fresh - used;
+  const set = (id, val) => { const el = document.getElementById(id); if(el) el.textContent = val; };
+  set('svBooksOut', n + ' 本');
+  set('svPriceOut', '￥' + p);
+  set('svSave', '￥' + svFix(save));
+  set('svRate', '62%');
+  set('svNew', '￥' + svFix(fresh));
+  set('svUsed', '￥' + svFix(used));
+  set('svCarbon', (n * 0.6).toFixed(1) + ' kgCO₂e');
+  set('svPoints', (n * 10) + ' 分');
+  set('svOffset', '￥' + svFix(n * 10 / 100 * 5));
+}
+function setSaving(n, p){
+  const bn = document.getElementById('svBooks'), pn = document.getElementById('svPrice');
+  if(bn) bn.value = n; if(pn) pn.value = p; calcSaving();
 }
 
 /* ---------- 课表配书 ---------- */
@@ -3342,6 +3550,48 @@ function viewData(){
       </div>
     </div>
 
+    <div class="dash3">
+      <div class="card op-card">
+        <div class="op-title">学期转化漏斗</div>
+        <div class="op-sub">从了解到完成取书 · 示例</div>
+        <div class="funnel">
+          <div class="fun-row"><div class="fun-top"><span>了解 / 咨询</span><b>1,200 人</b></div><div class="fun-track"><div class="fun-fill" style="width:100%;background:#0f5132"></div></div></div>
+          <div class="fun-row"><div class="fun-top"><span>加书架 / 预约回收</span><b>840 人</b></div><div class="fun-track"><div class="fun-fill" style="width:70%;background:#1a7a4d"></div></div></div>
+          <div class="fun-row"><div class="fun-top"><span>提交预订</span><b>420 单</b></div><div class="fun-track"><div class="fun-fill" style="width:35%;background:#2f9d67"></div></div></div>
+          <div class="fun-row"><div class="fun-top"><span>完成取书</span><b>312 单</b></div><div class="fun-track"><div class="fun-fill" style="width:26%;background:#e79f3c"></div></div></div>
+          <div class="fun-row"><div class="fun-top"><span>复购 / 再次循环</span><b>56 人</b></div><div class="fun-track"><div class="fun-fill" style="width:5%;background:#b9e05f"></div></div></div>
+        </div>
+        <div class="op-foot">示例口径：完成取书 ÷ 提交预订 = 74.3%；复购人数按成交 312 单 × 18% ≈ 56 人。</div>
+      </div>
+      <div class="card op-card">
+        <div class="op-title">回收品类结构</div>
+        <div class="op-sub">按课程类别 · 486 册 · 示例</div>
+        <div class="donut-wrap">
+          <div class="donut" style="background:conic-gradient(#0f5132 0 32.1%,#1a7a4d 32.1% 60.1%,#2f9d67 60.1% 78%,#e79f3c 78% 90.1%,#a9b8af 90.1% 100%)"><div class="dc"><b>486</b><span>册 · 回收</span></div></div>
+          <div class="donut-legend">
+            <div class="dl-item"><i class="dl-dot" style="background:#0f5132"></i><span>公共基础课</span><b>156 册 · 32%</b></div>
+            <div class="dl-item"><i class="dl-dot" style="background:#1a7a4d"></i><span>电气自动化类</span><b>136 册 · 28%</b></div>
+            <div class="dl-item"><i class="dl-dot" style="background:#2f9d67"></i><span>机械制造类</span><b>87 册 · 18%</b></div>
+            <div class="dl-item"><i class="dl-dot" style="background:#e79f3c"></i><span>化工类</span><b>59 册 · 12%</b></div>
+            <div class="dl-item"><i class="dl-dot" style="background:#a9b8af"></i><span>信息 / 经管等</span><b>48 册 · 10%</b></div>
+          </div>
+        </div>
+        <div class="op-foot">按回收验收合格并入库的 486 册归类；同一本书只计一次。</div>
+      </div>
+      <div class="card op-card">
+        <div class="op-title">碳积分发放构成</div>
+        <div class="op-sub">回收 30 分/册 + 购书 10 分/册 · 示例</div>
+        <div class="stack-legend"><span><i class="sd" style="background:#0f5132"></i>回收奖励</span><span><i class="sd" style="background:#b9e05f"></i>购书奖励</span></div>
+        <div class="stack-chart">
+          <div class="stack-col"><em class="stack-total">1,800</em><div class="stack-bar-wrap"><div class="stack-bar" style="height:20%"><i class="stack-seg s1" style="height:70%"></i><i class="stack-seg s2" style="height:30%"></i></div></div><span class="stack-month">9月</span></div>
+          <div class="stack-col"><em class="stack-total">4,100</em><div class="stack-bar-wrap"><div class="stack-bar" style="height:45%"><i class="stack-seg s1" style="height:70%"></i><i class="stack-seg s2" style="height:30%"></i></div></div><span class="stack-month">10月</span></div>
+          <div class="stack-col"><em class="stack-total">5,600</em><div class="stack-bar-wrap"><div class="stack-bar" style="height:61%"><i class="stack-seg s1" style="height:69%"></i><i class="stack-seg s2" style="height:31%"></i></div></div><span class="stack-month">11月</span></div>
+          <div class="stack-col"><em class="stack-total">9,200</em><div class="stack-bar-wrap"><div class="stack-bar" style="height:100%"><i class="stack-seg s1" style="height:72%"></i><i class="stack-seg s2" style="height:28%"></i></div></div><span class="stack-month">12月</span></div>
+        </div>
+        <div class="op-foot">按月度回收量 × 30 分 + 示例成交册数 × 10 分估算；积分发放 ≠ 已抵扣，实际抵扣以积分流水为准。</div>
+      </div>
+    </div>
+
     <div class="grid split" style="margin-top:20px">
       <div class="card" style="overflow:hidden">
         <div style="padding:18px 22px;border-bottom:1px solid var(--line2);font-family:'Noto Serif SC',serif;font-size:17px;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">回收定价与售价规则 <a class="ev-link" href="#/trust" style="font-family:'Noto Sans SC','PingFang SC',sans-serif;font-size:11.5px;font-weight:600">品相标准与公式 →</a></div>
@@ -3630,6 +3880,8 @@ function viewLogin(){
       <div class="qrwrap" style="margin:14px auto 6px">${qrMock()}<span class="qrb">微</span></div>
       <p class="locktip" style="text-align:center;margin-top:0">演示二维码 · 不可扫描</p>
       <button class="wxbtn" style="width:100%;margin-top:10px" onclick="wxDemoLogin()">模拟扫码成功 · 微信登录</button>
+      <button class="wxbtn ghost" style="width:100%;margin-top:8px" onclick="judgeDemo()">🎯 评委体验模式 · 一键进入（加载演示数据）</button>
+      <p class="locktip" style="margin-top:8px">答辩演示可走评委体验：免扫码，自动预置演示积分与示例流水；体验后可一键重置或退出。</p>
       <div class="wxform">
         <div class="wxrow">
           <input class="wxin" id="wxPhone2" inputmode="numeric" maxlength="11" placeholder="绑定手机号（选填，11 位）">
@@ -4364,6 +4616,69 @@ function viewRoadmap(){
   </section>`;
 }
 
+function viewShare(){
+  const url = 'https://lizhi-de.github.io/6/';
+  return `
+  <section class="pagehead">
+    <div class="wrap">
+      <div class="crumb"><a href="#/home">首页</a> / 分享给同学</div>
+      <span class="eyebrow">Share · 把好书传下去</span>
+      <h1>把书循环，转给需要的同学</h1>
+      <p>一张分享卡片、一个进站二维码，发到班级群或朋友圈就能打开；对方不用安装 App，不用先登录就能先逛首页、看品相标准与需求验证进展。</p>
+    </div>
+  </section>
+  <section class="wrap" style="padding:30px 24px 80px">
+    <div class="share-card">
+      <div class="sc-main">
+        <span class="eyebrow" style="color:#b9e05f">Book Cycle · 书循环</span>
+        <h2>把上一届的教材，<br>交到下一届手里</h2>
+        <p>课表一键配书 · 消毒溯源 · 宿舍楼回收 · 碳积分</p>
+        <div class="sc-stats"><span><b>64</b> 种教材</span><span><b>12</b> 个学院</span><span><b>0.6</b> kgCO₂e/册</span></div>
+        <div class="share-actions">
+          <button type="button" class="sc-btn lime" onclick="copyShareLink()">复制站点链接</button>
+          <a class="sc-btn" href="share-card.png" target="_blank" rel="noopener">查看分享卡片原图</a>
+          <a class="sc-btn" href="assets/qr-site.png" download="书循环-进站二维码.png">下载二维码</a>
+        </div>
+      </div>
+      <div class="sc-qrbox">
+        <img src="assets/qr-site.png" alt="书循环站点二维码" loading="lazy">
+        <span>扫码进站 · 转给同学</span>
+        <small>lizhi-de.github.io/6</small>
+      </div>
+    </div>
+    <div class="share-tips card">
+      <h3 class="serif">怎么分享最方便</h3>
+      <div class="listplain">
+        <b>① 发班级群 / 宿舍群：</b>点「复制站点链接」把 <code>${url}</code> 粘过去，或把上面的分享卡片原图一起发出去。<br>
+        <b>② 微信里打开：</b>若出现“非微信官方网页”的继续访问提示，点「继续访问」或右上角「在浏览器打开」即可；这是微信对外部链接的提示，不是登录弹窗。<br>
+        <b>③ 线下宣讲 / 答辩：</b>直接展示二维码或保存图片，让对方扫码进站；扫码后首页可先看平台介绍、品相标准与需求验证进展。<br>
+        <b>④ 演示数据说明：</b>分享卡片上的 64 种教材、12 个学院为当前在架 / 课表覆盖数；运营数据为演示口径，非真实交易。
+      </div>
+    </div>
+    <div class="ev-actions" style="margin-top:16px">
+      <a class="btn btn-primary" href="#/home">回首页</a>
+      <a class="btn btn-ghost" href="#/guide">看平台导览</a>
+      <a class="btn btn-ghost" href="#/about">关于我们</a>
+    </div>
+  </section>`;
+}
+function copyFallback(text, cb){
+  try{
+    const ta = document.createElement('textarea');
+    ta.value = text; ta.setAttribute('readonly',''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); cb();
+  }catch(e){ toast('复制失败，请长按链接手动复制'); }
+}
+function copyShareLink(){
+  const url = 'https://lizhi-de.github.io/6/';
+  const done = () => toast('已复制站点链接，去粘贴给同学吧');
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(url).then(done).catch(()=>copyFallback(url, done));
+  }else{
+    copyFallback(url, done);
+  }
+}
+
 /* ---------- 统一导航交互 ---------- */
 function toggleNavMore(e){
   if(e){ e.stopPropagation(); }
@@ -4402,9 +4717,9 @@ document.addEventListener('click', function(e){
 document.addEventListener('keydown', function(e){
   if(e.key === 'Escape'){ closeNavMore(); closeDrawer(); }
 });
-const PUBLIC_PATHS = ['home','login','about','evidence','trust','guide','faq','roadmap'];
-const MORE_PATHS = ['data','evidence','trust','guide','faq','roadmap','about'];
-const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin, me:viewMe, evidence:viewEvidence, trust:viewTrust, guide:viewGuide, faq:viewFaq, roadmap:viewRoadmap};
+const PUBLIC_PATHS = ['home','login','about','evidence','trust','guide','faq','roadmap','share'];
+const MORE_PATHS = ['data','evidence','trust','guide','faq','roadmap','share','about'];
+const VIEWS = {home:viewHome, match:viewMatch, shop:viewShop, book:viewBook, recycle:viewRecycle, points:viewPoints, data:viewData, about:viewAbout, login:viewLogin, me:viewMe, evidence:viewEvidence, trust:viewTrust, guide:viewGuide, faq:viewFaq, roadmap:viewRoadmap, share:viewShare};
 
 function render(){
   const raw = (location.hash || '#/home').replace(/^#\//,'');
@@ -4437,6 +4752,7 @@ function render(){
   updateCartBar();
   try{ refreshWxNav(); }catch(e){}
   if(path === 'match'){ try{ doMatch(); drawTermHint(); }catch(e){} }
+  if(path === 'home'){ try{ calcSaving(); }catch(e){} }
   if(path === 'trust'){ try{ trCalc(); trCarbonCalc(); }catch(e){} }
   try{ renderPhotoThumbs(); }catch(e){}
   try{ renderIsbnList(); renderRecycleEst(); }catch(e){}
