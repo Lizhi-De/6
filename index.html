@@ -913,6 +913,12 @@ footer{background:#0d2a1c;color:rgba(255,255,255,.72);margin-top:20px}
 @media (max-width:900px){.sv-grid{grid-template-columns:1fr;gap:18px}.sv-card{padding:22px 18px}}
 @media (max-width:680px){.share-card{grid-template-columns:1fr;padding:22px 18px;gap:18px}.share-card h2{font-size:24px}.sc-qrbox{width:170px;flex-basis:170px;justify-self:center}.sv-big{font-size:31px}.sv-meta{grid-template-columns:1fr 1fr 1fr;gap:6px}.op-card{padding:16px 14px}}
 @media (max-width:360px){.sv-meta{grid-template-columns:1fr}.dl-item{font-size:10.5px}.dl-item b{font-size:10px}.share-card h2{font-size:22px}}
+/* site-evo BC-003 · 尊重系统“减少动态效果”设置 */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .fc1,.fc2{animation:none!important;transform:none!important}
+}
 </style>
 </head>
 <body>
@@ -3963,7 +3969,8 @@ function evOpen(id){
   const el = document.getElementById(id);
   if(el){
     el.open = true;
-    try{ el.scrollIntoView({behavior:'smooth', block:'center'}); }catch(e){ el.scrollIntoView(); }
+    const reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    try{ el.scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'center'}); }catch(e){ el.scrollIntoView(); }
   }
 }
 function evDownload(name, text){
